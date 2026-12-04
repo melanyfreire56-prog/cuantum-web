@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuantum Group · Conectamos datos con decisiones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=Pixelify+Sans:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sobrio, preciso y cálido; un estudio contable que inspira confianza sin frialdad
+   IDEA: el escritorio del contador: papeles reales que pasan del caos al orden y una calculadora que escribe CUANTUM
+   PICTURE: foto de escritorio a pantalla completa con luz de persiana, hojas de papel con textura y sombras, pantalla LCD
+   COLOUR and TYPE: tinta casi negra, papel crema, verde de libro contable y un rojo de sello; Outfit (sustituta libre de Pushclo sans) para todo, en ultraligera y negrita; IBM Plex Mono
+   LAYOUT: portada inmersiva, historia fija con scroll, secciones en papel, agenda en verde; panel propio con barra lateral */
+:root{color-scheme:light;--ink:#231815;--ink2:#4A2E27;--paper:#F5EFC6;--card:#fbf8e4;--cream:#e9e1ac;--line:rgba(35,24,21,.14);--muted:#6b5148;--green:#4D0E12;--green2:#6b1d22;--mint:#e9e1ac;--red:#a5372a;--amber:#b07a2a;--night:#231815}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #c99a5b;outline-offset:3px}
+.serif{font-family:Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;font-weight:300}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid transparent;background:var(--ink);color:#f4eee4;font:600 13px/1 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .25s,background .25s,opacity .25s}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:translateY(1px)}
+.btn.light{background:#F5EFC6;color:#231815}
+.btn.ghost{background:transparent;border-color:currentColor}
+.btn.green{background:var(--green);color:#f4eee4}
+.btn.sm{min-height:38px;padding:0 16px;font-size:12px}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+/* navegación */
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:60;width:min(1200px,calc(100% - 20px));display:flex;align-items:center;gap:18px;padding:8px 8px 8px 26px;border-radius:999px;background:rgba(22,19,16,.5);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border:1px solid rgba(255,255,255,.1);color:#f3ede3;transition:background .45s,color .45s,border-color .45s}
+.nav.light .btn.light{background:var(--ink);color:#f4eee4}
+.nav.light{background:rgba(245,239,198,.88);color:var(--ink);border-color:rgba(20,18,16,.08)}
+.brand{display:inline-grid;justify-items:stretch;gap:4px;text-decoration:none;padding:2px 0;line-height:1}.brand b{font:600 21px/.9 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;letter-spacing:.1em;margin-right:-.1em}.grp{display:flex;justify-content:center;gap:.5em}.grp i{font-style:normal;letter-spacing:0}.foot .big span.grp{display:flex;justify-content:flex-start;gap:.5em}
+.links{display:flex;gap:26px;margin:0 auto}
+.links a{font:600 12px/1 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;opacity:.86;padding:10px 0}
+.links a:hover{opacity:1}
+.ed-only{display:none!important}
+body.editor .ed-only{display:inline-flex!important}
+.nav .panelL{font:600 12px/1 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:10px 12px;border-radius:999px;border:1px dashed currentColor;opacity:.8}
+#menuB{display:none;margin-left:auto;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.12);cursor:pointer}
+.nav.light #menuB{background:rgba(20,18,16,.06)}
+.drawer{display:none}
+/* portada: tecla cuantum en 3D */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;color:var(--ink);background:radial-gradient(70% 62% at 50% 38%,#faf7f2 0%,#eee8df 52%,#ded6ca 100%)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#key3d{position:fixed;left:0;top:0;width:100vw;height:100vh;display:block;pointer-events:none;z-index:54}
+.agent-hit{position:fixed;left:0;top:0;z-index:55;width:10px;height:10px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.agent-hit:focus-visible{outline:2px solid #F5EFC6;outline-offset:4px}
+.agent{position:fixed;right:16px;bottom:196px;z-index:57;width:min(300px,calc(100vw - 32px));padding:18px 18px 14px;border-radius:20px;background:#231815;color:#F5EFC6;box-shadow:0 24px 60px rgba(0,0,0,.45);outline:1px solid rgba(245,239,198,.12);transform-origin:90% 110%;animation:agIn .35s cubic-bezier(.2,.8,.2,1)}
+.agent[hidden]{display:none}
+@keyframes agIn{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:none}}
+.agent .ag-h{margin:0 26px 12px 0;font:400 16px/1.4 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif}
+.agent .ag-h b{font-weight:600}
+.agent a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;padding:0 14px;margin:0 0 6px;border-radius:12px;background:rgba(245,239,198,.07);color:#F5EFC6;text-decoration:none;font:500 15px/1.2 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif}
+.agent a:hover,.agent a:focus-visible{background:#4D0E12}
+.agent a::after{content:"→";opacity:.6}
+.agent .ag-x{position:absolute;top:10px;right:10px;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:#F5EFC6;font-size:20px;line-height:1;cursor:pointer}
+.agent .ag-x:hover{background:rgba(245,239,198,.1)}
+body.inpanel #key3d,body.inpanel .agent-hit,body.inpanel .agent,body.inaula #key3d,body.inaula .agent-hit,body.inaula .agent{display:none!important}
+@media(prefers-reduced-motion:reduce){.agent{animation:none}}
+.kshadow{position:absolute;left:0;top:0;width:320px;height:64px;margin:-32px 0 0 -160px;border-radius:50%;background:radial-gradient(closest-side,rgba(80,62,44,.26),rgba(80,62,44,0));filter:blur(8px);pointer-events:none;opacity:0}
+.kfb{display:none;position:absolute;left:50%;top:38%;width:min(300px,56vw);transform:translate(-50%,-50%);filter:drop-shadow(0 30px 30px rgba(80,62,44,.25))}
+.hero.no3d .kfb{display:block}
+.hero .copy{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 20px clamp(28px,6vh,72px);display:grid;justify-items:center;text-align:center;pointer-events:none}
+.hero .copy a{pointer-events:auto}
+.cue{position:absolute;z-index:2;left:0;top:0;margin:0;white-space:nowrap;font:600 11px/1 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);transition:opacity .6s;pointer-events:none}
+.hb{display:grid;justify-content:center;justify-items:stretch;gap:8px;margin:0 0 14px}
+.hb span{font:200 clamp(38px,4.6vw,72px)/.95 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;letter-spacing:.08em;margin-right:-.08em;text-align:center}
+.hb small{font:500 clamp(11px,1.15vw,16px)/1 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;text-transform:uppercase;color:var(--muted);padding:0 .3em}
+.brand small{font:600 9px/1 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;text-transform:uppercase;opacity:.8;padding:0 1px}
+.cue.off{opacity:0}
+.hero h1{display:grid;margin:6px 0 16px;font:200 clamp(32px,3.9vw,60px)/1.08 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;letter-spacing:-.02em;text-wrap:balance;max-width:26ch}.hero h1 .w.hb2{font-weight:600}
+.hero .btn.ghost{color:var(--ink)}
+.hero h1>span{grid-area:1/1;transition:opacity .9s cubic-bezier(.2,.7,.2,1),filter .9s,transform .9s}
+.w{display:inline-block;opacity:0;filter:blur(16px);transform:translateY(22px);animation:wIn 1.3s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes wIn{to{opacity:1;filter:blur(0);transform:none}}
+.hero .sub{font-size:clamp(16px,1.35vw,19px);line-height:1.5;max-width:42ch;margin:0 0 24px;color:var(--muted);opacity:0;animation:wIn 1.2s .9s cubic-bezier(.2,.7,.2,1) forwards}
+.hero .ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;opacity:0;animation:wIn 1.2s 1.1s cubic-bezier(.2,.7,.2,1) forwards}
+/* video de la historia */
+.film{background:#0d0b09;display:grid;place-items:center;overflow:hidden}
+.vbox{position:relative;width:min(100%,calc(100svh * 16 / 9));aspect-ratio:16/9;overflow:hidden;container-type:inline-size;background:#0d0b09 center/cover no-repeat}
+.vbox.v45{width:min(100%,calc(100svh * 4 / 5));aspect-ratio:4/5}
+.vbox video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vscrim{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(60% 45% at 50% 50%,rgba(12,9,7,.8),rgba(12,9,7,.35) 62%,rgba(12,9,7,0) 100%)}
+.vphr{position:absolute;inset:0;margin:0;display:grid;place-items:center;text-align:center;font:200 clamp(40px,8.4cqw,150px)/1 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;letter-spacing:-.03em;color:#f7f1e7;text-shadow:0 10px 44px rgba(0,0,0,.6);opacity:0;pointer-events:none}
+.v45 .vphr{font-size:clamp(40px,14cqw,120px)}
+.vcap{position:absolute;left:0;right:0;top:80.5%;margin:0;text-align:center;font:300 clamp(15px,2.3cqw,40px)/1.2 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;letter-spacing:-.01em;color:#efe4d2;opacity:0;pointer-events:none;padding:0 6%}
+.v45 .vcap{top:79.5%;font-size:clamp(16px,5.6cqw,44px)}
+.vcap b{font-weight:600;color:#e6c995}
+.vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;border:1px solid rgba(255,240,220,.35);background:rgba(20,15,11,.55);color:#f4ead8;font-size:24px;cursor:pointer;backdrop-filter:blur(6px)}
+/* fotos de las secciones */
+#nosotros .h2{font-size:clamp(30px,3.1vw,46px);max-width:none;line-height:1.1}#nosotros .h2 b{display:block;font-weight:500}.story-txt{max-width:62ch}.story-txt p{margin:0 0 16px;color:var(--muted);font-size:16.5px;line-height:1.7}.story-txt p.lead{color:var(--ink2);font-size:18.5px;margin-bottom:20px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s}
+.ph img.on{opacity:1}
+.fb{position:absolute;inset:0;background:radial-gradient(110% 80% at 72% 28%,#4a3a2c 0%,#211a15 50%,#0e0c0a 100%)}
+.kb img{animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.1) translate3d(-1.5%,-1%,0)}}
+.blinds{position:absolute;inset:-25%;pointer-events:none;background:repeating-linear-gradient(112deg,rgba(255,224,176,0) 0 46px,rgba(255,224,176,.17) 46px 76px);filter:blur(12px);mix-blend-mode:screen;opacity:.5;animation:blinds 20s ease-in-out infinite alternate}
+.ph img.on~.blinds{mix-blend-mode:soft-light;opacity:1}
+@keyframes blinds{from{transform:translateX(-3%) rotate(0)}to{transform:translateX(3%) rotate(1.4deg)}}
+.hint{position:absolute;left:12px;top:12px;display:none;max-width:260px;padding:10px 14px;border:1px dashed rgba(255,255,255,.45);border-radius:12px;font-size:13px;line-height:1.4;color:#f4eee4;background:rgba(0,0,0,.35);text-decoration:none}
+body.editor .hint.show{display:block}
+/* historia: del caos al orden */
+.story{position:relative;height:430vh;background:#120f0c}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;perspective:1600px}
+.desk{position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 45%,#3b2c20 0%,#1f1712 55%,#0d0b09 100%)}
+.desk::after{content:"";position:absolute;inset:0;opacity:.5;background:repeating-linear-gradient(178deg,rgba(255,255,255,.018) 0 2px,transparent 2px 7px),repeating-linear-gradient(181deg,rgba(0,0,0,.08) 0 1px,transparent 1px 13px)}
+.sheets{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.sheet{position:absolute;left:0;top:0;border-radius:2px;color:#2a2520;overflow:hidden;will-change:transform,filter;
+  background-color:#f4efe6;background-image:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,0) 40%,rgba(120,95,60,.08)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .48 0 0 0 0 .38 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  box-shadow:0 1px 1px rgba(0,0,0,.12),0 6px 14px rgba(0,0,0,.22),0 26px 50px rgba(0,0,0,.32)}
+.sheet .in{position:absolute;inset:0;padding:8% 8%;font:400 10px/1.5 'IBM Plex Mono',monospace;transform-origin:0 0}
+.sh-h b{display:block;font:600 11px/1.3 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.sh-h span{display:block;font:400 19px/1.1 'Instrument Serif',serif;margin:4px 0 2px}
+.sh-h i{display:block;font-style:normal;opacity:.6;margin-bottom:10px}
+.sheet table{width:100%;border-collapse:collapse}
+.sheet td{padding:2px 0;border-bottom:1px solid rgba(40,30,20,.12)}
+.sheet td:last-child{text-align:right}
+.sheet tr.t td{border-top:1.5px solid rgba(40,30,20,.6);border-bottom:3px double rgba(40,30,20,.5);font-weight:500}
+.stamp{position:absolute;right:9%;bottom:16%;padding:6px 12px;border:3px solid var(--red);border-radius:6px;color:var(--red);font:700 17px/1 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;letter-spacing:.14em;transform:rotate(-14deg);opacity:.82;mix-blend-mode:multiply;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.7' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.7' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.bars{display:flex;align-items:flex-end;gap:5px;height:70px;margin:10px 0}
+.bars i{flex:1;background:#7a5a3a;opacity:.75}
+.rules{position:absolute;inset:22% 8% 8%;background:repeating-linear-gradient(transparent 0 15px,rgba(40,80,120,.18) 15px 16px)}
+.rules::before{content:"";position:absolute;top:0;bottom:0;left:16%;border-left:1px solid rgba(165,55,42,.35)}
+.hand{position:absolute;inset:24% 10% 10% 20%;width:70%;height:66%}
+.hand path{fill:none;stroke:#23324a;stroke-width:1.3;stroke-linecap:round;opacity:.8}
+.glare{position:absolute;inset:-30%;pointer-events:none;background:repeating-linear-gradient(112deg,rgba(255,222,170,0) 0 70px,rgba(255,222,170,.2) 70px 120px);filter:blur(18px);mix-blend-mode:soft-light;animation:blinds 16s ease-in-out infinite alternate}
+.scrim{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;background:radial-gradient(60% 42% at 50% 50%,rgba(12,9,7,.78),rgba(12,9,7,.35) 60%,rgba(12,9,7,0) 100%)}
+.phr{z-index:6;position:absolute;inset:0;display:grid;place-items:center;padding:0 6vw;text-align:center;font:200 clamp(48px,8vw,132px)/1 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;letter-spacing:-.03em;color:#f7f1e7;text-shadow:0 12px 48px rgba(0,0,0,.55);opacity:0;pointer-events:none;will-change:opacity,filter,transform}
+.phr>span{display:block;max-width:14ch;text-wrap:balance}.phr em{font-style:normal;font-weight:600;color:#e6c995}
+.lcdwrap{z-index:7;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);opacity:0;display:grid;justify-items:center;gap:18px;will-change:opacity,transform}
+.calc{padding:22px 24px 26px;border-radius:22px;background:linear-gradient(170deg,#2a2723,#161412 60%,#0f0e0c);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 30px 70px rgba(0,0,0,.6)}
+.lcd{display:flex;gap:6px;padding:16px 18px;border-radius:8px;background:linear-gradient(180deg,#c3b596,#d3c6a6 40%,#c2b393);box-shadow:inset 0 3px 8px rgba(0,0,0,.45),inset 0 -1px 0 rgba(255,255,255,.3)}
+.lcd svg{width:clamp(24px,3.6vw,44px);height:auto}
+.lcd circle{fill:#22180f;opacity:.07;transition:opacity .25s}
+.lcd circle.on{opacity:.88}
+.lcdcap{font:500 13px/1.4 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#d9ccb8;text-align:center}
+/* secciones */
+.band{max-width:1240px;margin:0 auto;padding:clamp(72px,10vw,140px) max(5vw,20px)}
+.kick{font:600 12px/1 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--green2);margin:0 0 18px}
+.h2{font:300 clamp(36px,4.6vw,68px)/1.04 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;margin:0 0 22px;letter-spacing:-.025em;text-wrap:balance;max-width:16ch}
+.lead{font-size:18px;color:var(--muted);max-width:56ch;margin:0}
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.kbd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:56px;--u:clamp(64px,6.8vw,102px)}
+.plate{padding:clamp(16px,2.2vw,28px);border-radius:28px;background:linear-gradient(180deg,#e6ddcf,#dcd1c0);box-shadow:inset 0 2px 6px rgba(90,70,45,.18),inset 0 -1px 0 rgba(255,255,255,.6),0 30px 60px -30px rgba(70,50,30,.35)}
+.letters{display:grid;gap:var(--kg);--kg:14px}
+.krow{display:flex;gap:var(--kg)}
+.krow.r1{padding-left:calc(var(--u)*.9)}
+.key{position:relative;flex:none;width:var(--u);height:calc(var(--u)*1.04);border:0;padding:0;cursor:pointer;border-radius:calc(var(--u)*.2);
+  background:linear-gradient(90deg,rgba(255,248,232,.28),rgba(255,248,232,0) 16%,rgba(60,40,20,0) 84%,rgba(60,40,20,.14)),linear-gradient(180deg,#dbc8a6 0%,#c9b088 34%,#aa8e67 74%,#8f7352 100%);
+  box-shadow:0 calc(var(--u)*.12) calc(var(--u)*.22) -2px rgba(62,42,22,.34),0 2px 3px rgba(62,42,22,.22),inset 0 0 0 1px rgba(120,90,55,.22),inset 0 -3px 5px rgba(60,40,20,.22);
+  transition:transform .18s cubic-bezier(.3,1.4,.5,1),box-shadow .18s;-webkit-tap-highlight-color:transparent}
+.key .face{position:absolute;top:calc(var(--u)*.045);left:calc(var(--u)*.085);right:calc(var(--u)*.085);bottom:calc(var(--u)*.25);border-radius:calc(var(--u)*.14);display:grid;place-items:center;align-content:center;gap:calc(var(--u)*.05);
+  background:radial-gradient(140% 120% at 35% 0%,#f3eadb 0%,#e8dbc1 45%,#dcc9a6 100%);
+  box-shadow:inset 0 1px 0 rgba(255,253,246,.95),inset 0 -2px 3px rgba(140,108,68,.22),0 1px 0 rgba(255,244,222,.45),0 2px 5px rgba(110,80,45,.18);transition:background .18s}
+.key b{font:600 calc(var(--u)*.3)/1 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;letter-spacing:.02em;color:#3a2716;text-shadow:0 1px 0 rgba(255,250,238,.75),0 -1px 0 rgba(90,60,30,.22)}
+.key small{font:600 calc(var(--u)*.078)/1.15 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;letter-spacing:.06em;color:#7a6248;text-transform:uppercase;max-width:90%;text-align:center;text-shadow:0 1px 0 rgba(255,250,238,.6)}
+.key:hover{transform:translateY(2px);box-shadow:0 calc(var(--u)*.08) calc(var(--u)*.16) -2px rgba(62,42,22,.3),0 1px 2px rgba(62,42,22,.22),inset 0 0 0 1px rgba(120,90,55,.22),inset 0 -3px 5px rgba(60,40,20,.22)}
+.key[aria-selected=true]{transform:translateY(calc(var(--u)*.05));box-shadow:0 calc(var(--u)*.03) calc(var(--u)*.08) -1px rgba(62,42,22,.3),0 1px 1px rgba(62,42,22,.2),inset 0 0 0 1px rgba(120,90,55,.25),inset 0 -2px 4px rgba(60,40,20,.25)}
+.key[aria-selected=true] .face{background:radial-gradient(140% 120% at 35% 0%,#ece0cb 0%,#dfcfb0 45%,#d2bd97 100%)}
+.key.soon .face{background:radial-gradient(140% 120% at 35% 0%,#f1ebe1 0%,#e7ddcc 50%,#ddd0bb 100%)}
+.key.soon::after{content:"";position:absolute;top:calc(var(--u)*.1);right:calc(var(--u)*.14);width:max(6px,calc(var(--u)*.07));height:max(6px,calc(var(--u)*.07));border-radius:50%;background:var(--green2);box-shadow:0 0 0 3px rgba(138,98,57,.2)}
+.ctrlk{cursor:default;transform:translateY(calc(var(--u)*.03))}
+.ctrlk b{font:600 max(13px,calc(var(--u)*.2))/1 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;letter-spacing:.12em;margin-right:-.12em;color:#3a2716}
+.screen{position:relative;min-height:340px;padding:clamp(26px,3.4vw,44px);border-radius:28px;background:#fbf8f2;border:1px solid var(--line);overflow:hidden}
+.screen::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 35px,rgba(70,48,28,.06) 35px 36px);pointer-events:none}
+.screen>*{position:relative}
+.scr{animation:scrIn .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes scrIn{from{opacity:0;filter:blur(8px);transform:translateY(10px)}to{opacity:1;filter:none;transform:none}}
+.combo{display:flex;align-items:center;gap:8px;margin:0 0 22px;font:600 13px/1 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;color:var(--muted)}
+.combo kbd{display:inline-grid;place-items:center;min-width:38px;height:34px;padding:0 10px;border-radius:9px;background:linear-gradient(180deg,#f0e4cf,#dccaa9);background:linear-gradient(180deg,#f1e7d6,#e1d0b0);box-shadow:inset 0 1px 0 rgba(255,253,246,.9),0 1px 0 #cdb48c,0 3px 0 #a68a64,0 5px 8px rgba(62,42,22,.22);text-shadow:0 1px 0 rgba(255,250,238,.7);letter-spacing:.08em;font:600 14px/1 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;color:#3a2a1c}
+.screen h3{font:500 clamp(30px,2.8vw,42px)/1.08 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+.screen p.d{margin:0;color:var(--muted);font-size:17px;max-width:44ch}
+.screen .tag{display:inline-block;margin:0 0 14px;padding:6px 12px;border-radius:999px;background:var(--cream);font-size:12.5px;font-weight:700;color:var(--green2)}
+.screen .tag.soon{background:var(--green);color:#eef0e6}
+.screen .ally{margin:14px 0 0;font-size:14px;font-weight:700;color:var(--green2)}
+.screen .cact{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:960px){.kbd{grid-template-columns:1fr}}
+@media(max-width:960px){.kbd{justify-items:center}.screen{width:100%}}
+@media(max-width:600px){.kbd{--u:calc((100vw - 40px - 32px - 30px)/4.9)}.letters{--kg:10px}.plate{padding:16px}}
+.card p{position:relative;margin:0;color:var(--muted);font-size:15.5px}
+.card .tag{position:absolute;top:26px;right:24px;padding:6px 11px;border-radius:999px;background:var(--cream);font-size:12px;font-weight:700;color:var(--green2)}
+.card.soon{background:#f1ebe1;border-style:dashed}
+.card.soon .tag{background:var(--green);color:#eef0e6}
+.card .ally{position:relative;margin:12px 0 0;font-size:13.5px;font-weight:700;color:var(--green2)}
+.card .cact{position:relative;margin-top:20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.card .lk{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--ink);border-bottom:1px solid currentColor;padding:6px 0}
+.wl{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.wl input{flex:1;min-width:170px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:16px}
+.wlm{position:relative;flex-basis:100%;margin:4px 0 0;font-size:13px;color:var(--red)}
+.wlm.ok{color:var(--green2);font-weight:700}
+.hintc{position:relative;display:none;margin-top:14px;padding:10px 12px;border:1px dashed rgba(20,18,16,.3);border-radius:12px;font-size:13px;line-height:1.4;color:var(--ink2);text-decoration:none}
+body.editor .hintc{display:block}
+.mods{display:grid;gap:12px}
+.mrow{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
+.mrow.off{opacity:.7}
+@media(max-width:800px){.mrow{grid-template-columns:1fr}}
+.imp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.frame{position:relative;overflow:hidden;border-radius:24px;background:#1c1713;aspect-ratio:4/5}
+.frame.wide{aspect-ratio:16/10}
+.frame .ph{position:absolute;inset:-8%}
+.steps{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:4px}
+.steps li{display:grid;grid-template-columns:auto 1fr;gap:18px;padding:20px 0;border-top:1px solid var(--line)}
+.steps b{font:500 21px/1.2 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;letter-spacing:-.01em;display:block;margin-bottom:4px}
+.steps span{color:var(--muted);font-size:15.5px}
+.steps .dot{width:12px;height:12px;border-radius:50%;margin-top:9px;background:var(--green);box-shadow:0 0 0 5px var(--mint)}
+.method{background:var(--ink);color:#efe8dc}
+.method .kick{color:#A5BCD6}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0;margin-top:54px;border-top:1px solid rgba(255,255,255,.14)}
+.mgrid div{padding:30px 28px 10px 0;border-right:1px solid rgba(255,255,255,.1);margin-right:28px}
+.mgrid div:last-child{border-right:0}
+.mgrid h3{font:300 clamp(34px,3.4vw,50px)/1.05 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;letter-spacing:-.025em;margin:0 0 14px}
+.mgrid p{margin:0;color:#c9bfb1}
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.note{font-size:13px;color:var(--muted);margin-top:16px}
+/* agenda */
+.agenda{background:var(--green);color:#eef0e6}
+.agenda .kick{color:#A5BCD6}
+.agenda .lead{color:#d8cbb8}
+.letter{margin-top:34px;max-width:1080px}
+.ltxt{margin:0;font:300 clamp(23px,2.7vw,38px)/1.75 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;letter-spacing:-.01em;color:#efe4d2}
+.fi,.fs{font:500 1em/1.2 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;letter-spacing:-.01em;color:#fbf1df;background:transparent;border:0;border-bottom:1.5px solid rgba(230,201,149,.45);border-radius:0;padding:0 .12em .04em;margin:0 .06em;outline:none;transition:border-color .2s,background .2s;vertical-align:baseline}
+.fi{width:9ch;min-width:5ch;max-width:100%}
+.fi::placeholder{color:rgba(239,228,210,.34);font-weight:300}
+.fi:focus,.fs:focus{border-bottom-color:#e6c995;background:rgba(230,201,149,.08)}
+.fi[aria-invalid=true]{border-bottom-color:#e08a74}
+.fsw{position:relative;display:inline-block;max-width:100%}
+.fs{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:1.05em;max-width:100%;text-overflow:ellipsis}
+.fsw::after{content:"";position:absolute;right:.25em;top:50%;width:.32em;height:.32em;border-right:2px solid #e6c995;border-bottom:2px solid #e6c995;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.fs option{color:#1a1410;background:#f4eee4;font-size:16px}
+.fs:disabled{opacity:.45;cursor:default}
+.lnote{display:grid;gap:8px;margin:26px 0 0;max-width:640px;font-size:14px;color:#cbbda7}
+.lnote textarea{min-height:56px;padding:12px 0;border:0;border-bottom:1px solid rgba(230,201,149,.3);background:transparent;color:#f4eadb;font:300 17px/1.5 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;resize:vertical;outline:none}
+.lnote textarea:focus{border-bottom-color:#e6c995}
+.lnote textarea::placeholder{color:rgba(239,228,210,.3)}
+.lfoot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:30px}
+.lfoot .btn{min-height:54px;padding:0 30px;font-size:13px}
+.agenda .bkmsg{display:none;margin:0;padding:0;border:0;background:none;color:#e6c995;font-size:14px;max-width:46ch}
+.agenda .bkmsg.show{display:block}
+.agenda .err{flex-basis:100%;margin:0;color:#f0a28c}
+.ticket{display:none;margin-top:34px;justify-items:start;gap:18px}
+.ticket.show{display:grid}
+.tk{position:relative;width:min(380px,100%);padding:26px 26px 34px;color:#2a2520;background:#f4efe6 linear-gradient(160deg,rgba(255,255,255,.6),rgba(255,255,255,0) 45%,rgba(120,95,60,.08));font:400 13.5px/1.6 'IBM Plex Mono',ui-monospace,monospace;box-shadow:0 20px 50px rgba(0,0,0,.4);
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 10px repeat-x;mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 10px repeat-x;
+  animation:print 1.1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes print{from{clip-path:inset(0 0 100% 0);transform:translateY(-14px)}to{clip-path:inset(0 0 0 0);transform:none}}
+.tkh{margin:0;text-align:center;font:600 15px/1 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;letter-spacing:.32em}
+.tks{margin:8px 0 16px;text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7a6a58;border-bottom:1px dashed rgba(40,30,20,.35);padding-bottom:14px}
+.tk dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
+.tk dt{color:#7a6a58}.tk dd{margin:0;text-align:right;overflow-wrap:anywhere}
+.tkf{margin:16px 0 0;padding-top:14px;border-top:1px dashed rgba(40,30,20,.35);text-align:center;font-size:12.5px}
+@media(prefers-reduced-motion:reduce){.tk{animation:none}}
+.bk{margin-top:46px;background:var(--paper);color:var(--ink);border-radius:26px;padding:clamp(22px,3.4vw,44px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);box-shadow:0 40px 80px -40px rgba(0,0,0,.55)}
+.bk h4{font:600 12px/1 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.bk fieldset{border:0;margin:0 0 26px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14.5px;font-weight:500;transition:background .2s,color .2s,border-color .2s}
+.chip:hover{border-color:rgba(20,18,16,.35)}
+.chip[aria-pressed=true]{background:var(--ink);color:#f4eee4;border-color:var(--ink)}
+.chip:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.day{flex:none;scroll-snap-align:start;width:76px;min-height:76px;border-radius:16px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;align-content:center;gap:2px;line-height:1.1}
+.day small{font-size:12px;text-transform:capitalize;color:var(--muted)}
+.day b{font:300 28px/1 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif}
+.day[aria-pressed=true]{background:var(--ink);color:#f4eee4;border-color:var(--ink)}
+.day[aria-pressed=true] small{color:#cfc4b4}
+.hours{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.fields{display:grid;gap:14px}
+.fields label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--ink2)}
+.fields input,.fields textarea,.fields select,.pform input,.pform select,.pform textarea{min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:16px;font-weight:400}
+.fields textarea{min-height:92px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sum{padding:16px 18px;border-radius:14px;background:var(--cream);font-size:15px;margin-bottom:16px}
+.sum b{font:500 19px/1.25 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;display:block}
+.bkmsg{padding:14px 16px;border-radius:12px;background:#fff6e6;border:1px solid #ecd6a8;font-size:14px;margin-bottom:16px;display:none}
+.bkmsg.show{display:block}
+.err{color:var(--red);font-size:13px;min-height:18px}
+/* contacto */
+.foot{background:var(--night);color:#e9e1d4}
+.foot .big{font:200 clamp(52px,12.4vw,196px)/.86 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;letter-spacing:.04em;margin:0 0 44px;display:inline-grid}
+.foot .big span{display:block;font:500 clamp(13px,1.6vw,24px)/1 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.9em;margin:.9em 0 0 .04em;opacity:.7}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:26px;border-top:1px solid rgba(255,255,255,.14);padding-top:30px}
+.cgrid h4{font:600 12px/1 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9a8f80;margin:0 0 10px}
+.cgrid p{margin:0;font-size:17px;overflow-wrap:anywhere}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:60px;font-size:13px;color:#8d8376}
+.wa{position:fixed;right:18px;bottom:18px;z-index:55;width:58px;height:58px;border-radius:50%;display:none;place-items:center;background:#2a1f17;color:#f4ead8;outline:1px solid rgba(255,240,220,.16);box-shadow:0 14px 30px rgba(0,0,0,.35);text-decoration:none}
+.wa.show{display:grid}
+.wa svg{width:28px;height:28px}
+/* panel */
+#panel{display:none;min-height:100vh;background:#efeae1}
+body.inpanel #site,body.inpanel .nav,body.inpanel .wa{display:none!important}
+body.inpanel #panel{display:grid;grid-template-columns:248px minmax(0,1fr)}
+.side{position:sticky;top:0;height:100vh;padding:22px 16px;background:var(--ink);color:#e9e2d6;display:flex;flex-direction:column;gap:6px}
+.side a.brand{display:inline-grid;gap:4px;justify-items:stretch;align-self:flex-start;align-items:start;padding:6px 10px 18px;background:none}
+.side a{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:12px;text-decoration:none;font-size:15px;font-weight:500;color:#cfc6b8}
+.side a svg{width:18px;height:18px;flex:none;opacity:.8}
+.side a:hover{background:rgba(255,255,255,.06);color:#fff}
+.side a.on{background:#f2ede4;color:var(--ink)}
+.side .grow{flex:1}
+.side .badge[hidden]{display:none}
+.side .badge{margin-left:auto;min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:var(--amber);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.main{padding:clamp(18px,3vw,40px);max-width:1280px}
+.ph1{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:26px}
+.ph1 h1{font:300 clamp(32px,3.2vw,42px)/1.05 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;letter-spacing:-.025em;margin:0}
+.ph1 p{margin:6px 0 0;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.kpi small{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.kpi b{display:block;font:200 46px/1.05 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;letter-spacing:-.03em;margin-top:6px}
+.kpi span{font-size:13px;color:var(--muted)}
+.pg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.box h3{font:600 13px/1 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
+.brow{display:grid;grid-template-columns:150px minmax(0,1fr) 34px;align-items:center;gap:12px;font-size:14px;margin:10px 0}
+.brow .tr{height:10px;border-radius:6px;background:rgba(20,18,16,.06);overflow:hidden}
+.brow .tr i{display:block;height:100%;border-radius:6px;background:var(--green2)}
+.brow b{text-align:right;font-variant-numeric:tabular-nums}
+.up{display:grid;gap:2px}
+.up button{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;width:100%;min-height:56px;padding:8px 10px;border:0;border-radius:12px;background:none;cursor:pointer}
+.up button:hover{background:rgba(20,18,16,.04)}
+.up .d{font:500 13px/1.3 'IBM Plex Mono',monospace;color:var(--muted)}
+.up .n{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.up .n small{display:block;font-weight:400;color:var(--muted)}
+.st{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.st.nueva{background:#fbecd2;color:#8a5a14}.st.confirmada{background:#2a1f17;color:#f2e6d2}.st.atendida{background:#e4e0d8;color:#3d3832}.st.cancelada{background:#f5dcd7;color:#9a3426}
+.empty{padding:30px 10px;text-align:center;color:var(--muted)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.tools input[type=search],.tools select{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:16px}
+.tools input[type=search]{flex:1;min-width:180px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:13.5px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:#f4eee4;border-color:var(--ink)}
+.tbl{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;font-size:14.5px}
+.tbl th{text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:14px 16px;border-bottom:1px solid var(--line);background:#f6f2ea}
+.tbl td{padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tbody tr{cursor:pointer}
+.tbl tbody tr:hover{background:#f5f0e7}
+.tbl .num{text-align:right;font-variant-numeric:tabular-nums}
+.tbl small{display:block;color:var(--muted)}
+.cal{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:18px}
+.cal table{border-collapse:collapse;width:100%;min-width:720px;font-size:13.5px}
+.cal th{padding:12px;border-bottom:1px solid var(--line);font-weight:600;text-transform:capitalize;text-align:left;background:#f6f2ea}
+.cal th.td{color:var(--green2)}
+.cal td{border-bottom:1px solid var(--line);border-left:1px solid var(--line);height:58px;padding:5px;vertical-align:top;width:18%}
+.cal td.h{width:70px;border-left:0;font:500 12.5px/1 'IBM Plex Mono',monospace;color:var(--muted);padding-top:10px}
+.cal button.ev{width:100%;height:100%;min-height:46px;text-align:left;padding:6px 9px;border-radius:10px;border:0;cursor:pointer;font-size:12.5px;line-height:1.3;overflow:hidden}
+.cal button.ev b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev.nueva{background:#fbecd2;color:#6b450e}.ev.confirmada{background:#2a1f17;color:#f2e6d2}.ev.atendida{background:#e4e0d8;color:#3d3832}
+.dr{position:fixed;inset:0;z-index:90;display:none}
+.dr.show{display:block}
+.dr .bg{position:absolute;inset:0;background:rgba(20,18,16,.35)}
+.dr .pane{position:absolute;right:0;top:0;bottom:0;width:min(460px,100%);background:var(--paper);padding:26px;overflow:auto;box-shadow:-20px 0 60px rgba(0,0,0,.2)}
+.dr h2{font:300 30px/1.1 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;letter-spacing:-.02em;margin:6px 0 4px}
+.kv{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 14px;margin:20px 0;font-size:14.5px}
+.kv dt{color:var(--muted)}.kv dd{margin:0;overflow-wrap:anywhere}
+.pform{display:grid;gap:14px}
+.pform label{display:grid;gap:6px;font-size:13px;font-weight:600}
+.pform textarea{min-height:110px;resize:vertical}
+.ftiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.ftile{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.ftile .pv{aspect-ratio:16/10;background:#d9d1c4;display:grid;place-items:center;color:var(--muted);font-size:13px;position:relative}
+.ftile .pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ftile .bd{padding:16px}
+.ftile h4{margin:0 0 4px;font-size:16px}
+.ftile p{margin:0 0 12px;font-size:13.5px;color:var(--muted)}
+.ftile .acts{display:flex;gap:8px;flex-wrap:wrap}
+.lock{max-width:520px;margin:12vh auto;text-align:center;padding:30px}
+.lock h1{font:300 38px/1.05 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;letter-spacing:-.02em}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:120;padding:14px 20px;border-radius:14px;background:var(--ink);color:#f4eee4;font-size:14.5px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;max-width:calc(100% - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:960px){.links,.nav>.btn,body .nav .panelL{display:none!important}#menuB{display:grid;place-items:center}
+  .drawer.show{display:grid;position:fixed;inset:76px 10px auto;z-index:59;padding:16px;border-radius:22px;background:rgba(22,19,16,.92);backdrop-filter:blur(16px);gap:4px}
+  .drawer a{color:#f3ede3;text-decoration:none;min-height:48px;display:flex;align-items:center;padding:0 12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:13px}
+  .imp,.about,.bk,.pg{grid-template-columns:1fr}.frame{aspect-ratio:4/3}
+  .mgrid div{border-right:0;margin-right:0;border-bottom:1px solid rgba(255,255,255,.1)}}
+@media(max-width:800px){body.inpanel #panel{grid-template-columns:1fr}.side{position:sticky;height:auto;flex-direction:row;overflow-x:auto;z-index:5;padding:10px}.side .brand,.side .grow{display:none}.side a{flex:none}
+  .tbl.stack thead{display:none}.tbl.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.tbl.stack td{border:0;padding:3px 16px}.brow{grid-template-columns:110px minmax(0,1fr) 30px}}
+@media(max-width:560px){.two{grid-template-columns:1fr}.hero .ctas{width:100%;max-width:360px}.hero .ctas .btn{flex:1 1 100%}.kv{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.w,.hero .sub,.hero .ctas,.rv{opacity:1;filter:none;transform:none}}
+/* aula del curso */
+#aula{display:none;min-height:100vh;background:var(--paper);color:var(--ink)}
+body.inaula #site,body.inaula .nav,body.inaula #panel{display:none!important}
+body.inaula #aula{display:block}
+.atop{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding:14px max(4vw,16px);background:rgba(242,237,228,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.ab{display:inline-grid;gap:4px;text-decoration:none;color:var(--ink)}.ab b{font:600 19px/.9 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;letter-spacing:.1em;margin-right:-.1em}.ab small{font:600 8px/1 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;opacity:.75}
+.anav{display:flex;gap:4px;flex-wrap:wrap}.anav a{padding:9px 14px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:500;color:var(--ink2)}.anav a[aria-current]{background:var(--ink);color:#f4eee4}
+.cwrap{max-width:1240px;margin:0 auto;padding:clamp(28px,5vw,72px) max(4vw,16px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:start}
+.cwrap1{max-width:1000px;margin:0 auto;padding:0 max(4vw,16px)}.cwrap1.pad{padding-top:clamp(28px,5vw,64px);padding-bottom:64px}
+.chero{background:linear-gradient(180deg,#efe7da,var(--paper))}
+.chero h1,.cwrap1 h1,.amain h1{font:300 clamp(34px,4.4vw,62px)/1.04 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;letter-spacing:-.03em;margin:0 0 14px;text-wrap:balance}
+.cres{font:500 17px/1.4 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;color:var(--green2);margin:0 0 16px}
+.cdesc{font-size:18px;line-height:1.6;color:var(--ink2);max-width:58ch;margin:0 0 26px}
+.cfacts{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:0;margin:0 0 20px;max-width:620px}
+.cfacts li{padding:14px 14px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.cfacts b{display:block;font:300 28px/1 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;letter-spacing:-.02em}.cfacts span{font-size:12.5px;color:var(--muted)}
+.clink{font-weight:600;color:var(--ink)}
+.ccard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,2.6vw,30px);box-shadow:0 24px 60px rgba(60,40,20,.08)}
+.chow{margin:22px 0 0;padding:20px 0 0 20px;border-top:1px solid var(--line);display:grid;gap:10px;font-size:15px;color:var(--ink2)}.chow b{color:var(--ink)}
+.insf{display:grid;gap:12px}.insf h3{font:500 22px/1.1 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;margin:0 0 4px}
+.insf label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--ink2)}
+.insf input{min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:16px}
+.insf .btn{justify-self:start;margin-top:4px}
+.anote{font-size:14px;color:var(--muted);margin:10px 0}
+.astate{display:grid;gap:6px;justify-items:start;padding:16px 18px;border-radius:16px;background:#fbecd2;color:#5b3a10;margin:6px 0 10px}
+.astate.ok{background:#efe4d0;color:#3a2716}.astate b{font-size:16px}.astate span{font-size:14px}.astate .btn{margin-top:6px}
+.cplan{padding:clamp(36px,6vw,80px) 0;background:var(--paper)}
+.cplan h2{font:300 clamp(30px,3.6vw,48px)/1.05 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;letter-spacing:-.025em;margin:0 0 26px}
+.tplan{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.tplan>li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.tn{font:200 34px/1 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;color:var(--green2)}
+.tplan h3{font:500 20px/1.2 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;margin:4px 0 6px}.tplan p{margin:0 0 8px;color:var(--muted);font-size:15px}
+.tplan ul{list-style:none;padding:0;margin:0;display:grid;gap:4px;font-size:15px;color:var(--ink2)}.tplan ul li{display:flex;justify-content:space-between;gap:12px}.tplan ul span{color:var(--muted);font-size:13px;white-space:nowrap}.tplan .tq{color:var(--green2);font-weight:500}
+.th{font:500 15px/1 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;white-space:nowrap;padding-top:8px}
+.alay{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(20px,3vw,44px);padding:clamp(18px,3vw,36px) max(3vw,16px) 60px;align-items:start}
+.aside{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.aprog{font-size:13px;color:var(--muted);margin:0 0 12px}.aprog span{display:block;height:6px;border-radius:6px;background:var(--cream);margin-bottom:8px;overflow:hidden}.aprog span::before{content:"";display:block;height:100%;width:var(--p);background:var(--green)}.aprog b{color:var(--ink)}
+.amod{border-top:1px solid var(--line);padding:10px 0}
+.amt{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-weight:600;font-size:14.5px}.amt span{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--cream);font-size:12px}
+.ck{margin-left:auto;width:16px;height:16px;border-radius:50%;background:var(--green2);position:relative;flex:none}.ck::after{content:"";position:absolute;left:5px;top:3px;width:4px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.amod a{display:grid;grid-template-columns:14px minmax(0,1fr);column-gap:10px;padding:8px 10px;border-radius:10px;text-decoration:none;color:var(--ink2);font-size:14px;line-height:1.35}
+.amod a::before{content:"";grid-row:span 2;width:10px;height:10px;margin-top:4px;border-radius:50%;border:1.5px solid rgba(20,18,16,.3)}
+.amod a.done::before{background:var(--green2);border-color:var(--green2)}
+.amod a small{color:var(--muted);font-size:12px}.amod a:hover{background:var(--cream)}.amod a.on{background:var(--ink);color:#f4eee4}.amod a.on small{color:#cfc4b4}
+.amod a.qz{font-weight:600}
+.crumb{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--green2);margin:0 0 10px}
+.ahome{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;margin:10px 0 30px;padding:24px;border-radius:24px;background:var(--card);border:1px solid var(--line)}
+.ring{--p:0;width:132px;height:132px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(closest-side,var(--card) 79%,transparent 80% 100%),conic-gradient(var(--green) calc(var(--p)*1%),var(--cream) 0)}
+.ring b{font:300 34px/1 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif}.ring span{font-size:12px;color:var(--muted)}
+.lead2{font-size:18px;line-height:1.5;margin:0 0 14px;color:var(--ink2)}
+.mgrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.mcard{display:grid;gap:8px;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.mcard:hover{border-color:rgba(20,18,16,.3)}.mcard .mn{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--green2)}.mcard b{font:500 18px/1.25 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif}
+.mbar{height:5px;border-radius:5px;background:var(--cream);overflow:hidden}.mbar i{display:block;height:100%;background:var(--green)}.mcard small{color:var(--muted);font-size:12.5px}
+.lbody{display:grid;gap:22px}
+.lvid{border-radius:20px;overflow:hidden;background:#120f0c;aspect-ratio:16/9}.lvid video{width:100%;height:100%;display:block;background:#000}
+.lvid.empty{display:grid;place-items:center;color:#cfc4b4;font-size:14px;padding:20px;text-align:center}
+.ltext{max-width:70ch;font-size:17px;line-height:1.7;color:var(--ink2)}.ltext h3{font:500 22px/1.25 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;color:var(--ink);margin:28px 0 8px}.ltext p{margin:0 0 14px}.ltext ul{margin:0 0 16px;padding-left:22px}.ltext li{margin:4px 0}
+.ltext blockquote{margin:16px 0;padding:14px 18px;border-left:3px solid var(--green2);background:var(--card);border-radius:0 12px 12px 0;font-size:15.5px}
+.ladj{padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:grid;gap:8px}.ladj h3{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.ladj a{font-weight:600;color:var(--ink)}
+.lnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line)}
+.qform{display:grid;gap:16px;max-width:760px}
+.qform fieldset{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:18px 20px;margin:0;display:grid;gap:8px}
+.qform legend{display:flex;gap:10px;font:500 17px/1.4 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;padding:0;margin-bottom:6px;float:left;width:100%}
+.qform legend span{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--cream);font-size:13px}
+.qform label{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:12px;cursor:pointer;font-size:15.5px}
+.qform label:hover{background:var(--cream)}.qform input{margin-top:4px;accent-color:var(--green)}
+.qform fieldset.right{border-color:#bda27a;background:#f3ead9}.qform fieldset.wrong{border-color:#e0a896;background:#fbeee9}
+.cert{background:#fbf7ef;border-radius:6px;padding:14px;box-shadow:0 30px 80px rgba(60,40,20,.18);margin:0 auto 22px;max-width:900px}
+.cin{border:1.5px solid #cdb48c;outline:1px solid #cdb48c;outline-offset:-8px;padding:clamp(26px,5vw,60px) clamp(20px,5vw,64px);text-align:center;background:radial-gradient(120% 80% at 50% 0%,#fffdf8,#f6efe2)}
+.clogo{display:inline-grid;gap:6px;margin-bottom:clamp(18px,3vw,32px)}.clogo b{font:600 clamp(20px,2.4vw,28px)/.9 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;letter-spacing:.14em;margin-right:-.14em}.clogo small{font:600 clamp(8px,.9vw,10px)/1 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;color:var(--muted)}
+.ck1{font:200 clamp(28px,4.4vw,54px)/1.05 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 18px}
+.ck2{margin:0;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.cname{font:500 clamp(26px,3.8vw,46px)/1.15 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;margin:10px auto 14px;padding-bottom:12px;border-bottom:1px solid #cdb48c;max-width:20ch;text-wrap:balance}
+.ck3{max-width:56ch;margin:0 auto;font-size:clamp(15px,1.5vw,17px);line-height:1.6;color:var(--ink2)}
+.cfoot{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:end;margin-top:clamp(24px,4vw,44px);font-size:13px}.cfoot span{display:block;color:var(--muted);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}.cfoot b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.csig i{display:block;width:150px;height:1px;background:#8a7559;margin:0 auto 8px}
+.cact2{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.vform{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 22px}.vform input{flex:1 1 260px;min-height:52px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:#fff;font:500 18px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+/* panel: curso */
+#panel .btn.ghost,#aula .btn.ghost,#cdlg .btn.ghost{color:var(--ink)}
+#cdb .qed textarea{min-height:64px}
+.ctabs{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}.ctabs button{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;cursor:pointer}.ctabs button[aria-selected=true]{background:var(--ink);color:#f4eee4;border-color:var(--ink)}
+.ctabs .badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--amber);color:#fff;font-size:11.5px;margin-left:4px}
+.tbl td.acts{white-space:nowrap;text-align:right}.tbl td.acts .btn{margin-left:6px}
+.box.warn{background:#fbecd2;border-color:#ecd6a8;margin-bottom:14px;font-size:14.5px}
+.cmods{display:grid;gap:12px;margin-top:14px}.cmod{display:grid;gap:12px}
+.cmh{display:flex;justify-content:space-between;align-items:center;gap:10px}.cmh h3{margin:0}
+.cmt{display:flex;gap:8px;flex-wrap:wrap}
+.cmod label{display:grid;gap:6px;font-size:13px;font-weight:600}
+.cmod input{min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:15px}
+.clist{margin:0;padding:0;list-style:none;display:grid;gap:6px}.clist li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid var(--line)}.clist small{display:block;color:var(--muted);font-size:12px}
+.frow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;padding:10px 12px;border:1px dashed var(--line);border-radius:12px}
+.lnk{border:0;background:none;color:var(--red);text-decoration:underline;cursor:pointer;font-size:13px;padding:0 4px}
+#cdlg{width:min(760px,calc(100% - 24px));max-height:calc(100vh - 40px);border:0;border-radius:22px;padding:0;background:var(--paper);color:var(--ink);box-shadow:0 30px 90px rgba(0,0,0,.3)}
+#cdlg::backdrop{background:rgba(20,18,16,.4)}
+#cdb{padding:24px}.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.dh h2{font:300 28px/1.1 Outfit,'Avenir Next',Avenir,'Segoe UI',system-ui,sans-serif;margin:0}
+.dact{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:6px}
+#cdb textarea{min-height:120px}
+.qed{display:grid;gap:12px}.qed fieldset{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px;display:grid;gap:8px;margin:0}.qed legend{font-weight:600;font-size:13px;padding:0 4px}
+.qed textarea,.qed input[data-o]{width:100%;min-height:42px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:15px}
+.qop{display:flex;gap:10px;align-items:center}.qop input[type=radio]{flex:none;width:20px;height:20px;accent-color:var(--green)}
+@media(max-width:900px){.cwrap{grid-template-columns:1fr}.alay{grid-template-columns:1fr}.aside{position:static;max-height:none;order:2}.cfacts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ahome{grid-template-columns:1fr;justify-items:start}.tplan>li{grid-template-columns:40px minmax(0,1fr)}.th{grid-column:2;padding:0}.cfoot{grid-template-columns:1fr;justify-items:center}.atop{padding:10px 14px}.anav a{padding:8px 10px;font-size:13px}}
+
+/* portada con fondo oscuro (Java Brown de la paleta) */
+.hero{background:radial-gradient(70% 62% at 50% 38%,#3a2823 0%,#231815 55%,#160f0d 100%);--ink:#F5EFC6;--ink2:#e9e1c4;--muted:#c9b9a6;color:var(--ink)}
+.hero .btn:not(.ghost){background:#F5EFC6;color:#231815}
+.hero .btn.ghost{color:#F5EFC6}
+.hero .kshadow{background:radial-gradient(closest-side,rgba(0,0,0,.6),rgba(0,0,0,0))}
+
+/* navidad (solo en diciembre) */
+.xm{display:none}
+html.navidad .xm{display:block}
+.xsnow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.xlights{position:absolute;left:0;right:0;top:86px;height:60px;z-index:3;pointer-events:none;overflow:visible}
+.xlights .w{fill:none;stroke:rgba(245,239,198,.28);stroke-width:1.3}
+.xlights .b{animation:xtw 3.2s ease-in-out infinite}
+.xlights .b:nth-child(3n){animation-delay:-1.1s}.xlights .b:nth-child(3n+1){animation-delay:-2.2s}.xlights .b:nth-child(2n){animation-duration:4.1s}
+@keyframes xtw{0%,100%{opacity:.95}50%{opacity:.45}}
+.xgreet{position:absolute;z-index:2;left:0;top:0;margin:0;white-space:nowrap;font:600 11px/1 Outfit,'Avenir Next',Avenir,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#e3c87a;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.xlights .b{animation:none}}
+
+/* ===== portada 3D: computadora retro ===== */
+.h3{position:relative;--hi:#4D0E12;--pill:#4D0E12;--pillt:#F5EFC6;color:var(--hi)}
+.h3sc{height:760vh;position:relative}
+.h3st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(120% 90% at 50% 38%,#dbe6f1 0%,#A5BCD6 55%,#8aa5c6 100%)}
+.h3giant{position:absolute;left:0;right:0;top:14vh;text-align:center;font-weight:600;font-size:17.6vw;line-height:.9;letter-spacing:-.045em;color:var(--hi);user-select:none;white-space:nowrap;margin:0}
+.h3giant small{position:absolute;right:5vw;top:100%;margin-top:-.2em;font-size:.12em;font-weight:300;letter-spacing:.7em;opacity:.8}
+.h3st canvas#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.h3cap{position:absolute;left:clamp(18px,4vw,56px);bottom:clamp(24px,6vh,64px);max-width:min(440px,84vw);z-index:5}
+.h3cap .e{font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;opacity:.75;margin-bottom:12px}
+.h3cap h1,.h3cap h2{font-size:clamp(28px,3.6vw,52px);font-weight:500;letter-spacing:-.03em;line-height:1;margin:0}
+.h3cap em{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic}
+.h3cap p{margin-top:14px;font-size:clamp(14px,1.2vw,17px);line-height:1.5;font-weight:300;max-width:380px}
+.h3cap .go{display:inline-block;margin-top:20px;background:var(--pill);color:var(--pillt);padding:14px 26px;border-radius:99px;font-weight:500;font-size:15px;text-decoration:none}
+.h3cap>div{transition:opacity .45s,transform .45s}
+.h3cap>div.off{opacity:0;transform:translateY(14px);position:absolute;left:0;bottom:0;pointer-events:none}
+.h3hint{position:absolute;left:50%;bottom:clamp(18px,4vh,38px);transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:var(--ink);cursor:pointer;font:500 12px/1 inherit;letter-spacing:.24em;text-transform:uppercase;padding:10px 16px;transition:opacity .4s}
+.h3hint .t{background:rgba(251,248,228,.88);padding:8px 14px;border-radius:99px;box-shadow:0 4px 14px rgba(35,24,21,.12)}
+.h3hint svg{width:34px;height:34px;padding:6px;border-radius:50%;background:var(--pill);color:var(--pillt);animation:h3bob 1.6s ease-in-out infinite;box-sizing:border-box}
+.h3hint.off{opacity:0;pointer-events:none}
+.h3hint:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:12px}
+@keyframes h3bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.h3st{cursor:pointer}.h3st .h3cap a,.h3st .h3cap button{cursor:pointer}
+.h3prog i{cursor:pointer;position:relative}.h3prog i::after{content:"";position:absolute;inset:-9px -12px}
+@media(max-width:760px){.h3hint{left:auto;right:12px;bottom:92px;transform:none;padding:6px}.h3hint .t{display:none}.h3cap{max-width:calc(100vw - 96px)}}
+@media(prefers-reduced-motion:reduce){.h3hint svg{animation:none}}
+.h3prog{position:absolute;right:clamp(18px,4vw,56px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:5}
+.h3prog i{width:6px;height:6px;border-radius:50%;background:var(--hi);opacity:.25;transition:.3s}
+.h3prog i.on{opacity:1;height:26px;border-radius:6px}
+.h3 .xsnow{z-index:2}.h3 .xlights{top:84px}
+.h3 .xgreet{left:clamp(18px,4vw,56px);right:auto;top:98px;color:#4D0E12;font-size:12px}
+@media(max-width:760px){.h3prog{display:none}.h3giant{top:13vh;font-size:19vw}.h3cap{bottom:28px}.h3 .xgreet{top:88px}}
+.h3ag{position:fixed;right:10px;bottom:84px;z-index:56;width:150px;height:150px;border:0;background:none;padding:0;cursor:pointer;opacity:0;transform:translateY(26px) scale(.8);pointer-events:none;transition:opacity .5s,transform .6s cubic-bezier(.2,1.2,.3,1);-webkit-tap-highlight-color:transparent}
+.h3ag.on{opacity:1;transform:translate(var(--tx,0),var(--ty,0));pointer-events:auto;animation:h3b 4.2s ease-in-out 1.4s infinite}
+@keyframes h3b{50%{transform:translate(var(--tx,0),calc(var(--ty,0px) - 6px))}}
+.h3ag img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 12px 12px rgba(35,24,21,.3));pointer-events:none}
+.h3ag img.gl{filter:none;opacity:0;transform:translateY(-80%)}
+.h3ag.on img.gl{opacity:1;transform:none;transition:transform .8s cubic-bezier(.3,1.6,.4,1) .6s,opacity .15s .55s}
+.h3ag:focus-visible{outline:2px solid #4D0E12;outline-offset:4px;border-radius:20px}
+.agent{bottom:244px}
+canvas.xsnowF{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:58}
+body.inpanel canvas.xsnowF,body.inaula canvas.xsnowF,body.inpanel .h3ag,body.inaula .h3ag{display:none!important}
+@media(max-width:760px){.h3ag{width:96px;height:96px;right:6px;bottom:80px}.agent{bottom:186px}}
+@media(prefers-reduced-motion:reduce){.h3ag.on{animation:none}}
+/* divisiones */
+.dv{background:var(--paper);color:#4D0E12;padding:clamp(80px,14vw,200px) clamp(18px,5vw,80px)}
+.dv-kick{font-size:13px;letter-spacing:.3em;font-weight:500;margin-bottom:28px;opacity:.7}
+.dv h3{font-size:clamp(38px,6.6vw,104px);font-weight:500;letter-spacing:-.04em;line-height:.95;max-width:14ch;margin:0}
+.dv h3 em{font-family:'Instrument Serif',serif;font-weight:400}
+.dv-lead{margin:28px 0 0;max-width:560px;font-size:clamp(16px,1.5vw,21px);line-height:1.5;font-weight:300}
+.dv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:clamp(40px,7vw,100px)}
+@media(max-width:1000px){.dv-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:620px){.dv-grid{grid-template-columns:1fr}}
+.dv-card{background:#fbf8e6;border-radius:34px;padding:34px 30px 38px;box-shadow:0 1px 0 #fff inset,0 24px 50px -28px rgba(77,14,18,.35);min-height:320px;display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.dv-card .top{display:flex;justify-content:space-between;align-items:center}
+.dv-card .top b{font-size:13px;letter-spacing:.2em;font-weight:500;opacity:.55}
+.dv-card .soon{font-size:11px;letter-spacing:.16em;text-transform:uppercase;border:1.5px solid currentColor;border-radius:99px;padding:6px 12px}
+.dv-card small{display:block;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;opacity:.65;margin-bottom:10px}
+.dv-card h4{font-size:30px;font-weight:500;letter-spacing:-.02em;margin:0 0 10px;line-height:1.1}
+.dv-card p{font-size:15px;line-height:1.5;font-weight:300;margin:0}
+.dv-card .cact{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+.dv-card form.wl{margin-top:18px}.dv-card .wl input{background:transparent;border:1.5px solid currentColor;color:inherit;min-width:140px}
+.dv-card .wl input::placeholder{color:inherit;opacity:.55}.dv-card .wlm{color:inherit}
+.dv-card:nth-child(2){background:#A5BCD6}.dv-card:nth-child(3){background:#4D0E12;color:#F5EFC6}.dv-card:nth-child(4){background:#fbf8e6}.dv-card:nth-child(5){background:#e6dea8}.dv-card:nth-child(6){background:#231815;color:#F5EFC6}
+.dv-card:nth-child(3) .btn,.dv-card:nth-child(6) .btn{background:#F5EFC6;color:#4D0E12}
+.dv-slogan{margin-top:clamp(60px,10vw,140px);font-size:clamp(28px,5vw,76px);letter-spacing:-.035em;font-weight:500;line-height:1}
+.dv-slogan em{font-family:'Instrument Serif',serif;font-weight:400}
+</style>
+</head>
+<body>
+<nav class="nav" id="nav" aria-label="Principal">
+  <a class="brand" href="#inicio" aria-label="Cuantum Group"><b>CUANTUM</b><small class="grp" aria-hidden="true"><i>G</i><i>R</i><i>O</i><i>U</i><i>P</i></small></a>
+  <div class="links"><a href="#divisiones">Divisiones</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a></div>
+  <a class="panelL ed-only" href="#panel-resumen">Panel</a>
+  <a class="btn light" href="#agenda">Agenda una asesoría</a>
+  <button id="menuB" aria-label="Abrir menú" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 6h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+</nav>
+<div class="drawer" id="drawer"><a href="#divisiones">Divisiones</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a><a href="#agenda">Agenda una asesoría</a><a class="ed-only" href="#panel-resumen">Panel</a></div>
+
+<div id="site">
+  <header class="h3" id="inicio" data-tone="light"><div class="h3sc" id="h3sc"><section class="h3st" id="h3st">
+<p class="h3giant" role="img" aria-label="Cuantum Group">CUANTUM<small>GROUP</small></p>
+<canvas id="gl" aria-hidden="true"></canvas>
+<p class="xgreet xm" id="xgreet">Felices fiestas</p>
+<div class="h3prog"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<button class="h3hint" id="h3hint" type="button" aria-label="Seguir bajando"><span class="t" id="h3hintT">Baja para explorar</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="h3cap" id="h3cap">
+ <div data-i="-1"><div class="e">Conectamos datos con decisiones.</div><h1>Diferentes disciplinas.<br><em>Una misma visión.</em></h1><a class="go" href="#divisiones">Conoce las divisiones</a></div>
+ <div class="off" data-i="0"><div class="e">01 · CUANTUM Advisory</div><h2>Contabilidad y <em>Tributación</em></h2><p>Gestionamos tus obligaciones contables y fiscales con estrategia, precisión y visión empresarial.</p></div>
+ <div class="off" data-i="1"><div class="e">02 · CUANTUM Legal</div><h2>Legal y <em>Corporativo</em></h2><p>Acompañamos a tu empresa desde su constitución hasta cada etapa de su evolución.</p></div>
+ <div class="off" data-i="2"><div class="e">03 · CUANTUM Studio</div><h2><em>Marketing</em></h2><p>Construimos marcas y estrategias que conectan con las personas e impulsan negocios.</p></div>
+ <div class="off" data-i="3"><div class="e">04 · CUANTUM Trade</div><h2>Comercio <em>Exterior</em></h2><p>Simplificamos tus importaciones y conectamos tu negocio con nuevas oportunidades.</p></div>
+ <div class="off" data-i="4"><div class="e">05 · CUANTUM Academy</div><h2><em>Academia</em></h2><p>Transformamos el conocimiento en competencias para personas y organizaciones.</p></div>
+ <div class="off" data-i="5"><div class="e">06 · CUANTUM Tech · Próximamente</div><h2>Tecnología Contable <em>y Finanzas</em></h2><p>Automatizamos tu contabilidad y ordenamos tus finanzas en un solo programa, para que dediques menos tiempo a registrar y más a decidir.</p></div>
+</div>
+</section></div></header>
+
+  <section class="film" id="historia" data-tone="dark" aria-label="Del caos al orden">
+    <div class="vbox" id="vbox">
+      <video id="vid" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+      <div class="vscrim" id="vscrim"></div>
+      <p class="vphr" data-a="2.0" data-b="3.75">Facturas.</p>
+      <p class="vphr" data-a="3.95" data-b="5.7">Impuestos.</p>
+      <p class="vphr" data-a="5.9" data-b="7.65" style="font-size:clamp(34px,9.6cqw,100px);padding:0 6%;text-wrap:balance">Estados financieros.</p>
+      <p class="vphr" data-a="7.85" data-b="9.6">Plazos.</p>
+      <p class="vcap" id="vcap" data-a="12.9" data-b="14.45">Conectamos <b>datos</b> con <b>decisiones.</b></p>
+      <button class="vplay" id="vplay" type="button" hidden aria-label="Reproducir video">▶</button>
+    </div>
+  </section>
+
+  <section class="dv" id="divisiones" data-tone="light"><div class="dv-kick rv">C U A N T U M　G R O U P</div><h3 class="rv">Diferentes disciplinas. <em>Una misma visión.</em></h3><p class="dv-lead rv">Integramos contabilidad, estrategia, derecho y tecnología para acompañar a las empresas en cada etapa de su crecimiento.</p>
+<div class="dv-grid rv" id="dvGrid"></div><div class="dv-slogan rv">Conectamos <em>datos</em> con <em>decisiones.</em></div></section>
+
+  <section class="method" data-tone="dark">
+    <div class="band">
+      <h2 class="h2 rv">Lo que encuentras en CUANTUM</h2>
+      <div class="mgrid"><div class="rv"><h3>Visión clara</h3><p>Entendemos tu negocio antes de actuar.</p></div><div class="rv"><h3>Estructura sólida</h3><p>Ordenamos la base contable, tributaria y administrativa.</p></div><div class="rv"><h3>Acompañamiento real</h3><p>No solo cumplimos; te ayudamos a avanzar.</p></div></div>
+    </div>
+  </section>
+
+  <section class="band about" id="nosotros" data-tone="light">
+    <div class="frame wide rv"><div class="ph kb" data-foto="nosotros"><div class="fb"></div><img alt="Equipo de Cuantum"><div class="blinds"></div></div><a class="hint" data-hint="nosotros" href="#panel-fotos">Sube la foto del equipo en Panel → Fotos</a></div>
+    <div>
+      <p class="kick rv">Nosotros</p>
+      <h2 class="h2 rv">Diferentes perspectivas. <b>Una misma visión.</b></h2>
+      <div class="story-txt rv">
+        <p class="lead">Somos Cuantum, un grupo multidisciplinario que integra contabilidad, finanzas y economía para brindar soluciones empresariales con una visión integral.</p>
+        <p>Nacemos de la experiencia profesional, el compromiso familiar y la convicción de que la información financiera debe ser mucho más que una obligación: debe convertirse en una herramienta para crecer.</p>
+        <p>Combinamos conocimiento, tecnología y análisis para acompañar a empresas y profesionales, respaldados por una red de especialistas en materia legal, tributaria y societaria.</p>
+        <p>Creemos en las relaciones a largo plazo, la transparencia y el valor de tomar decisiones con fundamento.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="agenda" id="agenda" data-tone="dark">
+    <div class="band">
+      <p class="kick rv">Agenda</p>
+      <h2 class="h2 rv">Agenda una asesoría.</h2>
+      <p class="lead rv">Completa la frase y listo.</p>
+      <form class="letter rv" id="bkForm" novalidate>
+        <p class="ltxt">Hola, soy <input id="fN" class="fi" placeholder="tu nombre" autocomplete="name" required aria-label="Tu nombre"> de <input id="fE" class="fi" placeholder="tu empresa" autocomplete="organization" aria-label="Empresa (opcional)">. Quiero una asesoría sobre <span class="fsw"><select id="sSvc" class="fs" aria-label="Servicio"></select></span> el <span class="fsw"><select id="sDay" class="fs" aria-label="Día"></select></span> a las <span class="fsw"><select id="sHour" class="fs" aria-label="Hora"></select></span>. Pueden escribirme a <input id="fM" class="fi" type="email" placeholder="tu correo" autocomplete="email" required aria-label="Correo"> o llamarme al <input id="fT" class="fi" type="tel" placeholder="tu teléfono" autocomplete="tel" required aria-label="Teléfono">.</p>
+        <label class="lnote"><span>Si quieres, cuéntanos un poco más (opcional)</span><textarea id="fX" rows="2" placeholder="Por ejemplo: tengo una declaración pendiente y quiero revisarla."></textarea></label>
+        <div class="lfoot"><button class="btn light" id="bkGo" type="submit">Agendar asesoría</button><p class="bkmsg" id="bkMsg"></p><p class="err" id="bkErr" role="alert"></p></div>
+      </form>
+      <div class="ticket" id="bkDone" role="status">
+        <div class="tk"><p class="tkh">CUANTUM GROUP</p><p class="tks">Asesoría agendada</p><dl id="bkDoneTxt"></dl><p class="tkf">Te esperamos. Te confirmaremos por correo.</p></div>
+        <button class="btn sm ghost" id="bkAgain" type="button">Agendar otra</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot" id="contacto" data-tone="dark">
+    <div class="band">
+      <p class="big" role="img" aria-label="Cuantum Group">CUANTUM<span class="grp"><i>G</i><i>R</i><i>O</i><i>U</i><i>P</i></span></p>
+      <div class="cgrid" id="cgrid"></div>
+      <div class="legal"><span>© 2026 Cuantum Group · Conectamos datos con decisiones</span><a href="#agenda">Agenda una asesoría</a></div>
+    </div>
+  </footer>
+</div>
+<a class="wa" id="wa" href="#" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<div id="aula"><header class="atop" id="atop"></header><main id="aview"></main></div>
+<dialog id="cdlg" aria-label="Editar contenido del curso"><div id="cdb"></div></dialog>
+<div id="panel">
+  <aside class="side" id="side">
+    <a class="brand" href="#inicio" aria-label="Cuantum Group"><b>CUANTUM</b><small class="grp" aria-hidden="true"><i>G</i><i>R</i><i>O</i><i>U</i><i>P</i></small></a>
+    <a href="#panel-resumen" data-s="resumen"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5"/><rect x="11" y="11" width="6" height="6" rx="1.5"/></svg>Resumen</a>
+    <a href="#panel-agenda" data-s="agenda"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M3 8h14M7 2v4M13 2v4"/></svg>Calendario</a>
+    <a href="#panel-asesorias" data-s="asesorias"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h12M4 10h12M4 15h8"/></svg>Asesorías<span class="badge" id="badge" hidden></span></a>
+    <a href="#panel-modulos" data-s="modulos"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="11" y="3" width="6" height="6" rx="1" stroke-dasharray="2 2"/><rect x="3" y="11" width="6" height="6" rx="1"/><rect x="11" y="11" width="6" height="6" rx="1"/></svg>Módulos</a>
+    <a href="#panel-curso" data-s="curso"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 7.5 10 4l7.5 3.5L10 11z"/><path d="M5.5 9v4.2c1.3 1.2 2.8 1.8 4.5 1.8s3.2-.6 4.5-1.8V9M17.5 7.5V12"/></svg>Curso<span class="badge" id="cbadge" hidden></span></a>
+    <a href="#panel-clientes" data-s="clientes"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="7" r="3.2"/><path d="M3.5 17a6.5 6.5 0 0 1 13 0"/></svg>Clientes</a>
+    <a href="#panel-fotos" data-s="fotos"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="14" height="12" rx="2"/><circle cx="8" cy="9" r="1.6"/><path d="M4 15l4-4 3 3 2-2 3 3"/></svg>Fotos</a>
+    <a href="#panel-ajustes" data-s="ajustes"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="2.6"/><path d="M10 2.5v2.2M10 15.3v2.2M2.5 10h2.2M15.3 10h2.2M4.7 4.7l1.6 1.6M13.7 13.7l1.6 1.6M4.7 15.3l1.6-1.6M13.7 6.3l1.6-1.6"/></svg>Ajustes</a>
+    <span class="grow"></span>
+    <a href="#inicio"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 4H4v12h12v-4M11 3h6v6M17 3l-8 8"/></svg>Ver sitio</a>
+  </aside>
+  <main class="main" id="pmain"></main>
+</div>
+<div class="dr" id="dr"><div class="bg" data-close></div><div class="pane" id="drp" role="dialog" aria-modal="true" aria-label="Detalle de la asesoría"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* Cuantum · conector con Supabase (sin librerías). Hace que la web use window.claude.use('db'|'user'|'assets')
+   con la misma forma de siempre, pero guardando en la base de datos propia. */
+(()=>{
+'use strict';
+const URL_='https://iikegrvmiihsbqywlwvt.supabase.co',KEY='sb_publishable_OT62b2eGQefcrHLYkkHfmw__Y_YJl_g',SK='cuantum.auth.v1';
+const enc=encodeURIComponent;
+let sess=null,recovery=false,adminP=null;
+
+/* ---------- sesión ---------- */
+try{sess=JSON.parse(localStorage.getItem(SK)||'null')}catch(e){}
+const store=s=>{sess=s;adminP=null;try{s?localStorage.setItem(SK,JSON.stringify(s)):localStorage.removeItem(SK)}catch(e){}};
+// vuelta desde un enlace del correo (confirmar cuenta / recuperar contraseña)
+(()=>{const h=location.hash.slice(1);if(!/access_token=/.test(h))return;const p=new URLSearchParams(h);
+  const at=p.get('access_token'),rt=p.get('refresh_token');
+  if(at&&rt){let u=null;try{u=JSON.parse(atob(at.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))}catch(e){}
+    store({access_token:at,refresh_token:rt,expires_at:+(p.get('expires_at')||0)||Math.floor(Date.now()/1000)+3600,user:{id:u&&u.sub,email:u&&u.email,is_anonymous:false}});
+    recovery=p.get('type')==='recovery';history.replaceState(null,'',location.pathname+location.search+(recovery?'':'#inicio'))}})();
+
+async function auth(path,body,method='POST',tok){
+  const r=await fetch(URL_+'/auth/v1'+path,{method,headers:{apikey:KEY,'Content-Type':'application/json',...(tok?{Authorization:'Bearer '+tok}:{})},body:body===undefined?undefined:JSON.stringify(body)});
+  let j=null;try{j=await r.json()}catch(e){}
+  if(!r.ok){const e=new Error((j&&(j.msg||j.error_description||j.message))||('auth '+r.status));e.status=r.status;e.code=j&&(j.error_code||j.code);throw e}
+  return j}
+const toSess=j=>({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600),user:j.user});
+let refP=null;
+async function token(){
+  if(!sess)return null;
+  if(sess.expires_at-60>Date.now()/1000)return sess.access_token;
+  if(!refP)refP=auth('/token?grant_type=refresh_token',{refresh_token:sess.refresh_token}).then(j=>{store(toSess(j));return sess.access_token}).catch(()=>{store(null);return null}).finally(()=>{refP=null});
+  return refP}
+let ensP=null;
+function ensure(){ // sesión anónima para quien solo visita (una sola vez, aunque lo pidan varios a la vez)
+  return ensP||(ensP=(async()=>{if(await token())return;
+    try{const j=await auth('/signup',{data:{}});if(j&&j.access_token)store(toSess(j))}catch(e){}})())}
+const isAnon=()=>!sess||!sess.user||sess.user.is_anonymous===true||!sess.user.email;
+
+/* ---------- REST ---------- */
+async function rest(path,o={}){
+  const t=await token();
+  const r=await fetch(URL_+'/rest/v1'+path,{method:o.method||'GET',headers:{apikey:KEY,'Content-Type':'application/json',...(t?{Authorization:'Bearer '+t}:{}),...(o.headers||{})},body:o.body===undefined?undefined:JSON.stringify(o.body)});
+  if(!r.ok){let j=null;try{j=await r.json()}catch(e){}
+    const e=new Error((j&&j.message)||('rest '+r.status));e.status=r.status;e.pg=j&&j.code;
+    e.code=(r.status===401||r.status===403||(j&&j.code==='42501'))?'invalid_argument':'unavailable';throw e}
+  if(r.status===204)return null;const tx=await r.text();return tx?JSON.parse(tx):null}
+
+const split=p=>{const i=p.indexOf('/');return[p.slice(0,i),p.slice(i+1)]};
+const live=new Map();let seq=0;
+const snapDoc=(path,row)=>({id:split(path)[1],exists:!!row,data:()=>row?row.data:undefined,metadata:{fromCache:false}});
+const snapCol=rows=>({docs:rows.map(r=>({id:r.id,exists:true,data:()=>r.data,metadata:{fromCache:false}})),size:rows.length,empty:!rows.length,metadata:{fromCache:false}});
+function listen(col,fetcher,cb,eb){
+  const id=++seq;let last,stop=false,busy=false;
+  const run=async()=>{if(stop||busy)return;busy=true;try{const v=await fetcher();const j=JSON.stringify(v);if(j!==last){last=j;cb(v)}}catch(e){if(eb&&last===undefined){last='err';try{eb(e)}catch(x){}}}finally{busy=false}};
+  const iv=setInterval(()=>{if(!document.hidden)run()},col==='ocupados'||col==='config'||col==='curso'?12000:7000);
+  live.set(id,{col,run});run();
+  return()=>{stop=true;clearInterval(iv);live.delete(id)}}
+const bump=col=>live.forEach(l=>{if(l.col===col)l.run()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)live.forEach(l=>l.run())});
+
+function docRef(path){const[col,id]=split(path);
+  const get=async()=>{const rows=await rest('/docs?select=data&path=eq.'+enc(path));return rows&&rows[0]?rows[0]:null};
+  return{
+    async get(){return snapDoc(path,await get())},
+    async set(data){
+      try{await rest('/docs?on_conflict=path',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:{path,col,id,data,updated_at:new Date().toISOString()}})}
+      catch(e){if(col==='ocupados'&&(e.status===401||e.status===403||e.status===409))throw{taken:1};throw e}
+      bump(col)},
+    async delete(){await rest('/docs?path=eq.'+enc(path),{method:'DELETE'});bump(col)},
+    onSnapshot(cb,eb){return listen(col,async()=>{const r=await get();return r?{data:r.data}:null},v=>cb(snapDoc(path,v)),eb)}}}
+
+function colRef(col,flt='',lim=0){
+  const q=()=>rest('/docs?select=id,data&col=eq.'+enc(col)+flt+(lim?'&limit='+lim:'')+'&order=id.asc').then(r=>r||[]);
+  return{
+    async get(){return snapCol(await q())},
+    onSnapshot(cb,eb){return listen(col,q,v=>cb(snapCol(v)),eb)},
+    where(f,op,v){if(op!=='==')throw new Error('solo ==');return colRef(col,flt+'&data->>'+enc(f)+'=eq.'+enc(String(v)),lim)},
+    limit(n){return colRef(col,flt,n)}}}
+
+const db={doc:docRef,collection:c=>colRef(c)};
+
+/* ---------- administración ---------- */
+const isAdmin=()=>adminP||(adminP=(async()=>{if(isAnon())return false;try{return (await rest('/rpc/is_admin',{method:'POST',body:{}}))===true}catch(e){return false}})());
+
+async function seedIfEmpty(){
+  try{const r=await rest('/docs?select=path&path=eq.curso%2Finfo');if(r&&r.length)return;
+    const seed=await fetch('seed.json').then(x=>x.ok?x.json():null);if(!seed)return;
+    const rows=Object.entries(seed).map(([path,data])=>{const[col,id]=split(path);return{path,col,id,data,updated_at:new Date().toISOString()}});
+    await rest('/docs?on_conflict=path',{method:'POST',headers:{Prefer:'resolution=ignore-duplicates,return=minimal'},body:rows});
+    ['curso','lecciones','quiz','config'].forEach(bump)}catch(e){}}
+
+const user={async id(){return sess&&sess.user?sess.user.id:null},
+  async canEdit(){const a=await isAdmin();if(a)seedIfEmpty();return a},
+  async can(){return true}};
+const assets={async upload(file){
+  const t=await token(),a=new Uint8Array(16);crypto.getRandomValues(a);const id=[...a].map(b=>b.toString(16).padStart(2,'0')).join('');
+  const r=await fetch(URL_+'/storage/v1/object/blobs/'+id,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+t,'Content-Type':file.type||'application/octet-stream','x-upsert':'false'},body:file});
+  if(!r.ok)throw new Error('upload '+r.status);return{id}}};
+
+/* ---------- ventana de acceso ---------- */
+let dlg=null;
+function css(){if(document.getElementById('authcss'))return;const s=document.createElement('style');s.id='authcss';s.textContent=`
+#authdlg{border:0;border-radius:22px;padding:0;max-width:min(420px,92vw);width:100%;background:#fbf8e4;color:#231815;box-shadow:0 30px 80px rgba(35,24,21,.35);font:15px/1.5 inherit}
+#authdlg::backdrop{background:rgba(35,24,21,.55);backdrop-filter:blur(3px)}
+#authdlg form{padding:28px 26px 24px;display:grid;gap:12px}
+#authdlg h2{margin:0 0 2px;font-size:24px;font-weight:500}
+#authdlg p{margin:0;color:#4A2E27}
+#authdlg label{display:grid;gap:5px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#4A2E27}
+#authdlg input{font:inherit;font-size:16px;text-transform:none;letter-spacing:0;padding:12px 14px;border:1px solid #4A2E2755;border-radius:12px;background:#fff;color:#231815}
+#authdlg .row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#authdlg button{font:inherit;cursor:pointer}
+#authdlg .go{background:#231815;color:#F5EFC6;border:0;border-radius:999px;padding:13px 22px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:13px}
+#authdlg .go[disabled]{opacity:.5}
+#authdlg .lk{background:none;border:0;padding:0;color:#4D0E12;text-decoration:underline;font-size:14px}
+#authdlg .msg{min-height:20px;font-size:14px;color:#4D0E12}
+#authdlg .msg.ok{color:#1f5b2f}`;document.head.appendChild(s)}
+function openLogin(mode='in',note=''){
+  css();if(!dlg){dlg=document.createElement('dialog');dlg.id='authdlg';document.body.appendChild(dlg)}
+  const up=mode==='up',rec=mode==='rec',nw=mode==='new';
+  dlg.innerHTML=`<form method="dialog" novalidate><h2>${nw?'Nueva contraseña':rec?'Recuperar contraseña':up?'Crear cuenta':'Entrar'}</h2>
+    <p>${note||(nw?'Escribe tu nueva contraseña.':rec?'Te enviaremos un enlace al correo.':up?'Con tu cuenta puedes inscribirte al curso y guardar tu avance.':'Usa tu correo y contraseña.')}</p>
+    ${nw?'':'<label>Correo<input name="email" type="email" autocomplete="email" required></label>'}
+    ${rec?'':`<label>Contraseña<input name="pw" type="password" autocomplete="${up||nw?'new-password':'current-password'}" minlength="8" required></label>`}
+    <div class="msg" role="alert"></div>
+    <div class="row"><button class="go" type="submit">${nw?'Guardar':rec?'Enviar enlace':up?'Crear cuenta':'Entrar'}</button>
+    <span>${mode==='in'?'<button class="lk" type="button" data-m="up">Crear cuenta</button> · <button class="lk" type="button" data-m="rec">Olvidé mi contraseña</button>':'<button class="lk" type="button" data-m="in">Ya tengo cuenta</button>'}</span></div>
+    <div class="row"><button class="lk" type="button" data-x>Cerrar</button></div></form>`;
+  const f=dlg.querySelector('form'),msg=f.querySelector('.msg'),go=f.querySelector('.go');
+  f.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>openLogin(b.dataset.m));
+  f.querySelector('[data-x]').onclick=()=>dlg.close();
+  f.onsubmit=async e=>{e.preventDefault();msg.className='msg';msg.textContent='';
+    const email=(f.email&&f.email.value||'').trim().toLowerCase(),pw=f.pw?f.pw.value:'';
+    if(!nw&&!/^\S+@\S+\.\S+$/.test(email)){msg.textContent='Escribe un correo válido.';return}
+    if(!rec&&pw.length<8){msg.textContent='La contraseña debe tener al menos 8 caracteres.';return}
+    go.disabled=true;
+    try{
+      if(rec){await auth('/recover',{email});msg.className='msg ok';msg.textContent='Listo. Revisa tu correo y abre el enlace.'}
+      else if(nw){await auth('/user',{password:pw},'PUT',await token());msg.className='msg ok';msg.textContent='Contraseña guardada.';setTimeout(()=>{dlg.close();location.hash='inicio';location.reload()},900)}
+      else if(up){const j=await auth('/signup',{email,password:pw});
+        if(j&&j.access_token){store(toSess(j));location.reload()}
+        else{msg.className='msg ok';msg.textContent='Te enviamos un correo para confirmar tu cuenta. Ábrelo y vuelve a entrar.'}}
+      else{store(toSess(await auth('/token?grant_type=password',{email,password:pw})));location.reload()}
+    }catch(x){const m=String(x.message||'');
+      msg.textContent=/invalid login/i.test(m)?'Correo o contraseña incorrectos.':/already|registered/i.test(m)?'Ese correo ya tiene cuenta. Prueba entrar.':/not confirmed/i.test(m)?'Falta confirmar tu correo. Revisa tu bandeja.':/rate|too many|seconds/i.test(m)?'Demasiados intentos. Espera un momento.':'No se pudo. Intenta de nuevo.'}
+    go.disabled=false};
+  if(!dlg.open)dlg.showModal()}
+async function logout(){try{const t=await token();if(t)await auth('/logout',{},'POST',t)}catch(e){}store(null);location.hash='inicio';location.reload()}
+
+window.cuantumAuth={anon:isAnon,email:()=>sess&&sess.user&&sess.user.email||'',open:openLogin,logout};
+window.claude={use:async n=>{
+  if(n==='db')return db;
+  if(n==='user'){await ensure();return user}
+  if(n==='assets'){await ensure();return (await isAdmin())?assets:null}
+  return null}};
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-login],[data-logout]');if(!t)return;e.preventDefault();t.hasAttribute('data-logout')?logout():openLogin(t.dataset.login==='up'?'up':'in')});
+if(recovery)addEventListener('DOMContentLoaded',()=>openLogin('new'));
+})();
+
+</script>
+<script>
+{
+'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,lerp=(a,b,t)=>a+(b-a)*t,S=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)},eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const use=n=>{try{return window.claude&&typeof window.claude.use==='function'?Promise.resolve(window.claude.use(n)).catch(()=>null):Promise.resolve(null)}catch(e){return Promise.resolve(null)}};
+const toastEl=$('#toast');let tT=0;const toast=m=>{toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>toastEl.classList.remove('show'),3400)};
+const ICON={c:'<path d="M4 4h12v12H4zM4 8h12M8 8v8"/>',t:'<path d="M5 3h10v14l-2.5-1.5L10 17l-2.5-1.5L5 17zM8 7h4M8 10h4"/>',f:'<path d="M3 16l4-5 3 3 4-6 3 4M3 3v14h14"/>',e:'<circle cx="10" cy="10" r="7"/><path d="M3 10h14M10 3c2.5 3 2.5 11 0 14M10 3c-2.5 3-2.5 11 0 14"/>',i:'<path d="M2 13h16l-2 4H4zM5 13V8h10v5M8 8V5h4v3"/>',a:'<path d="M4 17V7l6-4 6 4v10M8 17v-5h4v5"/>',b:'<path d="M3 5c3-1 5-1 7 1 2-2 4-2 7-1v11c-3-1-5-1-7 1-2-2-4-2-7-1zM10 6v11"/>',s:'<rect x="3" y="4" width="14" height="10" rx="1.5"/><path d="M7 17h6M10 14v3M6 10l2 1.5 3-4 3 2.5"/>',l:'<path d="M10 3v14M6 17h8M4 7h12M6 7l-2.5 5h5zM14 7l-2.5 5h5z"/>'};
+const MODS=[
+  {k:'contabilidad',t:'Contabilidad y Tributación',br:'CUANTUM Advisory',sh:'contabilidad y tributación',ic:'c',d:'Gestionamos tus obligaciones contables y fiscales con estrategia, precisión y visión empresarial.',st:'visible',agenda:1},
+  {k:'legal',t:'Legal y Corporativo',br:'CUANTUM Legal',sh:'legal',ic:'l',d:'Acompañamos a tu empresa desde su constitución hasta cada etapa de su evolución.',st:'visible',agenda:1},
+  {k:'marketing',t:'Marketing',br:'CUANTUM Studio',sh:'marketing',ic:'m',d:'Construimos marcas y estrategias que conectan con las personas e impulsan negocios.',st:'visible',agenda:1},
+  {k:'importaciones',t:'Comercio Exterior',br:'CUANTUM Trade',sh:'comercio exterior',ic:'i',d:'Simplificamos tus importaciones y conectamos tu negocio con nuevas oportunidades.',st:'visible',agenda:1},
+  {k:'capacitaciones',t:'Academia',br:'CUANTUM Academy',sh:'academia',ic:'b',d:'Transformamos el conocimiento en competencias para personas y organizaciones.',st:'visible',agenda:1,tema:''},
+  {k:'sistema',t:'Tecnología Contable y Finanzas',br:'CUANTUM Tech',sh:'tecnología',ic:'s',d:'Automatizamos tu contabilidad y ordenamos tus finanzas en un solo programa, para que dediques menos tiempo a registrar y más a decidir.',st:'proximamente'}];
+const MSTATES=[['visible','Visible'],['proximamente','Próximamente'],['oculto','Oculto']];
+const modsAll=()=>MODS.map(m=>({...m,...((cfg.modulos||{})[m.k]||{})})),modsVis=()=>modsAll().filter(m=>m.st!=='oculto');
+const agendaMods=()=>modsAll().filter(m=>m.agenda&&m.st==='visible').map(m=>m.t);
+const allSvcNames=()=>{const st=new Set(modsAll().filter(m=>m.agenda).map(m=>m.t));bookings.forEach(b=>b.servicio&&st.add(b.servicio));return[...st]};
+const joinEs=a=>{if(a.length<2)return a.join('');const last=a[a.length-1];return a.slice(0,-1).join(', ')+(/^(i|hi)(?!e)/i.test(last)?' e ':' y ')+last};
+const DEF={modulos:{},fotos:{},horario:{inicio:'09:00',fin:'17:00',dur:60,dias:[1,2,3,4,5]},contacto:{telefono:'',email:'',direccion:'',whatsapp:'',atencion:''}};
+const ESTADOS=[['nueva','Nueva'],['confirmada','Confirmada'],['atendida','Atendida'],['cancelada','Cancelada']];
+const estLabel=e=>(ESTADOS.find(x=>x[0]===e)||ESTADOS[0])[1];
+let cfg=JSON.parse(JSON.stringify(DEF)),db=null,user=null,assets=null,me=null,editor=false,canWrite=null,capsReady=false;
+let ocup={},bookings=[],estados={},interes=[],panelLive=false,loadedA=false;
+const idOk=s=>typeof s==='string'&&/^[A-Za-z0-9_\-.:~@+]{1,200}$/.test(s);
+
+/* ---------- fechas y horarios ---------- */
+const pad=n=>String(n).padStart(2,'0'),ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,parseY=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const fDay=new Intl.DateTimeFormat('es',{weekday:'short'}),fLong=new Intl.DateTimeFormat('es',{weekday:'long',day:'numeric',month:'long'}),fShort=new Intl.DateTimeFormat('es',{day:'numeric',month:'short'});
+const toMin=h=>{const[a,b]=String(h).split(':').map(Number);return a*60+(b||0)},toHM=m=>`${pad(Math.floor(m/60))}:${pad(m%60)}`;
+const slotsOf=()=>{const h=cfg.horario||DEF.horario,out=[],d=+h.dur||60;for(let m=toMin(h.inicio);m+d<=toMin(h.fin);m+=d)out.push(toHM(m));return out};
+const sid=(f,h)=>f+'_'+h.replace(':','-');
+const workDays=n=>{const dias=(cfg.horario&&cfg.horario.dias)||DEF.horario.dias,out=[];let d=addD(new Date(),1);while(out.length<n){if(dias.includes(d.getDay()))out.push(new Date(d));d=addD(d,1)}return out};
+
+/* ---------- sitio: contenido ---------- */
+let modSig='',selMod='';
+const KEYL={contabilidad:'C',tributacion:'T',capacitaciones:'A',marketing:'M',sistema:'S',legal:'L',importaciones:'I',finanzas:'F',economia:'E'};
+const telNum=v=>{let d=String(v||'').replace(/\D/g,'');if(/^5930\d{8,9}$/.test(d))d='593'+d.slice(4);return d};
+function cardHTML(m,i){const soon=m.st==='proximamente',wa=telNum(m.wa);let tag='',act='';
+  if(m.k==='capacitaciones'){tag='<span class="soon">Curso de 10 horas</span>';act='<div class="cact"><a class="btn" href="#curso">Ver el curso</a></div>'}
+  else if(soon){tag='<span class="soon">Próximamente</span>';act=`<form class="wl" data-m="${esc(m.k)}" novalidate><input type="email" placeholder="tu@correo.com" aria-label="Correo para avisarte de ${esc(m.t)}"><button class="btn sm" type="submit">Avísame</button><p class="wlm" role="status"></p></form>`}
+  else if(m.agenda)act=`<div class="cact"><a class="btn" href="#agenda" data-pick="${esc(m.t)}">Agendar asesoría</a></div>`;
+  return`<article class="dv-card"><div class="top"><b>${pad(i+1)}</b>${tag}</div><div><small>${esc(m.br||'')}</small><h4>${esc(m.t)}</h4><p>${esc(m.d)}</p>${act}</div></article>`}
+function renderMods(){
+  const ms=modsVis(),sig=JSON.stringify([ms,editor]);if(sig===modSig)return;modSig=sig;
+  $('#dvGrid').innerHTML=ms.map(cardHTML).join('');
+  watchRv()}
+$('#dvGrid').addEventListener('click',e=>{const p=e.target.closest('[data-pick]');if(p){bk.svc=p.dataset.pick;renderBooking()}});
+$('#dvGrid').addEventListener('submit',async e=>{const f=e.target.closest('form.wl');if(!f)return;e.preventDefault();const em=$('input',f).value.trim(),msg=$('.wlm',f);msg.classList.remove('ok');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){msg.textContent='Escribe un correo válido.';return}
+  if(!db||!me){msg.textContent='No pudimos conectar. Recarga la página e intenta de nuevo.';return}
+  try{const ref=db.doc('interesados/'+me),cur=await ref.get(),items=cur.exists&&Array.isArray(cur.data().items)?cur.data().items.slice():[];
+    if(!items.some(x=>x.modulo===f.dataset.m&&x.email===em))items.push({id:'w'+Date.now().toString(36),modulo:f.dataset.m,email:em,creado:Date.now()});
+    await ref.set({items,upd:Date.now()});msg.textContent='Listo, te avisaremos cuando esté disponible.';msg.classList.add('ok');$('input',f).value=''}
+  catch(x){msg.textContent=x&&x.code==='invalid_argument'?'No tienes permiso para anotarte en este prototipo.':'No se pudo guardar. Intenta de nuevo.'}});
+
+/* ---------- historia: video ---------- */
+const vbox=$('#vbox'),vid=$('#vid'),vphr=$$('.vphr'),vcap=$('#vcap'),vscrim=$('#vscrim'),vplay=$('#vplay');let vVis=false;
+const vMob=matchMedia('(max-width:700px) and (orientation:portrait)');
+const vSrc=()=>{const m=vMob.matches,k=m?'45':'169';vbox.classList.toggle('v45',m);if(vid.dataset.k===k)return;vid.dataset.k=k;vid.poster=`media/historia-${k}.jpg`;vbox.style.backgroundImage=`url(media/historia-${k}.jpg)`;vid.src=`media/historia-${k}.mp4`;if(vVis&&!reduced)vid.play().catch(()=>{vplay.hidden=false})};
+vSrc();vMob.addEventListener('change',vSrc);
+const vTry=()=>{if(reduced){vplay.hidden=!vid.paused;return}vid.play().then(()=>{vplay.hidden=true}).catch(()=>{vplay.hidden=false})};
+vplay.addEventListener('click',()=>{vid.play().then(()=>{vplay.hidden=true}).catch(()=>{})});
+vid.addEventListener('pause',()=>{if(vVis&&reduced)vplay.hidden=false});
+function filmFrame(){
+  const t=vid.currentTime||0,still=vid.paused&&t<.05,fade=x=>x;let mo=0;
+  vphr.forEach(el=>{const a=+el.dataset.a,b=+el.dataset.b,o=still?0:S(a,a+.35,t)*(1-S(b-.35,b,t));mo=Math.max(mo,o);el.style.opacity=o.toFixed(3);el.style.filter=o<.99?`blur(${((1-o)*10).toFixed(1)}px)`:'none';el.style.transform=`translateY(${((1-o)*12).toFixed(1)}px)`});
+  vscrim.style.opacity=mo.toFixed(3);
+  const a=+vcap.dataset.a,b=+vcap.dataset.b,oc=still?1:S(a,a+.5,t)*(1-S(b-.4,b,t));vcap.style.opacity=fade(oc).toFixed(3);vcap.style.transform=`translateY(${((1-oc)*10).toFixed(1)}px)`}
+const story=vbox;
+/* ---------- movimiento general ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+const watchRv=()=>$$('.rv:not(.in)').forEach(el=>io.observe(el));watchRv();
+new IntersectionObserver(es=>es.forEach(e=>{vVis=e.isIntersecting;if(vVis)vTry();else vid.pause()}),{threshold:.25}).observe(vbox);
+const nav=$('#nav'),tones=$$('[data-tone]');
+function loop(time){
+  if(!document.body.classList.contains('inpanel')){
+    let tone='dark';for(const el of tones){const r=el.getBoundingClientRect();if(r.top<=40&&r.bottom>40){tone=el.dataset.tone;break}}nav.classList.toggle('light',tone==='light');
+    if(vVis)filmFrame()}
+  requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+const menuB=$('#menuB'),drawer=$('#drawer');menuB.addEventListener('click',()=>{const o=drawer.classList.toggle('show');menuB.setAttribute('aria-expanded',o)});drawer.addEventListener('click',e=>{if(e.target.closest('a')){drawer.classList.remove('show');menuB.setAttribute('aria-expanded','false')}});
+
+/* ---------- fotos y contacto desde el panel ---------- */
+function applyCfg(){
+  $$('[data-foto]').forEach(ph=>{const id=cfg.fotos&&cfg.fotos[ph.dataset.foto],img=$('img',ph);if(idOk(id)){const src='https://iikegrvmiihsbqywlwvt.supabase.co/storage/v1/object/public/blobs/'+encodeURIComponent(id);if(img.getAttribute('src')!==src){img.classList.remove('on');img.onload=()=>img.classList.add('on');img.src=src}}else{img.removeAttribute('src');img.classList.remove('on')}});
+  $$('[data-hint]').forEach(h=>h.classList.toggle('show',!idOk(cfg.fotos&&cfg.fotos[h.dataset.hint])));
+  const c=cfg.contacto||{},wa=telNum(c.whatsapp),it=[];
+  if(c.telefono)it.push(['Teléfono',c.telefono,'tel:+'+telNum(c.telefono)]);
+  if(c.email)it.push(['Correo',c.email,'mailto:'+c.email]);
+  if(c.direccion)it.push(['Oficina',c.direccion]);
+  if(c.atencion)it.push(['Horario',c.atencion]);
+  if(wa)it.push(['WhatsApp',/\d/.test(c.whatsapp)&&/\s/.test(c.whatsapp)?c.whatsapp:'+'+wa,'https://wa.me/'+wa]);
+  $('#cgrid').innerHTML=it.length?it.map(([k,v,h])=>`<div><h4>${esc(k)}</h4><p>${h?`<a href="${esc(h)}">${esc(v)}</a>`:esc(v)}</p></div>`).join(''):`<div><h4>Contacto</h4><p>Escríbenos desde la agenda y te respondemos en el día.</p></div>`+(editor?`<div><h4>Para el equipo</h4><p><a href="#panel-ajustes">Agrega teléfono, correo, dirección y WhatsApp en Panel → Ajustes</a></p></div>`:'');
+  const waEl=$('#wa');waEl.classList.toggle('show',!!wa);if(wa)waEl.href='https://wa.me/'+wa;
+  renderMods();renderBooking()}
+
+/* ---------- agenda ---------- */
+const bk={svc:'',day:'',hour:''};let bkBusy=false;
+const measCv=document.createElement('canvas').getContext('2d');
+const textW=(el,txt,w)=>{const cs=getComputedStyle(el);measCv.font=`${w||cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;return measCv.measureText(txt).width};
+const fitIn=el=>{const v=el.value||'',w=Math.max(v?textW(el,v):0,textW(el,el.placeholder||'',300));el.style.width=`min(100%, ${Math.ceil(w*1.04)+20}px)`};
+const fitSel=el=>{const o=el.options[el.selectedIndex];el.style.width=`calc(${Math.ceil(textW(el,o?o.textContent:'—'))+8}px + 1.2em)`};
+addEventListener('resize',()=>{$$('#bkForm .fi').forEach(fitIn);$$('#bkForm .fs').forEach(fitSel)});document.fonts&&document.fonts.ready.then(()=>{$$('#bkForm .fi').forEach(fitIn);$$('#bkForm .fs').forEach(fitSel)});
+const DAYS=10;
+function renderBooking(){
+  const svcs=agendaMods();if(!svcs.includes(bk.svc))bk.svc=svcs[0]||'';
+  const days=workDays(DAYS).map(ymd),hs=slotsOf(),free=d=>hs.filter(h=>!ocup[sid(d,h)]);
+  if(!days.includes(bk.day)||!free(bk.day).length)bk.day=days.find(d=>free(d).length)||'';
+  if(!bk.day||!hs.includes(bk.hour)||ocup[sid(bk.day,bk.hour)])bk.hour=bk.day?free(bk.day)[0]||'':'';
+  const sS=$('#sSvc'),sD=$('#sDay'),sH=$('#sHour');
+  sS.innerHTML=svcs.length?svcs.map(t=>`<option value="${esc(t)}"${t===bk.svc?' selected':''}>${esc(t.toLowerCase())}</option>`).join(''):'<option>…</option>';sS.disabled=!svcs.length;
+  sD.innerHTML=days.map(d=>{const n=free(d).length;return`<option value="${d}"${d===bk.day?' selected':''}${n?'':' disabled'}>${esc(fLong.format(parseY(d)))}${n?'':' (lleno)'}</option>`}).join('');
+  sH.innerHTML=bk.day?hs.map(h=>{const tk=!!ocup[sid(bk.day,h)];return`<option value="${h}"${h===bk.hour?' selected':''}${tk?' disabled':''}>${h}${tk?' (ocupado)':''}</option>`}).join(''):'<option>—</option>';sH.disabled=!bk.day;
+  [sS,sD,sH].forEach(fitSel);
+  const m=$('#bkMsg');let msg='';
+  if(capsReady&&!db)msg='No pudimos conectar con la agenda. Recarga la página.';
+  else if(capsReady&&db&&canWrite===false)msg='Tu acceso a este prototipo es de solo lectura, así que no puedes reservar.';
+  else if(capsReady&&db&&!me)msg='No pudimos identificar tu sesión para guardar la reserva.';
+  m.textContent=msg;m.classList.toggle('show',!!msg);$('#bkGo').disabled=!!msg||bkBusy}
+$('#sSvc').addEventListener('change',e=>{bk.svc=e.target.value;renderBooking()});
+$('#sDay').addEventListener('change',e=>{bk.day=e.target.value;bk.hour='';renderBooking()});
+$('#sHour').addEventListener('change',e=>{bk.hour=e.target.value;renderBooking()});
+$$('#bkForm .fi').forEach(el=>{fitIn(el);el.addEventListener('input',()=>{fitIn(el);el.removeAttribute('aria-invalid')})});
+$('#bkAgain').addEventListener('click',()=>{$('#bkDone').classList.remove('show');$('#bkForm').hidden=false;bk.hour='';renderBooking();$('#bkForm').scrollIntoView({block:'center'})});
+$('#bkForm').addEventListener('submit',async e=>{e.preventDefault();const err=$('#bkErr');err.textContent='';
+  const v={nombre:$('#fN').value.trim(),empresa:$('#fE').value.trim(),telefono:$('#fT').value.trim(),email:$('#fM').value.trim(),mensaje:$('#fX').value.trim()};
+  if(!bk.svc||!bk.day||!bk.hour){err.textContent='No quedan horarios libres en estos días. Escríbenos por WhatsApp.';return}
+  const bad=(id,t)=>{err.textContent=t;$(id).setAttribute('aria-invalid','true');$(id).focus()};
+  if(!v.nombre){bad('#fN','Escribe tu nombre.');return}
+  if(v.telefono.replace(/\D/g,'').length<7){bad('#fT','Escribe un teléfono válido.');return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)){bad('#fM','Escribe un correo válido.');return}
+  if(!db||!me)return;
+  bkBusy=true;renderBooking();$('#bkGo').textContent='Reservando…';
+  const bid='b'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),slot=sid(bk.day,bk.hour),ref=db.doc('ocupados/'+slot);
+  try{const L=await ref.acquire({holder:me,ttlMs:5000});if(!L||!L.acquired)throw{taken:1};
+    const s=await ref.get();if(s.exists&&s.data()&&s.data().ref)throw{taken:1};
+    await ref.set({fecha:bk.day,hora:bk.hour,ref:bid,t:Date.now()});
+    const mine=db.doc('asesorias/'+me),cur=await mine.get(),items=cur.exists&&Array.isArray(cur.data().items)?cur.data().items.slice():[];
+    items.push({id:bid,servicio:bk.svc,fecha:bk.day,hora:bk.hour,...v,creado:Date.now()});
+    await mine.set({items,upd:Date.now()});
+    $('#bkDoneTxt').innerHTML=[['Servicio',bk.svc],['Fecha',fLong.format(parseY(bk.day))],['Hora',bk.hour],['A nombre de',v.nombre+(v.empresa?' · '+v.empresa:'')],['Ref.',bid.slice(-6).toUpperCase()]].map(([k,x])=>`<dt>${esc(k)}</dt><dd>${esc(x)}</dd>`).join('');
+    $('#bkForm').hidden=true;$('#bkDone').classList.add('show');['#fX'].forEach(s=>$(s).value='')}
+  catch(x){if(x&&x.taken){err.textContent='Ese horario acaba de ocuparse. Elige otro.';bk.hour=''}else if(x&&x.code==='invalid_argument'){canWrite=false;err.textContent='No se pudo reservar. Recarga la página e intenta de nuevo.'}else if(x&&x.code==='quota_exceeded')err.textContent='No se pudo guardar la reserva. Escríbenos por WhatsApp.';else err.textContent='No se pudo reservar. Intenta de nuevo.'}
+  finally{bkBusy=false;$('#bkGo').textContent='Agendar asesoría';renderBooking()}});
+
+/* ---------- panel ---------- */
+const pmain=$('#pmain');let sect='resumen',wk=0,flt={est:'todas',svc:'',q:''};
+const estOf=b=>(estados[b.id]&&estados[b.id].estado)||'nueva',notasOf=b=>(estados[b.id]&&estados[b.id].notas)||'';
+const sortB=(a,b)=>(a.fecha+a.hora).localeCompare(b.fecha+b.hora);
+const today=()=>ymd(new Date());
+function lockMsg(){if(!capsReady)return'<div class="lock"><h1>Cargando…</h1><p>Conectando con la base de datos.</p></div>';
+  if(!db||(window.cuantumAuth&&window.cuantumAuth.anon()))return'<div class="lock"><h1>Panel del equipo</h1><p>Entra con tu cuenta de Cuantum para usar el panel.</p><p><button class="btn sm" type="button" data-login="in">Entrar</button> <a class="btn sm ghost" href="#inicio">Volver al sitio</a></p></div>';
+  if(!editor)return'<div class="lock"><h1>Solo para el equipo de Cuantum</h1><p>Tu cuenta no tiene acceso al panel.</p><p><button class="btn sm" type="button" data-logout>Cerrar sesión</button> <a class="btn sm ghost" href="#inicio">Volver al sitio</a></p></div>';return''}
+const head=(t,s,extra='')=>`<div class="ph1"><div><h1>${t}</h1><p>${s}</p></div>${extra}</div>`;
+function renderPanel(){
+  $$('#side a[data-s]').forEach(a=>a.classList.toggle('on',a.dataset.s===sect));
+  const nuevas=bookings.filter(b=>estOf(b)==='nueva').length,bd=$('#badge');bd.hidden=!nuevas;bd.textContent=nuevas;
+  const lm=lockMsg();if(lm){pmain.innerHTML=lm;return}
+  if(!loadedA&&!['fotos','ajustes','modulos','curso'].includes(sect)){pmain.innerHTML=head('Panel','Cargando datos…');return}
+  ({resumen:pResumen,agenda:pAgenda,asesorias:pAses,clientes:pClientes,modulos:pModulos,fotos:pFotos,ajustes:pAjustes,curso:pCurso}[sect]||pResumen)()}
+function pResumen(){
+  const t=today(),wkEnd=ymd(addD(new Date(),7)),act=bookings.filter(b=>estOf(b)!=='cancelada'),up=act.filter(b=>b.fecha>=t).sort(sortB);
+  const n7=up.filter(b=>b.fecha<=wkEnd).length,conf=up.filter(b=>estOf(b)==='confirmada').length,nuevas=bookings.filter(b=>estOf(b)==='nueva').length;
+  const mon=startW(0),days=[0,1,2,3,4].map(i=>ymd(addD(mon,i))).filter(d=>(cfg.horario.dias||[]).includes(parseY(d).getDay())),cap=days.length*slotsOf().length,occ=act.filter(b=>days.includes(b.fecha)).length;
+  const bySvc=allSvcNames().map(s=>[s,act.filter(b=>b.servicio===s).length]),mx=Math.max(1,...bySvc.map(x=>x[1]));
+  pmain.innerHTML=head('Resumen','Lo que está pasando con tus asesorías, en vivo.',`<a class="btn sm" href="#panel-asesorias">Ver asesorías</a>`)+
+  `<div class="kpis"><div class="kpi"><small>Nuevas por revisar</small><b>${nuevas}</b><span>Sin confirmar todavía</span></div><div class="kpi"><small>Próximos 7 días</small><b>${n7}</b><span>Asesorías agendadas</span></div><div class="kpi"><small>Confirmadas</small><b>${conf}</b><span>Desde hoy en adelante</span></div><div class="kpi"><small>Ocupación esta semana</small><b>${cap?Math.round(occ/cap*100):0}%</b><span>${occ} de ${cap} horarios</span></div></div>
+  <div class="pg"><div class="box"><h3>Próximas asesorías</h3>${up.length?`<div class="up">${up.slice(0,6).map(b=>`<button data-id="${esc(b.id)}"><span class="d">${esc(fShort.format(parseY(b.fecha)))}<br>${esc(b.hora)}</span><span class="n">${esc(b.nombre)}<small>${esc(b.servicio)}${b.empresa?' · '+esc(b.empresa):''}</small></span><span class="st ${estOf(b)}">${estLabel(estOf(b))}</span></button>`).join('')}</div>`:'<p class="empty">Todavía no hay asesorías. Cuando alguien agende desde el sitio, aparecerá aquí al instante.</p>'}</div>
+  <div class="box"><h3>Por servicio</h3>${bySvc.map(([s,n])=>`<div class="brow"><span>${esc(s)}</span><span class="tr"><i style="width:${n/mx*100}%"></i></span><b>${n}</b></div>`).join('')}</div></div>`}
+function startW(off){const d=new Date();d.setHours(0,0,0,0);const dow=(d.getDay()+6)%7;return addD(d,-dow+off*7)}
+function pAgenda(){
+  const mon=startW(wk),days=[0,1,2,3,4,5,6].map(i=>addD(mon,i)).filter(d=>(cfg.horario.dias||DEF.horario.dias).includes(d.getDay())),hs=slotsOf(),t=today();
+  const map={};bookings.filter(b=>estOf(b)!=='cancelada').forEach(b=>{map[b.fecha+'|'+b.hora]=b});
+  pmain.innerHTML=head('Calendario',`Semana del ${esc(fShort.format(mon))} al ${esc(fShort.format(addD(mon,6)))}`,`<div class="seg"><button data-w="-1" aria-label="Semana anterior">←</button><button data-w="0">Hoy</button><button data-w="1" aria-label="Semana siguiente">→</button></div>`)+
+  `<div class="cal"><table><thead><tr><th></th>${days.map(d=>`<th class="${ymd(d)===t?'td':''}">${esc(fDay.format(d))} ${d.getDate()}</th>`).join('')}</tr></thead><tbody>${hs.map(h=>`<tr><td class="h">${h}</td>${days.map(d=>{const b=map[ymd(d)+'|'+h];return`<td>${b?`<button class="ev ${estOf(b)}" data-id="${esc(b.id)}"><b>${esc(b.nombre)}</b>${esc(b.servicio)}</button>`:''}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>
+  <p class="note">Los horarios salen de Ajustes. Toca una cita para ver el detalle o cambiar su estado.</p>`}
+function filtered(){const q=flt.q.toLowerCase();return bookings.filter(b=>(flt.est==='todas'||estOf(b)===flt.est)&&(!flt.svc||b.servicio===flt.svc)&&(!q||[b.nombre,b.empresa,b.email,b.telefono,b.servicio].join(' ').toLowerCase().includes(q))).sort((a,b)=>sortB(b,a))}
+function pAses(){
+  const rows=filtered();
+  pmain.innerHTML=head('Asesorías',`${bookings.length} en total · se actualiza en vivo`,`<button class="btn sm" id="csv">Copiar CSV</button>`)+
+  `<div class="tools"><div class="seg" id="estF">${[['todas','Todas'],...ESTADOS].map(([k,l])=>`<button data-e="${k}" aria-pressed="${flt.est===k}">${l}</button>`).join('')}</div><select id="svcF" aria-label="Filtrar por servicio"><option value="">Todos los servicios</option>${allSvcNames().map(s=>`<option ${flt.svc===s?'selected':''}>${esc(s)}</option>`).join('')}</select><input type="search" id="qF" placeholder="Buscar cliente, empresa, correo…" value="${esc(flt.q)}" aria-label="Buscar"></div>`+
+  (rows.length?`<table class="tbl stack"><thead><tr><th>Fecha</th><th>Cliente</th><th>Servicio</th><th>Contacto</th><th>Estado</th></tr></thead><tbody>${rows.map(b=>`<tr tabindex="0" data-id="${esc(b.id)}"><td data-l="Fecha"><b>${esc(fShort.format(parseY(b.fecha)))}</b><small>${esc(b.hora)}</small></td><td data-l="Cliente">${esc(b.nombre)}<small>${esc(b.empresa||'')}</small></td><td data-l="Servicio">${esc(b.servicio)}</td><td data-l="Contacto">${esc(b.email)}<small>${esc(b.telefono)}</small></td><td data-l="Estado"><span class="st ${estOf(b)}">${estLabel(estOf(b))}</span></td></tr>`).join('')}</tbody></table>`:`<div class="box empty">${bookings.length?'Ninguna asesoría coincide con el filtro.':'Todavía no hay asesorías. Haz una reserva de prueba desde el sitio y aparecerá aquí.'}</div>`);
+  const q=$('#qF');q.addEventListener('input',()=>{flt.q=q.value;const pos=q.selectionStart;pAses();const n=$('#qF');n.focus();n.setSelectionRange(pos,pos)})}
+function pClientes(){
+  const m={};bookings.forEach(b=>{const k=(b.email||'').toLowerCase()||b.nombre;const c=m[k]||(m[k]={nombre:b.nombre,empresa:b.empresa,email:b.email,telefono:b.telefono,n:0,ult:'',svcs:new Set()});c.n++;c.svcs.add(b.servicio);if(b.fecha>c.ult){c.ult=b.fecha;c.nombre=b.nombre;c.empresa=b.empresa||c.empresa;c.telefono=b.telefono||c.telefono}});
+  const list=Object.values(m).sort((a,b)=>b.ult.localeCompare(a.ult));
+  pmain.innerHTML=head('Clientes',`${list.length} contactos reunidos desde la agenda`)+(list.length?`<table class="tbl stack"><thead><tr><th>Cliente</th><th>Contacto</th><th>Servicios</th><th class="num">Asesorías</th><th>Última</th></tr></thead><tbody>${list.map(c=>`<tr data-q="${esc(c.email)}"><td data-l="Cliente">${esc(c.nombre)}<small>${esc(c.empresa||'')}</small></td><td data-l="Contacto">${esc(c.email)}<small>${esc(c.telefono)}</small></td><td data-l="Servicios">${esc([...c.svcs].join(', '))}</td><td data-l="Asesorías" class="num">${c.n}</td><td data-l="Última">${esc(fShort.format(parseY(c.ult)))}</td></tr>`).join('')}</tbody></table>`:'<div class="box empty">Los clientes aparecen aquí cuando agendan su primera asesoría.</div>')+
+  `<div class="ph1" style="margin-top:40px"><div><h1>Lista de espera</h1><p>Personas que pidieron aviso de un módulo que aún no está disponible.</p></div></div>`+(interes.length?`<table class="tbl stack"><thead><tr><th>Correo</th><th>Módulo</th><th>Fecha</th></tr></thead><tbody>${interes.slice().sort((a,b)=>(b.creado||0)-(a.creado||0)).map(w=>{const m=modsAll().find(x=>x.k===w.modulo);return`<tr><td data-l="Correo">${esc(w.email)}</td><td data-l="Módulo">${esc(m?m.t:w.modulo)}</td><td data-l="Fecha">${w.creado?esc(new Date(w.creado).toLocaleDateString('es')):'—'}</td></tr>`}).join('')}</tbody></table>`:'<div class="box empty">Cuando alguien pida aviso de un módulo en «Próximamente», aparecerá aquí.</div>')}
+function pModulos(){
+  const ms=modsAll();
+  pmain.innerHTML=head('Módulos','Decide qué servicios se ven en el sitio y edita sus textos. Los cambios se publican al guardar.')+`<form id="modF" class="mods">${ms.map(m=>`<div class="mrow${m.st==='oculto'?' off':''}"><div class="pform"><h3 style="margin:0">${esc(m.t)}</h3><label>Título<input name="${m.k}.t" value="${esc(m.t)}" maxlength="80" required></label><label>Descripción<textarea name="${m.k}.d" maxlength="320" style="min-height:80px">${esc(m.d)}</textarea></label>${m.k==='capacitaciones'?`<label>Tema del curso de 10 horas (la resolución)<input name="capacitaciones.tema" value="${esc(m.tema||'')}" maxlength="140" placeholder="Ejemplo: la Resolución ... del SRI"></label>`:''}</div><div class="seg" role="radiogroup" aria-label="Estado de ${esc(m.t)}">${MSTATES.map(([v,l])=>`<label class="chip" style="display:inline-flex;align-items:center;gap:6px"><input type="radio" name="${m.k}.st" value="${v}" ${m.st===v?'checked':''}>${l}</label>`).join('')}</div></div>`).join('')}<div><button class="btn green" type="submit">Guardar módulos</button></div></form>`}
+const FOTOS=[['nosotros','Nosotros','El equipo o la oficina. Horizontal.']];
+function pFotos(){
+  pmain.innerHTML=head('Fotos','Las fotos reales son las que hacen que el sitio se sienta auténtico.')+(assets?'':'<div class="box" style="margin-bottom:14px">Solo los editores del sitio pueden subir fotos.</div>')+
+  `<div class="ftiles">${FOTOS.filter(([k])=>k!=='importaciones'||modsAll().some(m=>m.k==='importaciones'&&m.st==='visible')).map(([k,t,d])=>{const id=cfg.fotos[k];return`<div class="ftile"><div class="pv">${idOk(id)?`<img src="https://iikegrvmiihsbqywlwvt.supabase.co/storage/v1/object/public/blobs/${encodeURIComponent(id)}" alt="">`:'Sin foto'}</div><div class="bd"><h4>${t}</h4><p>${d}</p><div class="acts">${assets?`<label class="btn sm">Subir foto<input type="file" accept="image/*" data-up="${k}" hidden></label>${idOk(id)?`<button class="btn sm ghost" data-rm="${k}">Quitar</button>`:''}`:''}</div></div></div>`}).join('')}</div>
+  <p class="note">Consejo: busca en bancos gratuitos como Unsplash o Pexels términos como "accounting desk", "financial documents" o "shipping containers port", o genera tus fotos con IA. Usa imágenes de al menos 2000 px de ancho.</p>`}
+function pAjustes(){
+  const h=cfg.horario,c=cfg.contacto,opts=(a,b,st,v)=>{let o='';for(let m=toMin(a);m<=toMin(b);m+=st)o+=`<option ${toHM(m)===v?'selected':''}>${toHM(m)}</option>`;return o};
+  const DN=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+  pmain.innerHTML=head('Ajustes','Horarios de la agenda y datos de contacto del sitio.')+
+  `<form class="pg" id="ajF"><div class="box pform"><h3>Agenda</h3><div class="two"><label>Desde<select name="inicio">${opts('07:00','12:00',30,h.inicio)}</select></label><label>Hasta<select name="fin">${opts('12:00','20:00',30,h.fin)}</select></label></div><label>Duración de cada asesoría<select name="dur">${[30,45,60,90].map(n=>`<option value="${n}" ${+h.dur===n?'selected':''}>${n} minutos</option>`).join('')}</select></label><fieldset style="border:0;padding:0;margin:0"><legend style="font-size:13px;font-weight:600;margin-bottom:8px">Días de atención</legend><div class="seg">${[1,2,3,4,5,6,0].map(d=>`<label class="chip" style="display:inline-flex;align-items:center;gap:6px"><input type="checkbox" name="dia" value="${d}" ${h.dias.includes(d)?'checked':''}>${DN[d]}</label>`).join('')}</div></fieldset></div>
+  <div class="box pform"><h3>Contacto</h3><label>Teléfono<input name="telefono" value="${esc(c.telefono)}" inputmode="tel"></label><label>Correo<input name="email" type="email" value="${esc(c.email)}"></label><label>Dirección<input name="direccion" value="${esc(c.direccion)}"></label><label>Horario de atención<input name="atencion" value="${esc(c.atencion)}" placeholder="Lunes a viernes, 09:00 a 17:00"></label><label>WhatsApp (con código de país)<input name="whatsapp" value="${esc(c.whatsapp)}" inputmode="tel" placeholder="593..."></label></div>
+  <div style="grid-column:1/-1;display:flex;gap:10px"><button class="btn green" type="submit">Guardar cambios</button></div></form>`}
+async function saveCfg(next){if(!db)return false;try{await db.doc('config/sitio').set(next);cfg=next;applyCfg();return true}catch(e){toast(e&&e.code==='invalid_argument'?'No tienes permiso para cambiar los ajustes.':'No se pudo guardar. Intenta de nuevo.');return false}}
+pmain.addEventListener('click',async e=>{
+  const w=e.target.closest('[data-w]');if(w){wk=+w.dataset.w===0?0:wk+ +w.dataset.w;pAgenda();return}
+  const ef=e.target.closest('[data-e]');if(ef){flt.est=ef.dataset.e;pAses();return}
+  const op=e.target.closest('[data-id]');if(op){openB(op.dataset.id);return}
+  const cq=e.target.closest('tr[data-q]');if(cq){flt.q=cq.dataset.q;flt.est='todas';location.hash='panel-asesorias';return}
+  if(e.target.id==='csv'){const cols=['fecha','hora','servicio','nombre','empresa','email','telefono','estado','notas','mensaje'],q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+    const txt=[cols.join(','),...filtered().map(b=>cols.map(c=>q(c==='estado'?estLabel(estOf(b)):c==='notas'?notasOf(b):b[c])).join(','))].join('\n');
+    try{await navigator.clipboard.writeText(txt);toast('CSV copiado. Pégalo en Excel o Google Sheets.')}catch(x){toast('Tu navegador no permitió copiar.')}return}
+  const rm=e.target.closest('[data-rm]');if(rm){const n=JSON.parse(JSON.stringify(cfg));n.fotos[rm.dataset.rm]=null;if(await saveCfg(n)){toast('Foto quitada.');pFotos()}}});
+pmain.addEventListener('keydown',e=>{if(e.key==='Enter'){const r=e.target.closest('tr[data-id]');if(r)openB(r.dataset.id)}});
+pmain.addEventListener('change',async e=>{
+  if(e.target.id==='svcF'){flt.svc=e.target.value;pAses();return}
+  const up=e.target.closest('[data-up]');if(up&&up.files[0]){const f=up.files[0];if(f.size>20*1024*1024){toast('La foto pesa más de 20 MB.');return}toast('Subiendo foto…');
+    try{const r=await assets.upload(f);if(!r||!idOk(r.id))throw 0;const n=JSON.parse(JSON.stringify(cfg));n.fotos[up.dataset.up]=r.id;if(await saveCfg(n)){toast('Foto publicada en el sitio.');pFotos()}}catch(x){toast('No se pudo subir la foto.')}}});
+pmain.addEventListener('submit',async e=>{if(e.target.id!=='modF')return;e.preventDefault();const fd=new FormData(e.target),n=JSON.parse(JSON.stringify(cfg));n.modulos={};
+  MODS.forEach(m=>{const o={st:MSTATES.some(x=>x[0]===fd.get(m.k+'.st'))?fd.get(m.k+'.st'):m.st,t:String(fd.get(m.k+'.t')||m.t).trim().slice(0,80)||m.t,d:String(fd.get(m.k+'.d')||'').trim().slice(0,320)||m.d};
+    if(m.k==='capacitaciones')o.tema=String(fd.get('capacitaciones.tema')||'').trim().slice(0,140);n.modulos[m.k]=o});
+  if(await saveCfg(n)){toast('Módulos guardados. El sitio ya los muestra.');pModulos()}});
+pmain.addEventListener('submit',async e=>{if(e.target.id!=='ajF')return;e.preventDefault();const fd=new FormData(e.target),n=JSON.parse(JSON.stringify(cfg));
+  const dias=fd.getAll('dia').map(Number);if(!dias.length){toast('Elige al menos un día de atención.');return}
+  if(toMin(fd.get('fin'))-toMin(fd.get('inicio'))<+fd.get('dur')){toast('El horario es más corto que una asesoría.');return}
+  n.horario={inicio:fd.get('inicio'),fin:fd.get('fin'),dur:+fd.get('dur'),dias};n.contacto={};['telefono','email','direccion','atencion','whatsapp'].forEach(k=>n.contacto[k]=String(fd.get(k)||'').trim().slice(0,200));
+  if(await saveCfg(n))toast('Ajustes guardados. El sitio ya los muestra.')});
+/* detalle de una asesoría */
+const dr=$('#dr'),drp=$('#drp');let drId=null,lastFocus=null;
+function openB(id){const b=bookings.find(x=>x.id===id);if(!b)return;drId=id;lastFocus=document.activeElement;const est=estOf(b);
+  drp.innerHTML=`<button class="btn sm ghost" data-close style="float:right">Cerrar</button><p class="kick" style="margin:6px 0 0">${esc(b.servicio)}</p><h2>${esc(b.nombre)}</h2><span class="st ${est}">${estLabel(est)}</span>
+  <dl class="kv"><dt>Fecha</dt><dd>${esc(fLong.format(parseY(b.fecha)))} · ${esc(b.hora)}</dd><dt>Empresa</dt><dd>${esc(b.empresa||'—')}</dd><dt>Correo</dt><dd>${esc(b.email)}</dd><dt>Teléfono</dt><dd>${esc(b.telefono)}</dd><dt>Mensaje</dt><dd>${esc(b.mensaje||'—')}</dd><dt>Recibida</dt><dd>${b.creado?esc(new Date(b.creado).toLocaleString('es')):'—'}</dd></dl>
+  <form class="pform" id="stF"><label>Estado<div class="seg">${ESTADOS.map(([k,l])=>`<button type="button" data-st="${k}" aria-pressed="${est===k}">${l}</button>`).join('')}</div></label><label>Notas internas<textarea id="stN" placeholder="Lo que el equipo debe saber de este cliente">${esc(notasOf(b))}</textarea></label><button class="btn green" type="submit">Guardar</button></form>`;
+  dr.classList.add('show');$('[data-close]',drp).focus()}
+const closeDr=()=>{dr.classList.remove('show');drId=null;if(document.body.classList.contains('inpanel'))renderPanel();if(lastFocus&&document.contains(lastFocus))lastFocus.focus()};
+dr.addEventListener('click',async e=>{if(e.target.closest('[data-close]')){closeDr();return}const s=e.target.closest('[data-st]');if(s){$$('[data-st]',drp).forEach(x=>x.setAttribute('aria-pressed',x===s))}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('show'))closeDr()});
+dr.addEventListener('submit',async e=>{e.preventDefault();const b=bookings.find(x=>x.id===drId);if(!b||!db)return;const st=($('[data-st][aria-pressed=true]',drp)||{}).dataset?.st||'nueva',notas=$('#stN').value.slice(0,2000);
+  try{await db.doc('estados/'+b.id).set({estado:st,notas,upd:Date.now()});
+    const ref=db.doc('ocupados/'+sid(b.fecha,b.hora)),s=await ref.get();
+    if(st==='cancelada'){if(s.exists&&s.data().ref===b.id)await ref.delete()}else if(!s.exists)await ref.set({fecha:b.fecha,hora:b.hora,ref:b.id,t:Date.now()});
+    toast('Asesoría actualizada.');closeDr()}catch(x){toast('No se pudo guardar el cambio.')}});
+
+/* ---------- curso: capacitación de 10 horas (aula, evaluaciones, certificado) ---------- */
+const DEF_CURSO={titulo:'Curso de actualización',resolucion:{nombre:'',numero:'',entidad:''},descripcion:'Diez horas para entender la norma, aplicarla en tu empresa y evitar errores, con casos prácticos y evaluación por módulo.',notaMin:70,pdfId:'',
+  modulos:[
+    {id:'m1',titulo:'Contexto y alcance',horas:2,lecciones:[{id:'m1-l1',titulo:'Por qué existe la norma',min:40},{id:'m1-l2',titulo:'Quiénes están obligados',min:40},{id:'m1-l3',titulo:'Vigencia y definiciones clave',min:40}]},
+    {id:'m2',titulo:'Obligaciones principales',horas:2,lecciones:[{id:'m2-l1',titulo:'Qué se debe cumplir',min:40},{id:'m2-l2',titulo:'Registros y documentos de soporte',min:40},{id:'m2-l3',titulo:'Errores frecuentes',min:40}]},
+    {id:'m3',titulo:'Procedimientos y plazos',horas:2,lecciones:[{id:'m3-l1',titulo:'Paso a paso del cumplimiento',min:40},{id:'m3-l2',titulo:'Calendario y vencimientos',min:40},{id:'m3-l3',titulo:'Cómo organizar al equipo',min:40}]},
+    {id:'m4',titulo:'Casos prácticos',horas:2,lecciones:[{id:'m4-l1',titulo:'Caso 1: empresa de servicios',min:40},{id:'m4-l2',titulo:'Caso 2: empresa comercial',min:40},{id:'m4-l3',titulo:'Caso 3: persona natural obligada',min:40}]},
+    {id:'m5',titulo:'Control, sanciones y cierre',horas:2,lecciones:[{id:'m5-l1',titulo:'Controles de la autoridad',min:40},{id:'m5-l2',titulo:'Sanciones y cómo evitarlas',min:40},{id:'m5-l3',titulo:'Lista de verificación final',min:40}]}]};
+let curso=JSON.parse(JSON.stringify(DEF_CURSO)),cursoReal=false,miIns=null,miAcc=null,miProg={lec:{},quiz:{}},miCert=null,cLive=false;
+let cIns=[],cAcc={},cProg={},cCerts=[],cAdminLive=false,ctab='alumnos';
+const lecCache={},quizCache={};
+const LID=/^m\d{1,2}-l\d{1,2}$/,MID=/^m\d{1,2}$/;
+const cleanCurso=v=>{const c=JSON.parse(JSON.stringify(DEF_CURSO));if(!v||typeof v!=='object')return c;
+  ['titulo','descripcion','pdfId'].forEach(k=>{if(typeof v[k]==='string')c[k]=v[k].slice(0,k==='descripcion'?900:200)});
+  if(v.resolucion&&typeof v.resolucion==='object')['nombre','numero','entidad'].forEach(k=>{c.resolucion[k]=typeof v.resolucion[k]==='string'?v.resolucion[k].slice(0,240):''});
+  if(Number.isFinite(+v.notaMin))c.notaMin=Math.min(100,Math.max(1,Math.round(+v.notaMin)));
+  if(Array.isArray(v.modulos)){c.modulos=v.modulos.filter(m=>m&&MID.test(m.id)).slice(0,20).map(m=>({id:m.id,titulo:String(m.titulo||'Módulo').slice(0,160),horas:Number.isFinite(+m.horas)?+m.horas:2,objetivo:typeof m.objetivo==='string'?m.objetivo.slice(0,400):'',
+    lecciones:Array.isArray(m.lecciones)?m.lecciones.filter(l=>l&&LID.test(l.id)).slice(0,20).map(l=>({id:l.id,titulo:String(l.titulo||'Lección').slice(0,160),min:Number.isFinite(+l.min)?Math.round(+l.min):30})):[]}))}
+  return c};
+const allLec=()=>curso.modulos.flatMap(m=>m.lecciones.map(l=>({...l,mid:m.id,mt:m.titulo})));
+const resLabel=()=>{const r=curso.resolucion;return[r.nombre,r.numero&&!r.nombre.includes(r.numero)?r.numero:''].filter(Boolean).join(' · ')};
+const fnv=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)}return(h>>>0).toString(36)};
+const md=t=>{const out=[];let ul=null;String(t||'').replace(/\r/g,'').split('\n').forEach(raw=>{const l=raw.trimEnd();
+  const inl=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+  if(/^\s*[-•]\s+/.test(l)){if(!ul){ul=[];out.push(ul)}ul.push(`<li>${inl(l.replace(/^\s*[-•]\s+/,''))}</li>`);return}ul=null;
+  if(!l.trim()){out.push('');return}
+  if(l.startsWith('## '))out.push(`<h3>${inl(l.slice(3))}</h3>`);else if(l.startsWith('> '))out.push(`<blockquote>${inl(l.slice(2))}</blockquote>`);else out.push(`<p>${inl(l)}</p>`)});
+  return out.map(x=>Array.isArray(x)?`<ul>${x.join('')}</ul>`:x).join('')};
+const estadoAlumno=()=>!db||!me||(window.cuantumAuth&&window.cuantumAuth.anon()&&!editor)?'anon':editor&&!miIns?'editor':!miIns?'nuevo':miAcc&&miAcc.estado==='aprobado'?'aprobado':miAcc&&miAcc.estado==='rechazado'?'rechazado':'pendiente';
+const puedeVer=()=>editor||estadoAlumno()==='aprobado';
+const quizOk=mid=>{const q=miProg.quiz&&miProg.quiz[mid];return!!(q&&q.ok)};
+const hasQuiz=mid=>!quizCache[mid]||quizCache[mid].preguntas.length>0;
+const modDone=m=>m.lecciones.every(l=>miProg.lec&&miProg.lec[l.id])&&(!hasQuiz(m.id)||quizOk(m.id));
+let qPre=false;const preloadQuizzes=()=>{if(qPre||!db)return;qPre=true;Promise.all(curso.modulos.map(m=>loadQuiz(m.id))).then(()=>{if(document.body.classList.contains('inaula'))renderAula();if(document.body.classList.contains('inpanel')&&sect==='curso')renderPanel()})};
+const avance=p=>{const ls=allLec(),done=ls.filter(l=>p.lec&&p.lec[l.id]).length,qm=curso.modulos.filter(m=>hasQuiz(m.id)),qs=qm.length,qd=qm.filter(m=>p.quiz&&p.quiz[m.id]&&p.quiz[m.id].ok).length;const tot=ls.length+qs;return tot?Math.round((done+qd)/tot*100):0};
+const notaProm=p=>{const ns=curso.modulos.map(m=>p.quiz&&p.quiz[m.id]&&p.quiz[m.id].ok?+p.quiz[m.id].nota:null).filter(n=>n!=null);return ns.length?Math.round(ns.reduce((a,b)=>a+b,0)/ns.length):null};
+async function loadQuiz(mid){if(quizCache[mid])return quizCache[mid];let q={salt:'',preguntas:[]};
+  try{if(db){const s=await db.doc('quiz/'+mid).get();const v=s.exists?s.data():null;if(v&&Array.isArray(v.preguntas))q={salt:String(v.salt||''),preguntas:v.preguntas.filter(p=>p&&typeof p.q==='string'&&Array.isArray(p.op)).slice(0,30).map(p=>({q:p.q.slice(0,500),op:p.op.slice(0,6).map(o=>String(o).slice(0,300)),h:String(p.h||'')}))}}}catch(e){}
+  return quizCache[mid]=q}
+async function loadLec(lid){if(lecCache[lid])return lecCache[lid];let v={texto:'',videoId:'',adjuntos:[]};
+  try{if(db){const s=await db.doc('lecciones/'+lid).get();const d=s.exists?s.data():null;if(d)v={texto:typeof d.texto==='string'?d.texto.slice(0,60000):'',videoId:idOk(d.videoId)?d.videoId:'',adjuntos:Array.isArray(d.adjuntos)?d.adjuntos.filter(a=>a&&idOk(a.id)).slice(0,12).map(a=>({n:String(a.n||'Archivo').slice(0,120),id:a.id})):[]}}}catch(e){}
+  return lecCache[lid]=v}
+function startCurso(){if(cLive||!db)return;cLive=true;
+  let lastC='';db.doc('curso/info').onSnapshot(s=>{const v=s.exists?s.data():null,j=JSON.stringify(v);if(j===lastC)return;lastC=j;cursoReal=!!v;curso=cleanCurso(v);qPre=false;window.cuantumCursoRes=resLabel();window.cuantumCurso=cursoReal?{titulo:curso.titulo,numero:curso.resolucion.numero}:null;applyCfg();if(document.body.classList.contains('inaula'))renderAula();if(document.body.classList.contains('inpanel')&&sect==='curso')renderPanel()},()=>{});
+  if(!me)return;
+  const sub=(p,f)=>db.doc(p).onSnapshot(s=>{const b=JSON.stringify([miIns,miAcc,miCert]);f(s.exists?s.data():null);if(document.body.classList.contains('inaula')&&JSON.stringify([miIns,miAcc,miCert])!==b)renderAula()},()=>{});
+  sub('inscripciones/'+me,v=>miIns=v&&typeof v==='object'?v:null);
+  sub('accesos/'+me,v=>miAcc=v&&typeof v==='object'?v:null);
+  db.doc('progreso/'+me).onSnapshot(s=>{const v=s.exists?s.data():null;miProg={lec:v&&typeof v.lec==='object'&&v.lec?v.lec:{},quiz:v&&typeof v.quiz==='object'&&v.quiz?v.quiz:{},ultimo:v&&typeof v.ultimo==='string'?v.ultimo:''};if(document.body.classList.contains('inaula')&&!aRoute.startsWith('aula-'))renderAula()},()=>{});
+  sub('certificados/'+me,v=>miCert=v&&typeof v==='object'&&typeof v.codigo==='string'?v:null)}
+let progBusy=Promise.resolve();
+const saveProg=fn=>progBusy=progBusy.then(async()=>{if(!db||!me)return;const n=JSON.parse(JSON.stringify(miProg));fn(n);n.upd=Date.now();miProg=n;try{await db.doc('progreso/'+me).set(n)}catch(e){toast('No se pudo guardar tu avance.')}});
+
+/* --- vistas del aula --- */
+const aview=$('#aview');
+const aHead=()=>`<a class="ab" href="#inicio" aria-label="Cuantum Group"><b>CUANTUM</b><small class="grp" aria-hidden="true"><i>G</i><i>R</i><i>O</i><i>U</i><i>P</i></small></a><nav class="anav"><a href="#curso"${aRoute==='curso'?' aria-current="page"':''}>El curso</a><a href="#aula"${aRoute.startsWith('aula')?' aria-current="page"':''}>Aula</a><a href="#verificar"${aRoute==='verificar'?' aria-current="page"':''}>Verificar certificado</a></nav>`;
+let aRoute='curso';
+function renderAula(h){if(h!==undefined)aRoute=h||'curso';$('#atop').innerHTML=aHead();
+  const r=aRoute;
+  if(r==='curso')return vCurso();
+  if(r==='verificar')return vVerificar();
+  if(r==='certificado')return vCertificado();
+  if(!puedeVer())return vCurso(true);
+  preloadQuizzes();
+  if(r==='aula')return vAulaHome();
+  const m=r.match(/^aula-(m\d{1,2})-quiz$/);if(m)return vQuiz(m[1]);
+  const l=r.match(/^aula-(m\d{1,2}-l\d{1,2})$/);if(l)return vLeccion(l[1]);
+  vAulaHome()}
+function vCurso(bloqueado){const st=estadoAlumno(),r=curso.resolucion,hrs=curso.modulos.reduce((a,m)=>a+(+m.horas||0),0)||10,nl=allLec().length;
+  const cta={anon:`<p class="anote">Para inscribirte necesitas una cuenta con tu correo.</p><p><button class="btn" type="button" data-login="up">Crear cuenta</button> <button class="btn ghost" type="button" data-login="in">Ya tengo cuenta</button></p>`,
+    nuevo:'',pendiente:`<div class="astate"><b>Tu inscripción está en revisión.</b><span>Te avisaremos por correo cuando el equipo de Cuantum apruebe tu acceso.</span></div>`,
+    aprobado:`<div class="astate ok"><b>Ya tienes acceso.</b><span>Entra al aula y continúa donde te quedaste.</span><a class="btn" href="#aula">Entrar al aula</a></div>`,
+    rechazado:`<div class="astate"><b>Tu inscripción no fue aprobada.</b><span>Escríbenos por WhatsApp si crees que es un error.</span></div>`,
+    editor:`<div class="astate ok"><b>Estás viendo el curso como parte del equipo.</b><span>Puedes revisar el aula completa y editar el contenido en Panel → Curso.</span><a class="btn" href="#aula">Ver el aula</a> <a class="btn ghost" href="#panel-curso">Panel → Curso</a></div>`}[st];
+  aview.innerHTML=`<section class="chero"><div class="cwrap"><div>
+    <p class="kick">Capacitación · ${hrs} horas</p><h1>${esc(curso.titulo)}</h1>
+    ${resLabel()?`<p class="cres">${esc(r.entidad?r.entidad+' · ':'')}${esc(resLabel())}</p>`:`<p class="cres">${editor?'Resolución por definir: agrégala en Panel → Curso.':'Contenido en preparación.'}</p>`}
+    <p class="cdesc">${esc(curso.descripcion)}</p>
+    <ul class="cfacts"><li><b>${hrs} h</b><span>de contenido</span></li><li><b>${curso.modulos.length}</b><span>módulos</span></li><li><b>${nl}</b><span>lecciones</span></li><li><b>${curso.notaMin}/100</b><span>para aprobar</span></li></ul>
+    ${curso.pdfId?`<p><a class="clink" href="https://iikegrvmiihsbqywlwvt.supabase.co/storage/v1/object/public/blobs/${encodeURIComponent(curso.pdfId)}" target="_blank" rel="noopener">Leer la resolución (PDF)</a></p>`:''}
+  </div><div class="ccard">
+    ${bloqueado&&st!=='aprobado'?'<p class="anote">El aula se abre cuando el equipo aprueba tu inscripción.</p>':''}
+    ${cta||''}${st==='nuevo'?insForm():''}
+    <ol class="chow"><li><b>Inscríbete.</b> El equipo de Cuantum revisa y aprueba tu acceso.</li><li><b>Avanza a tu ritmo.</b> Lecciones en video y lectura, con material para descargar.</li><li><b>Evalúate.</b> Un cuestionario al final de cada módulo.</li><li><b>Certifícate.</b> Al aprobar, recibes tu certificado de ${hrs} horas con código de verificación.</li></ol>
+  </div></div></section>
+  <section class="cplan"><div class="cwrap1"><p class="kick">Temario</p><h2>${curso.modulos.length} módulos, ${hrs} horas.</h2>
+    <ol class="tplan">${curso.modulos.map((m,i)=>`<li><div class="tn">${String(i+1).padStart(2,'0')}</div><div><h3>${esc(m.titulo)}</h3>${m.objetivo?`<p>${esc(m.objetivo)}</p>`:''}<ul>${m.lecciones.map(l=>`<li>${esc(l.titulo)}<span>${l.min} min</span></li>`).join('')}<li class="tq">Evaluación del módulo</li></ul></div><div class="th">${m.horas} h</div></li>`).join('')}</ol>
+  </div></section>`;
+  const f=$('#insF');if(f)f.addEventListener('submit',insSubmit)}
+const insForm=()=>`<form class="insf" id="insF" novalidate><h3>Inscripción</h3>
+  <label>Nombres y apellidos (así saldrán en tu certificado)<input name="nombre" autocomplete="name" required maxlength="120"></label>
+  <div class="two"><label>Cédula<input name="cedula" inputmode="numeric" maxlength="13"></label><label>Teléfono<input name="telefono" type="tel" autocomplete="tel" required maxlength="20"></label></div>
+  <label>Correo<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+  <div class="two"><label>Empresa<input name="empresa" autocomplete="organization" maxlength="120"></label><label>Cargo<input name="cargo" maxlength="80"></label></div>
+  <p class="err" id="insErr" role="alert"></p><button class="btn" type="submit">Inscribirme</button></form>`;
+async function insSubmit(e){e.preventDefault();const fd=new FormData(e.target),v={};['nombre','cedula','telefono','email','empresa','cargo'].forEach(k=>v[k]=String(fd.get(k)||'').trim().slice(0,120));const err=$('#insErr');
+  if(v.nombre.split(/\s+/).length<2){err.textContent='Escribe tus nombres y apellidos.';return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)){err.textContent='Escribe un correo válido.';return}
+  if(v.telefono.replace(/\D/g,'').length<7){err.textContent='Escribe un teléfono válido.';return}
+  if(!db||!me)return;try{v.creado=Date.now();await db.doc('inscripciones/'+me).set(v);miIns=v;toast('¡Listo! Recibimos tu inscripción.');renderAula()}catch(x){err.textContent=x&&x.code==='invalid_argument'?'Entra con tu cuenta para inscribirte.':'No se pudo enviar. Intenta de nuevo.'}}
+const sideNav=cur=>`<aside class="aside"><div class="aprog"><span style="--p:${avance(miProg)}%"></span><b>${avance(miProg)}%</b> completado</div>${curso.modulos.map((m,i)=>`<div class="amod${m.lecciones.some(l=>l.id===cur)||cur===m.id+'-quiz'?' open':''}"><p class="amt"><span>${i+1}</span>${esc(m.titulo)}${modDone(m)?'<i class="ck" aria-label="completo"></i>':''}</p>
+  ${m.lecciones.map(l=>`<a href="#aula-${l.id}" class="${l.id===cur?'on':''}${miProg.lec[l.id]?' done':''}">${esc(l.titulo)}<small>${l.min} min</small></a>`).join('')}
+  <a href="#aula-${m.id}-quiz" class="qz${cur===m.id+'-quiz'?' on':''}${quizOk(m.id)?' done':''}">Evaluación<small>${quizOk(m.id)?'Aprobada · '+miProg.quiz[m.id].nota:'Al final del módulo'}</small></a></div>`).join('')}</aside>`;
+function vAulaHome(){const ls=allLec(),next=ls.find(l=>!miProg.lec[l.id])||null,cont=miProg.ultimo&&ls.find(l=>l.id===miProg.ultimo&&!miProg.lec[l.id])||next,all=curso.modulos.every(modDone),p=avance(miProg),nom=(miIns&&miIns.nombre||'').split(' ')[0];
+  aview.innerHTML=`<div class="alay">${sideNav('')}<div class="amain"><p class="kick">Aula</p><h1>${nom?'Hola, '+esc(nom)+'.':'Tu aula.'}</h1>
+  <div class="ahome"><div class="ring" style="--p:${p}"><b>${p}%</b><span>del curso</span></div><div>
+  ${miCert?`<p class="lead2">Aprobaste el curso. Tu certificado está listo.</p><a class="btn" href="#certificado">Ver mi certificado</a>`:all?`<p class="lead2">Completaste todos los módulos. Ya puedes emitir tu certificado.</p><button class="btn" id="emitir" type="button">Emitir mi certificado</button>`:cont?`<p class="lead2">Continúa con <b>${esc(cont.titulo)}</b> · ${esc(cont.mt)}</p><a class="btn" href="#aula-${cont.id}">${p?'Continuar':'Empezar el curso'}</a>`:`<p class="lead2">Te faltan evaluaciones por aprobar.</p>`}
+  ${editor&&!miIns?'<p class="anote">Vista del equipo: tu avance se guarda como prueba.</p>':''}</div></div>
+  <div class="mgrid2">${curso.modulos.map((m,i)=>{const d=m.lecciones.filter(l=>miProg.lec[l.id]).length;return`<a class="mcard${modDone(m)?' done':''}" href="#aula-${(m.lecciones.find(l=>!miProg.lec[l.id])||m.lecciones[0]||{id:m.id+'-quiz'}).id}"><span class="mn">Módulo ${i+1}</span><b>${esc(m.titulo)}</b><span class="mbar"><i style="width:${m.lecciones.length?Math.round(d/m.lecciones.length*100):0}%"></i></span><small>${d} de ${m.lecciones.length} lecciones · ${quizOk(m.id)?'evaluación aprobada':'evaluación pendiente'}</small></a>`}).join('')}</div></div></div>`;
+  const em=$('#emitir');if(em)em.addEventListener('click',emitir)}
+async function vLeccion(lid){const ls=allLec(),i=ls.findIndex(l=>l.id===lid);if(i<0)return vAulaHome();const l=ls[i],m=curso.modulos.find(x=>x.id===l.mid),mi=curso.modulos.indexOf(m),last=m.lecciones[m.lecciones.length-1].id===lid;
+  aview.innerHTML=`<div class="alay">${sideNav(lid)}<div class="amain"><p class="crumb">Módulo ${mi+1} · ${esc(m.titulo)}</p><h1>${esc(l.titulo)}</h1><div id="lbody" class="lbody"><p class="anote">Cargando la lección…</p></div></div></div>`;
+  if(miProg.ultimo!==lid&&me&&!editor)saveProg(n=>n.ultimo=lid);
+  const v=await loadLec(lid);if(aRoute!=='aula-'+lid)return;const done=!!miProg.lec[lid],nx=last?`#aula-${m.id}-quiz`:`#aula-${ls[i+1].id}`;
+  $('#lbody').innerHTML=(v.videoId?`<div class="lvid"><video controls preload="metadata" playsinline src="https://iikegrvmiihsbqywlwvt.supabase.co/storage/v1/object/public/blobs/${encodeURIComponent(v.videoId)}"></video></div>`:editor?'<div class="lvid empty"><p>Sin video todavía. Súbelo en Panel → Curso → Contenido.</p></div>':'')+
+    `<article class="ltext">${v.texto?md(v.texto):`<p class="anote">${editor?'Esta lección aún no tiene texto. Agrégalo en Panel → Curso → Contenido.':'El contenido de esta lección estará disponible pronto.'}</p>`}</article>`+
+    (v.adjuntos.length?`<div class="ladj"><h3>Material</h3>${v.adjuntos.map(a=>`<a href="https://iikegrvmiihsbqywlwvt.supabase.co/storage/v1/object/public/blobs/${encodeURIComponent(a.id)}" target="_blank" rel="noopener">${esc(a.n)}</a>`).join('')}</div>`:'')+
+    `<div class="lnav">${i>0?`<a class="btn ghost" href="#aula-${ls[i-1].id}">Anterior</a>`:'<span></span>'}<button class="btn" id="lok" type="button">${done?'Siguiente':'Marcar como vista y seguir'}</button></div>`;
+  $('#lok').addEventListener('click',async()=>{if(!done)await saveProg(n=>{n.lec=n.lec||{};n.lec[lid]=Date.now()});location.hash=nx});
+  const vd=$('#lbody video');if(vd)vd.addEventListener('ended',()=>{if(!miProg.lec[lid])saveProg(n=>{n.lec=n.lec||{};n.lec[lid]=Date.now()})})}
+async function vQuiz(mid){const m=curso.modulos.find(x=>x.id===mid);if(!m)return vAulaHome();const mi=curso.modulos.indexOf(m);
+  aview.innerHTML=`<div class="alay">${sideNav(mid+'-quiz')}<div class="amain"><p class="crumb">Módulo ${mi+1} · ${esc(m.titulo)}</p><h1>Evaluación</h1><div id="qbody"><p class="anote">Cargando…</p></div></div></div>`;
+  const q=await loadQuiz(mid);if(aRoute!=='aula-'+mid+'-quiz')return;const prev=miProg.quiz&&miProg.quiz[mid],faltan=m.lecciones.filter(l=>!miProg.lec[l.id]);
+  if(!q.preguntas.length){$('#qbody').innerHTML=`<p class="anote">${editor?'Este módulo aún no tiene preguntas. Agrégalas en Panel → Curso → Contenido.':'La evaluación de este módulo estará disponible pronto.'}</p>`;return}
+  $('#qbody').innerHTML=(prev?`<div class="astate${prev.ok?' ok':''}"><b>${prev.ok?'Aprobaste esta evaluación':'Aún no apruebas'} · ${prev.nota}/100</b><span>${prev.intentos} intento${prev.intentos>1?'s':''}. ${prev.ok?'Puedes repetirla si quieres mejorar tu nota.':'Necesitas '+curso.notaMin+' para aprobar. Revisa las lecciones e intenta de nuevo.'}</span></div>`:'')+
+    (faltan.length?`<p class="anote">Te falta${faltan.length>1?'n':''} ${faltan.length} lección${faltan.length>1?'es':''} de este módulo. Puedes rendir la evaluación igual, pero te recomendamos verlas primero.</p>`:'')+
+    `<form class="qform" id="qF">${q.preguntas.map((p,i)=>`<fieldset><legend><span>${i+1}</span>${esc(p.q)}</legend>${p.op.map((o,j)=>`<label><input type="radio" name="p${i}" value="${j}"><span>${esc(o)}</span></label>`).join('')}</fieldset>`).join('')}
+    <p class="err" id="qErr" role="alert"></p><button class="btn" type="submit">Enviar respuestas</button></form>`;
+  $('#qF').addEventListener('submit',async e=>{e.preventDefault();const fd=new FormData(e.target),ans=q.preguntas.map((p,i)=>fd.get('p'+i));
+    if(ans.some(a=>a==null)){$('#qErr').textContent='Responde todas las preguntas.';return}
+    const res=q.preguntas.map((p,i)=>fnv(`${q.salt}|${mid}|${i}|${ans[i]}`)===p.h),nota=Math.round(res.filter(Boolean).length/res.length*100),ok=nota>=curso.notaMin,intentos=((prev&&prev.intentos)||0)+1;
+    const best=prev&&prev.ok&&prev.nota>nota?prev:{nota,ok,intentos,fecha:Date.now()};best.intentos=intentos;
+    await saveProg(n=>{n.quiz=n.quiz||{};n.quiz[mid]=best});
+    $$('#qF fieldset').forEach((f,i)=>f.classList.add(res[i]?'right':'wrong'));$$('#qF input').forEach(x=>x.disabled=true);
+    const nxt=curso.modulos[mi+1];$('#qF button').outerHTML=`<div class="astate${ok?' ok':''}"><b>${ok?'¡Aprobado!':'No alcanzaste la nota mínima'} · ${nota}/100</b><span>${res.filter(Boolean).length} de ${res.length} respuestas correctas.</span>${ok?(nxt?`<a class="btn" href="#aula-${(nxt.lecciones[0]||{id:nxt.id+'-quiz'}).id}">Ir al módulo ${mi+2}</a>`:`<a class="btn" href="#aula">Ver mi avance</a>`):`<button class="btn" type="button" id="qAgain">Intentar de nuevo</button>`}</div>`;
+    const ag=$('#qAgain');if(ag)ag.addEventListener('click',()=>vQuiz(mid))})}
+const certCode=()=>{const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';const r=crypto.getRandomValues(new Uint32Array(8));for(let i=0;i<8;i++)s+=a[r[i]%a.length];return'CQ-'+new Date().getFullYear()+'-'+s.slice(0,4)+'-'+s.slice(4)};
+async function emitir(){if(!db||!me)return;if(!miIns&&!editor){toast('Primero completa tu inscripción.');return}
+  const c={codigo:certCode(),nombre:(miIns&&miIns.nombre)||'Equipo Cuantum (prueba)',curso:curso.titulo,resolucion:resLabel(),horas:curso.modulos.reduce((a,m)=>a+(+m.horas||0),0)||10,nota:notaProm(miProg)||0,fecha:Date.now()};
+  try{await db.doc('certificados/'+me).set(c);miCert=c;location.hash='certificado'}catch(e){toast('No se pudo emitir el certificado.')}}
+const fFecha=new Intl.DateTimeFormat('es',{day:'numeric',month:'long',year:'numeric'});
+const certHTML=c=>`<div class="cert"><div class="cin"><div class="clogo"><b>CUANTUM</b><small class="grp"><i>G</i><i>R</i><i>O</i><i>U</i><i>P</i></small></div>
+  <p class="ck1">Certificado de aprobación</p><p class="ck2">Se certifica que</p><p class="cname">${esc(c.nombre)}</p>
+  <p class="ck3">aprobó el curso <b>${esc(c.curso)}</b>${c.resolucion?` sobre ${esc(c.resolucion)}`:''}, con una duración de <b>${+c.horas||10} horas</b> y una calificación de <b>${+c.nota||0}/100</b>.</p>
+  <div class="cfoot"><div><span>Fecha</span><b>${esc(fFecha.format(new Date(+c.fecha||Date.now())))}</b></div><div class="csig"><i></i><span>Cuantum Group</span></div><div><span>Código</span><b>${esc(c.codigo)}</b></div></div></div></div>`;
+function vCertificado(){if(!miCert){aview.innerHTML=`<div class="cwrap1 pad"><p class="kick">Certificado</p><h1>Aún no tienes certificado.</h1><p class="lead2">Completa los módulos y aprueba las evaluaciones para emitirlo.</p><a class="btn" href="#aula">Ir al aula</a></div>`;return}
+  aview.innerHTML=`<div class="cwrap1 pad">${certHTML(miCert)}<div class="cact2"><button class="btn" id="cpy" type="button">Copiar código de verificación</button><a class="btn ghost" href="#verificar">Cómo se verifica</a></div><p class="anote">Cualquier persona puede comprobar este certificado en la sección "Verificar certificado" con el código ${esc(miCert.codigo)}.</p></div>`;
+  $('#cpy').addEventListener('click',()=>{navigator.clipboard.writeText(miCert.codigo).then(()=>toast('Código copiado.'),()=>toast('Copia el código: '+miCert.codigo))})}
+function vVerificar(){aview.innerHTML=`<div class="cwrap1 pad"><p class="kick">Verificar certificado</p><h1>¿Es auténtico?</h1><p class="lead2">Escribe el código que aparece en el certificado.</p>
+  <form class="vform" id="vF"><input id="vC" placeholder="CQ-2026-XXXX-XXXX" maxlength="20" autocomplete="off" aria-label="Código del certificado"><button class="btn" type="submit">Verificar</button></form><div id="vR"></div></div>`;
+  $('#vF').addEventListener('submit',async e=>{e.preventDefault();const code=$('#vC').value.trim().toUpperCase(),out=$('#vR');
+    if(!/^CQ-\d{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code)){out.innerHTML='<div class="astate"><b>Ese código no tiene el formato correcto.</b><span>Debe verse así: CQ-2026-ABCD-EFGH.</span></div>';return}
+    if(!db){out.innerHTML='<div class="astate"><b>No se puede verificar ahora.</b><span>Recarga la página e intenta de nuevo.</span></div>';return}
+    out.innerHTML='<p class="anote">Buscando…</p>';
+    try{const s=await db.collection('certificados').where('codigo','==',code).limit(1).get();const d=s.docs[0]&&s.docs[0].data();
+      out.innerHTML=d?`<div class="astate ok"><b>Certificado válido.</b><span>Emitido por Cuantum Group.</span></div>${certHTML(d)}`:'<div class="astate"><b>No encontramos ese código.</b><span>Revisa que esté bien escrito o escríbenos.</span></div>'}catch(x){out.innerHTML='<div class="astate"><b>No se pudo verificar.</b><span>Intenta de nuevo en un momento.</span></div>'}})}
+
+/* --- panel: curso --- */
+function startCursoAdmin(){if(cAdminLive||!db||!editor)return;cAdminLive=true;const re=()=>{if(document.body.classList.contains('inpanel')&&sect==='curso'&&!$('#cdlg').open)renderPanel()};
+  db.collection('inscripciones').onSnapshot(s=>{cIns=s.docs.map(d=>({uid:d.id,...(d.data()||{})}));re()},()=>{});
+  db.collection('accesos').onSnapshot(s=>{cAcc=Object.fromEntries(s.docs.map(d=>[d.id,d.data()||{}]));re()},()=>{});
+  db.collection('progreso').onSnapshot(s=>{cProg=Object.fromEntries(s.docs.map(d=>{const v=d.data()||{};return[d.id,{lec:v.lec||{},quiz:v.quiz||{}}]}));re()},()=>{});
+  db.collection('certificados').onSnapshot(s=>{cCerts=s.docs.map(d=>({uid:d.id,...(d.data()||{})}));re()},()=>{})}
+function pCurso(){startCursoAdmin();preloadQuizzes();const est=u=>(cAcc[u]&&cAcc[u].estado)||'pendiente',pend=cIns.filter(x=>est(x.uid)==='pendiente').length;
+  const tabs=[['alumnos','Alumnos'],['contenido','Contenido'],['certificados','Certificados']];
+  let body='';
+  if(ctab==='alumnos'){const rows=cIns.slice().sort((a,b)=>(b.creado||0)-(a.creado||0));
+    body=rows.length?`<table class="tbl stack"><thead><tr><th>Alumno</th><th>Contacto</th><th>Estado</th><th class="num">Avance</th><th class="num">Nota</th><th></th></tr></thead><tbody>${rows.map(x=>{const e=est(x.uid),p=cProg[x.uid]||{lec:{},quiz:{}},c=cCerts.find(z=>z.uid===x.uid),np=notaProm(p);
+      return`<tr data-u="${esc(x.uid)}"><td><b>${esc(x.nombre)}</b><small>${esc([x.cargo,x.empresa].filter(Boolean).join(' · '))}</small></td><td>${esc(x.email)}<small>${esc(x.telefono)}${x.cedula?' · C.I. '+esc(x.cedula):''}</small></td>
+      <td><span class="st ${e==='aprobado'?'confirmada':e==='rechazado'?'cancelada':'nueva'}">${e==='aprobado'?'Aprobado':e==='rechazado'?'Rechazado':'Por aprobar'}</span>${c?`<small>Certificado ${esc(c.codigo)}</small>`:''}</td>
+      <td class="num">${avance(p)}%</td><td class="num">${np==null?'—':np}</td>
+      <td class="acts">${e!=='aprobado'?`<button class="btn sm" data-acc="aprobado">Aprobar</button>`:''}${e!=='rechazado'?`<button class="btn sm ghost" data-acc="rechazado">${e==='aprobado'?'Quitar acceso':'Rechazar'}</button>`:''}</td></tr>`}).join('')}</tbody></table>`
+      :`<div class="box"><p style="margin:0">Todavía no hay inscritos. Comparte la página del curso: <a href="#curso">ver página del curso</a>.</p></div>`}
+  else if(ctab==='certificados'){body=cCerts.length?`<table class="tbl stack"><thead><tr><th>Código</th><th>Alumno</th><th>Fecha</th><th class="num">Nota</th><th></th></tr></thead><tbody>${cCerts.slice().sort((a,b)=>(b.fecha||0)-(a.fecha||0)).map(c=>`<tr data-u="${esc(c.uid)}"><td><b>${esc(c.codigo)}</b></td><td>${esc(c.nombre)}</td><td>${esc(fFecha.format(new Date(+c.fecha||0)))}</td><td class="num">${+c.nota||0}</td><td class="acts"><button class="btn sm ghost" data-rev>Anular</button></td></tr>`).join('')}</tbody></table>`:`<div class="box"><p style="margin:0">Aún no se han emitido certificados.</p></div>`}
+  else body=pContenido();
+  const nAp=cIns.filter(x=>est(x.uid)==='aprobado').length;
+  pmain.innerHTML=head('Curso',`${esc(curso.titulo)}${resLabel()?' · '+esc(resLabel()):''}`,`<a class="btn sm ghost" href="#curso">Ver página del curso</a> <a class="btn sm" href="#aula">Ver el aula</a>`)+
+    `<div class="kpis"><div class="kpi"><small>Inscritos</small><b>${cIns.length}</b><span>En total</span></div><div class="kpi"><small>Por aprobar</small><b>${pend}</b><span>Esperan acceso</span></div><div class="kpi"><small>Con acceso</small><b>${nAp}</b><span>Alumnos activos</span></div><div class="kpi"><small>Certificados</small><b>${cCerts.length}</b><span>Emitidos</span></div></div>
+    <div class="ctabs" role="tablist">${tabs.map(([k,t])=>`<button type="button" role="tab" aria-selected="${ctab===k}" data-ct="${k}">${t}${k==='alumnos'&&pend?` <span class="badge">${pend}</span>`:''}</button>`).join('')}</div>${body}`;
+  $('#cbadge').hidden=!pend;$('#cbadge').textContent=pend}
+function pContenido(){const r=curso.resolucion;
+  return`${cursoReal?'':'<div class="box warn">Este es el temario base. Cuando guardes, quedará como contenido del curso.</div>'}
+  <form class="box pform" id="cMeta"><h3>Datos del curso</h3>
+    <label>Nombre del curso<input name="titulo" value="${esc(curso.titulo)}" maxlength="200"></label>
+    <div class="two"><label>Resolución (nombre)<input name="rnombre" value="${esc(r.nombre)}" maxlength="240" placeholder="Ej.: Resolución sobre…"></label><label>Número<input name="rnumero" value="${esc(r.numero)}" maxlength="80"></label></div>
+    <div class="two"><label>Entidad<input name="rentidad" value="${esc(r.entidad)}" maxlength="120" placeholder="Ej.: SRI"></label><label>Nota mínima para aprobar<input name="notaMin" type="number" min="1" max="100" value="${curso.notaMin}"></label></div>
+    <label>Descripción<textarea name="descripcion" maxlength="900">${esc(curso.descripcion)}</textarea></label>
+    <div class="frow"><span>PDF de la resolución: ${curso.pdfId?`<a href="https://iikegrvmiihsbqywlwvt.supabase.co/storage/v1/object/public/blobs/${encodeURIComponent(curso.pdfId)}" target="_blank" rel="noopener">ver PDF</a>`:'sin subir'}</span><label class="btn sm ghost">Subir PDF<input type="file" accept="application/pdf" id="cPdf" hidden></label></div>
+    <div><button class="btn" type="submit">Guardar datos</button></div></form>
+  <div class="cmods">${curso.modulos.map((m,i)=>`<div class="box cmod" data-m="${m.id}"><div class="cmh"><h3>Módulo ${i+1}</h3><div class="cmt"><button class="btn sm ghost" data-mup ${i?'':'disabled'} aria-label="Subir módulo">↑</button><button class="btn sm ghost" data-mdown ${i<curso.modulos.length-1?'':'disabled'} aria-label="Bajar módulo">↓</button><button class="btn sm ghost" data-delm>Quitar</button></div></div>
+    <div class="two"><label>Título<input data-f="titulo" value="${esc(m.titulo)}" maxlength="160"></label><label>Horas<input data-f="horas" type="number" min="0.5" step="0.5" value="${m.horas}"></label></div>
+    <label>Objetivo (opcional)<input data-f="objetivo" value="${esc(m.objetivo||'')}" maxlength="400"></label>
+    <ol class="clist">${m.lecciones.map(l=>`<li data-l="${l.id}"><span>${esc(l.titulo)}<small>${l.min} min</small></span><button class="btn sm ghost" type="button" data-edl>Editar</button></li>`).join('')}</ol>
+    <div class="cmt"><button class="btn sm ghost" type="button" data-addl>Agregar lección</button><button class="btn sm ghost" type="button" data-edq>Preguntas de la evaluación</button></div></div>`).join('')}
+    <div><button class="btn sm ghost" type="button" id="cAddM">Agregar módulo</button> <button class="btn sm" type="button" id="cSaveM">Guardar módulos</button></div></div>`}
+async function saveCurso(n){if(!db)return false;try{n.actualizado=Date.now();await db.doc('curso/info').set(n);curso=cleanCurso(n);cursoReal=true;window.cuantumCursoRes=resLabel();window.cuantumCurso={titulo:curso.titulo,numero:curso.resolucion.numero};applyCfg();return true}catch(e){toast(e&&e.code==='invalid_argument'?'No tienes permiso para cambiar el curso.':'No se pudo guardar.');return false}}
+const collectMods=()=>{const n=JSON.parse(JSON.stringify(curso));$$('.cmod').forEach(el=>{const m=n.modulos.find(x=>x.id===el.dataset.m);if(!m)return;m.titulo=$('[data-f=titulo]',el).value.trim()||'Módulo';m.horas=Math.max(.5,+$('[data-f=horas]',el).value||1);m.objetivo=$('[data-f=objetivo]',el).value.trim()});return n};
+const nextId=(arr,pre)=>{let i=1;while(arr.some(x=>x.id===pre+i))i++;return pre+i};
+pmain.addEventListener('click',async e=>{if(sect!=='curso')return;const t=e.target;
+  const tb=t.closest('[data-ct]');if(tb){ctab=tb.dataset.ct;renderPanel();return}
+  const ac=t.closest('[data-acc]');if(ac){const u=ac.closest('tr').dataset.u;try{await db.doc('accesos/'+u).set({estado:ac.dataset.acc,fecha:Date.now(),por:me||''});toast(ac.dataset.acc==='aprobado'?'Acceso aprobado.':'Acceso quitado.')}catch(x){toast('No se pudo cambiar el acceso.')}return}
+  if(t.closest('[data-rev]')){const u=t.closest('tr').dataset.u;try{await db.doc('certificados/'+u).delete();toast('Certificado anulado.')}catch(x){toast('No se pudo anular.')}return}
+  const cm=t.closest('.cmod');
+  if(t.closest('#cAddM')){const n=collectMods();n.modulos.push({id:nextId(n.modulos,'m'),titulo:'Nuevo módulo',horas:1,objetivo:'',lecciones:[]});curso=cleanCurso(n);renderPanel();return}
+  if(t.closest('#cSaveM')){if(await saveCurso(collectMods()))toast('Módulos guardados.');return}
+  if(!cm)return;const n=collectMods(),i=n.modulos.findIndex(x=>x.id===cm.dataset.m),m=n.modulos[i];
+  if(t.closest('[data-mup]')||t.closest('[data-mdown]')){const j=t.closest('[data-mup]')?i-1:i+1;[n.modulos[i],n.modulos[j]]=[n.modulos[j],n.modulos[i]];curso=cleanCurso(n);renderPanel();return}
+  if(t.closest('[data-delm]')){n.modulos.splice(i,1);curso=cleanCurso(n);renderPanel();toast('Módulo quitado. Pulsa "Guardar módulos" para confirmar.');return}
+  if(t.closest('[data-addl]')){const id=nextId(m.lecciones.map(l=>({id:l.id})),m.id+'-l');m.lecciones.push({id,titulo:'Nueva lección',min:30});curso=cleanCurso(n);if(await saveCurso(n))openLec(id);return}
+  if(t.closest('[data-edl]')){curso=cleanCurso(n);openLec(t.closest('li').dataset.l);return}
+  if(t.closest('[data-edq]')){curso=cleanCurso(n);openQuiz(m.id)}});
+pmain.addEventListener('submit',async e=>{if(sect!=='curso'||e.target.id!=='cMeta')return;e.preventDefault();const fd=new FormData(e.target),n=collectMods();
+  n.titulo=String(fd.get('titulo')||'').trim()||'Curso';n.resolucion={nombre:String(fd.get('rnombre')||'').trim(),numero:String(fd.get('rnumero')||'').trim(),entidad:String(fd.get('rentidad')||'').trim()};n.notaMin=+fd.get('notaMin')||70;n.descripcion=String(fd.get('descripcion')||'').trim();
+  if(await saveCurso(n))toast('Datos del curso guardados.')});
+pmain.addEventListener('change',async e=>{if(sect!=='curso'||e.target.id!=='cPdf')return;const f=e.target.files[0];if(!f||!assets)return;if(f.size>20*1024*1024){toast('El PDF pesa más de 20 MB.');return}
+  toast('Subiendo PDF…');try{const r=await assets.upload(f);if(!r||!idOk(r.id))throw 0;const n=collectMods();n.pdfId=r.id;if(await saveCurso(n))toast('PDF de la resolución publicado.')}catch(x){toast('No se pudo subir el PDF.')}});
+/* diálogo de edición */
+const cdlg=$('#cdlg'),cdb=$('#cdb');
+const closeDlg=()=>{cdlg.close();renderPanel()};
+cdlg.addEventListener('click',e=>{if(e.target===cdlg||e.target.closest('[data-x]'))closeDlg()});
+async function openLec(lid){const m=curso.modulos.find(x=>x.lecciones.some(l=>l.id===lid));if(!m)return;const l=m.lecciones.find(x=>x.id===lid);delete lecCache[lid];const v=await loadLec(lid);let adj=v.adjuntos.slice(),vid=v.videoId;
+  const draw=()=>{cdb.innerHTML=`<div class="dh"><h2>Editar lección</h2><button class="btn sm ghost" type="button" data-x>Cerrar</button></div><form class="pform" id="lF">
+    <div class="two"><label>Título<input name="titulo" value="${esc(l.titulo)}" maxlength="160"></label><label>Duración (min)<input name="min" type="number" min="1" value="${l.min}"></label></div>
+    <div class="frow"><span>Video: ${vid?`<a href="https://iikegrvmiihsbqywlwvt.supabase.co/storage/v1/object/public/blobs/${encodeURIComponent(vid)}" target="_blank" rel="noopener">ver video</a> <button class="lnk" type="button" id="lVdel">quitar</button>`:'sin video'}</span><label class="btn sm ghost">Subir video (máx. 20 MB)<input type="file" accept="video/mp4,video/webm,video/quicktime" id="lV" hidden></label></div>
+    <label>Texto de la lección<textarea name="texto" rows="14" placeholder="Escribe la lección. Usa ## para subtítulos, - para listas y **texto** para negrita.">${esc(v.texto)}</textarea></label>
+    <div class="frow"><span>Material: ${adj.length?adj.map((a,i)=>`<a href="https://iikegrvmiihsbqywlwvt.supabase.co/storage/v1/object/public/blobs/${encodeURIComponent(a.id)}" target="_blank" rel="noopener">${esc(a.n)}</a> <button class="lnk" type="button" data-adel="${i}">quitar</button>`).join(' · '):'ninguno'}</span><label class="btn sm ghost">Agregar archivo<input type="file" id="lA" hidden></label></div>
+    <div class="dact"><button class="btn sm ghost" type="button" id="lDel">Quitar lección</button><button class="btn" type="submit">Guardar lección</button></div></form>`};
+  draw();if(!cdlg.open)cdlg.showModal();
+  const up=async(f,cb)=>{if(!assets){toast('Solo el equipo puede subir archivos.');return}if(f.size>20*1024*1024){toast('El archivo pesa más de 20 MB.');return}toast('Subiendo…');try{const r=await assets.upload(f);if(!r||!idOk(r.id))throw 0;cb(r.id);draw();toast('Archivo subido. Guarda la lección para publicarlo.')}catch(x){toast('No se pudo subir el archivo.')}};
+  cdb.onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(e.target.id==='lV')up(f,id=>vid=id);if(e.target.id==='lA')up(f,id=>adj.push({n:f.name.slice(0,120),id}))};
+  cdb.onclick=async e=>{const t=e.target;if(t.id==='lVdel'){vid='';draw()}if(t.dataset.adel!=null){adj.splice(+t.dataset.adel,1);draw()}
+    if(t.id==='lDel'){const n=JSON.parse(JSON.stringify(curso)),mm=n.modulos.find(x=>x.id===m.id);mm.lecciones=mm.lecciones.filter(x=>x.id!==lid);if(await saveCurso(n)){try{await db.doc('lecciones/'+lid).delete()}catch(x){}toast('Lección quitada.');closeDlg()}}};
+  cdb.onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target),n=JSON.parse(JSON.stringify(curso)),ll=n.modulos.find(x=>x.id===m.id).lecciones.find(x=>x.id===lid);ll.titulo=String(fd.get('titulo')||'').trim()||'Lección';ll.min=Math.max(1,+fd.get('min')||30);
+    try{const d={texto:String(fd.get('texto')||'').slice(0,60000),videoId:vid||'',adjuntos:adj};await db.doc('lecciones/'+lid).set(d);lecCache[lid]=d;if(await saveCurso(n)){toast('Lección guardada.');closeDlg()}}catch(x){toast('No se pudo guardar la lección.')}}}
+async function openQuiz(mid){const m=curso.modulos.find(x=>x.id===mid);if(!m)return;let qs=[];try{const s=await db.doc('quiz/'+mid).get();const v=s.exists?s.data():null;if(v&&Array.isArray(v.preguntas)){const salt=String(v.salt||'');qs=v.preguntas.map((p,i)=>({q:String(p.q||''),op:(Array.isArray(p.op)?p.op:[]).map(String),c:(Array.isArray(p.op)?p.op:[]).findIndex((o,j)=>fnv(`${salt}|${mid}|${i}|${j}`)===p.h)}))}}catch(x){}
+  if(!qs.length)qs=[{q:'',op:['','','',''],c:0}];
+  const draw=()=>{cdb.innerHTML=`<div class="dh"><h2>Evaluación · ${esc(m.titulo)}</h2><button class="btn sm ghost" type="button" data-x>Cerrar</button></div><p class="note" style="margin:0 0 14px">Marca la respuesta correcta de cada pregunta. Se aprueba con ${curso.notaMin}/100.</p><form id="qEd" class="qed">${qs.map((p,i)=>`<fieldset data-i="${i}"><legend>Pregunta ${i+1}</legend><textarea data-q rows="2" placeholder="Escribe la pregunta">${esc(p.q)}</textarea>${p.op.map((o,j)=>`<label class="qop"><input type="radio" name="c${i}" value="${j}" ${p.c===j?'checked':''} aria-label="Respuesta correcta"><input data-o="${j}" value="${esc(o)}" placeholder="Opción ${j+1}"></label>`).join('')}<button class="lnk" type="button" data-qdel="${i}">Quitar pregunta</button></fieldset>`).join('')}
+    <div class="dact"><button class="btn sm ghost" type="button" id="qAdd">Agregar pregunta</button><button class="btn" type="submit">Guardar evaluación</button></div></form>`};
+  const read=()=>{qs=$$('#qEd fieldset').map((f,i)=>({q:$('[data-q]',f).value,op:$$('[data-o]',f).map(x=>x.value),c:+(($(`input[name=c${i}]:checked`,f)||{}).value??-1)}))};
+  draw();if(!cdlg.open)cdlg.showModal();
+  cdb.onchange=null;cdb.onclick=e=>{const t=e.target;if(t.id==='qAdd'){read();qs.push({q:'',op:['','','',''],c:0});draw()}if(t.dataset.qdel!=null){read();qs.splice(+t.dataset.qdel,1);draw()}};
+  cdb.onsubmit=async e=>{e.preventDefault();read();const ok=qs.filter(p=>p.q.trim()&&p.op.filter(o=>o.trim()).length>=2);if(ok.some(p=>p.c<0||!p.op[p.c]||!p.op[p.c].trim())){toast('Marca la respuesta correcta en cada pregunta.');return}
+    const salt=Math.random().toString(36).slice(2,10),preg=ok.map((p,i)=>{const keep=p.op.map((o,j)=>[o.trim(),j]).filter(x=>x[0]),c=keep.findIndex(x=>x[1]===p.c);return{q:p.q.trim(),op:keep.map(x=>x[0]),h:fnv(`${salt}|${mid}|${i}|${c}`)}});
+    try{await db.doc('quiz/'+mid).set({salt,preguntas:preg,upd:Date.now()});delete quizCache[mid];toast('Evaluación guardada.');closeDlg()}catch(x){toast('No se pudo guardar la evaluación.')}}}
+
+/* ---------- rutas ---------- */
+const AULA=h=>h==='curso'||h==='aula'||h.startsWith('aula-')||h==='certificado'||h==='verificar';
+function route(){const h=location.hash.slice(1);
+  if(AULA(h)){document.body.classList.remove('inpanel');document.body.classList.add('inaula');scrollTo(0,0);renderAula(h);return}
+  const wasA=document.body.classList.contains('inaula');document.body.classList.remove('inaula');if(wasA&&!h.startsWith('panel')){watchRv();if(h){const t=document.getElementById(h);if(t)setTimeout(()=>t.scrollIntoView(),30)}else scrollTo(0,0)}
+  if(h.startsWith('panel')){document.body.classList.add('inpanel');sect=h.split('-')[1]||'resumen';scrollTo(0,0);startPanel();renderPanel()}
+  else{const was=document.body.classList.contains('inpanel');document.body.classList.remove('inpanel');if(was){watchRv();if(h){const t=document.getElementById(h);if(t)setTimeout(()=>t.scrollIntoView(),30)}else scrollTo(0,0)}}}
+addEventListener('hashchange',route);
+
+/* ---------- datos ---------- */
+function startPanel(){if(panelLive||!db||!editor)return;panelLive=true;const tm=setTimeout(()=>{if(!loadedA){loadedA=true;renderPanel();toast('Los datos tardan en llegar; pueden estar incompletos.')}},10000);
+  db.collection('asesorias').onSnapshot(s=>{bookings=s.docs.flatMap(d=>{const it=d.data()&&d.data().items;return Array.isArray(it)?it.filter(x=>x&&typeof x==='object'&&x.id).map(x=>({...x,uid:d.id})):[]});if(!s.metadata.fromCache){loadedA=true;clearTimeout(tm)}if(document.body.classList.contains('inpanel')&&!dr.classList.contains('show'))renderPanel();else $('#badge').textContent=bookings.filter(b=>estOf(b)==='nueva').length},()=>{loadedA=true;renderPanel()});
+  db.collection('estados').onSnapshot(s=>{estados=Object.fromEntries(s.docs.map(d=>[d.id,d.data()||{}]));if(document.body.classList.contains('inpanel')&&!dr.classList.contains('show'))renderPanel()},()=>{});
+  db.collection('interesados').onSnapshot(s=>{interes=s.docs.flatMap(d=>{const it=d.data()&&d.data().items;return Array.isArray(it)?it.filter(x=>x&&typeof x==='object'&&typeof x.email==='string'):[]});if(document.body.classList.contains('inpanel')&&sect==='clientes'&&!dr.classList.contains('show'))renderPanel()},()=>{})}
+(async()=>{
+  const [d,u,a]=await Promise.all([use('db'),use('user'),use('assets')]);db=d;user=u;assets=a;
+  if(user){try{me=await user.id()}catch(e){}try{editor=!!(await user.canEdit())}catch(e){}try{canWrite=await user.can('data.write')}catch(e){}}
+  if(!idOk(me))me=null;capsReady=true;document.body.classList.toggle('editor',editor);
+  if(db){const t=setTimeout(()=>{},10000);
+    db.doc('config/sitio').onSnapshot(s=>{clearTimeout(t);const v=s.exists?s.data():null;cfg=JSON.parse(JSON.stringify(DEF));if(v){cfg.fotos={...(v.fotos||{})};if(v.horario&&typeof v.horario==='object')cfg.horario={...DEF.horario,...v.horario,dias:Array.isArray(v.horario.dias)?v.horario.dias.filter(n=>Number.isInteger(n)&&n>=0&&n<7):DEF.horario.dias};if(v.contacto&&typeof v.contacto==='object')Object.keys(DEF.contacto).forEach(k=>cfg.contacto[k]=typeof v.contacto[k]==='string'?v.contacto[k]:'');
+      if(v.modulos&&typeof v.modulos==='object'){cfg.modulos={};MODS.forEach(m=>{const o=v.modulos[m.k];if(!o||typeof o!=='object')return;const c={};if(MSTATES.some(x=>x[0]===o.st))c.st=o.st;['t','d','tema','aliado','wa'].forEach(f=>{if(typeof o[f]==='string'&&(o[f]||f==='tema'||f==='aliado'||f==='wa'))c[f]=o[f].slice(0,320)});if(c.wa)c.wa=c.wa.replace(/\D/g,'');cfg.modulos[m.k]=c})}}applyCfg();if(document.body.classList.contains('inpanel')&&['fotos','agenda','resumen'].includes(sect))renderPanel()},()=>{});
+    db.collection('ocupados').onSnapshot(s=>{ocup={};s.docs.forEach(x=>{if(x.data()&&x.data().ref)ocup[x.id]=1});renderBooking()},()=>{})}
+  startCurso();if(editor)startCursoAdmin();
+  applyCfg();route();if(document.body.classList.contains('inpanel'))renderPanel()})();
+applyCfg();route();
+}
+</script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const hexc=h=>[parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255];
+const C={cream:hexc('#F5EFC6'),cream2:hexc('#e6dea8'),cream3:hexc('#fbf6d8'),wine:hexc('#4D0E12'),blue:hexc('#A5BCD6'),soil:hexc('#4A2E27'),java:hexc('#231815'),white:hexc('#fbf8ee')};
+/* ---------- mat4 ---------- */
+const m4={id:()=>[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1],
+mul(a,b){const o=new Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s}return o},
+T(x,y,z){const m=m4.id();m[12]=x;m[13]=y;m[14]=z;return m},
+S(x,y,z){const m=m4.id();m[0]=x;m[5]=y;m[10]=z;return m},
+RX(a){const c=Math.cos(a),s=Math.sin(a);return[1,0,0,0,0,c,s,0,0,-s,c,0,0,0,0,1]},
+RY(a){const c=Math.cos(a),s=Math.sin(a);return[c,0,-s,0,0,1,0,0,s,0,c,0,0,0,0,1]},
+RZ(a){const c=Math.cos(a),s=Math.sin(a);return[c,s,0,0,-s,c,0,0,0,0,1,0,0,0,0,1]},
+persp(f,a,n,fa){const t=1/Math.tan(f/2);return[t/a,0,0,0,0,t,0,0,0,0,(fa+n)/(n-fa),-1,0,0,2*fa*n/(n-fa),0]},
+look(e,c,u){let z=[e[0]-c[0],e[1]-c[1],e[2]-c[2]];let l=Math.hypot(...z);z=z.map(v=>v/l);
+let x=[u[1]*z[2]-u[2]*z[1],u[2]*z[0]-u[0]*z[2],u[0]*z[1]-u[1]*z[0]];l=Math.hypot(...x);x=x.map(v=>v/l);
+const y=[z[1]*x[2]-z[2]*x[1],z[2]*x[0]-z[0]*x[2],z[0]*x[1]-z[1]*x[0]];
+return[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-(x[0]*e[0]+x[1]*e[1]+x[2]*e[2]),-(y[0]*e[0]+y[1]*e[1]+y[2]*e[2]),-(z[0]*e[0]+z[1]*e[1]+z[2]*e[2]),1]}};
+const xp=(P,q)=>[P[0]*q[0]+P[4]*q[1]+P[8]*q[2]+P[12],P[1]*q[0]+P[5]*q[1]+P[9]*q[2]+P[13],P[2]*q[0]+P[6]*q[1]+P[10]*q[2]+P[14]];
+const xn=(P,n)=>{const r=[P[0]*n[0]+P[4]*n[1]+P[8]*n[2],P[1]*n[0]+P[5]*n[1]+P[9]*n[2],P[2]*n[0]+P[6]*n[1]+P[10]*n[2]];const l=Math.hypot(...r)||1;return r.map(v=>v/l)};
+/* ---------- mesh builders (12 floats: p3 n3 c3 mat uv2) ---------- */
+const mesh=()=>({v:[],i:[]});
+const axl=(h,r,n)=>{const s=(h-r)/h,a=[];for(let i=0;i<=n;i++)a.push(-1+(1-s)*i/n);for(let i=0;i<=n;i++)a.push(s+(1-s)*i/n);return a};
+function box(M,P,c,h,r,col,mat,n){n=n||4;r=Math.min(r,h[0],h[1],h[2]);const L=h.map(x=>axl(x,r,n));
+for(let f=0;f<3;f++)for(const sg of[1,-1]){const u=(f+1)%3,v=(f+2)%3,lu=L[u],lv=L[v],W=lv.length,base=M.v.length/12;
+for(let a=0;a<lu.length;a++)for(let b=0;b<W;b++){const vv=[0,0,0];vv[f]=sg;vv[u]=lu[a];vv[v]=lv[b];const p=[],d=[];let q=0;
+for(let k=0;k<3;k++){const w=vv[k]*h[k],lim=h[k]-r,inn=Math.max(-lim,Math.min(lim,w));p[k]=inn;d[k]=w-inn;q+=d[k]*d[k]}
+q=Math.sqrt(q)||1;const N=[d[0]/q,d[1]/q,d[2]/q];const pos=[c[0]+p[0]+N[0]*r,c[1]+p[1]+N[1]*r,c[2]+p[2]+N[2]*r];
+let uv=[-1,-1];if(f==2&&sg==1)uv=[vv[0]*.5+.5,vv[1]*.5+.5];
+M.v.push(...xp(P,pos),...xn(P,N),...col,mat||0,...uv)}
+for(let a=0;a<lu.length-1;a++)for(let b=0;b<W-1;b++){const i0=base+a*W+b,i1=i0+1,i2=i0+W,i3=i2+1;M.i.push(i0,i1,i2,i1,i3,i2)}}}
+function quad(M,y,cx,cz,hx,hz){const b=M.v.length/12;[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([a,c])=>M.v.push(cx+a*hx,y,cz+c*hz,0,1,0,0,0,0,3,a*.5+.5,c*.5+.5));M.i.push(b,b+1,b+2,b,b+2,b+3)}
+function extr(M,P,tris,dep,col,mat){const z0=dep/2,E={};const key=(a,b)=>a<b?a+'|'+b:b+'|'+a;const pk=p=>p[0].toFixed(4)+','+p[1].toFixed(4);
+tris.forEach(t=>{for(let k=0;k<3;k++){const a=t[k],b=t[(k+1)%3],kk=key(pk(a),pk(b));(E[kk]=E[kk]||[]).push([a,b,t])}});
+const put=(p,n)=>{M.v.push(...xp(P,p),...xn(P,n),...col,mat||0,-1,-1);return M.v.length/12-1};
+tris.forEach(t=>{[1,-1].forEach(s=>{const n=[0,0,s],a=put([t[0][0],t[0][1],z0*s],n),b=put([t[1][0],t[1][1],z0*s],n),c=put([t[2][0],t[2][1],z0*s],n);M.i.push(a,b,c)})});
+Object.values(E).forEach(e=>{if(e.length!=1)return;const[a,b,t]=e[0];const cx=(t[0][0]+t[1][0]+t[2][0])/3,cy=(t[0][1]+t[1][1]+t[2][1])/3;let dx=b[0]-a[0],dy=b[1]-a[1];const l=Math.hypot(dx,dy);let n=[dy/l,-dx/l,0];if(n[0]*((a[0]+b[0])/2-cx)+n[1]*((a[1]+b[1])/2-cy)<0)n=[-n[0],-n[1],0];
+const i0=put([a[0],a[1],z0],n),i1=put([b[0],b[1],z0],n),i2=put([a[0],a[1],-z0],n),i3=put([b[0],b[1],-z0],n);M.i.push(i0,i1,i2,i1,i3,i2)})}
+function coin(M,P,c,r,hh,col,mat){const b=Math.min(.03,hh*.6),prof=[[0,hh,0,1],[r-b,hh,0,1],[r-b*.3,hh-b*.15,.5,.87],[r,hh-b,1,0],[r,-hh+b,1,0],[r-b*.3,-hh+b*.15,.5,-.87],[r-b,-hh,0,-1],[0,-hh,0,-1]],sg=28,base=M.v.length/12;
+prof.forEach(q=>{for(let k=0;k<=sg;k++){const a=k/sg*Math.PI*2,ca=Math.cos(a),sa=Math.sin(a),l=Math.hypot(q[2],q[3]);const n=[q[2]/l*ca,q[3]/l,q[2]/l*sa];M.v.push(...xp(P,[c[0]+q[0]*ca,c[1]+q[1],c[2]+q[0]*sa]),...xn(P,n),...col,mat||0,-1,-1)}});
+const W=sg+1;for(let i=0;i<prof.length-1;i++)for(let k=0;k<sg;k++){const i0=base+i*W+k,i1=i0+1,i2=i0+W,i3=i2+1;M.i.push(i0,i1,i2,i1,i3,i2)}}
+function frames(pts){const n=pts.length,T=[],N=[],B=[];for(let i=0;i<n;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(n-1,i+1)];let t=[b[0]-a[0],b[1]-a[1],b[2]-a[2]];const l=Math.hypot(...t);T.push(t.map(v=>v/l))}
+let nn=Math.abs(T[0][1])<.9?[0,1,0]:[1,0,0];for(let i=0;i<n;i++){const t=T[i],d=nn[0]*t[0]+nn[1]*t[1]+nn[2]*t[2];nn=[nn[0]-t[0]*d,nn[1]-t[1]*d,nn[2]-t[2]*d];const l=Math.hypot(...nn);nn=nn.map(v=>v/l);N.push(nn);B.push([t[1]*nn[2]-t[2]*nn[1],t[2]*nn[0]-t[0]*nn[2],t[0]*nn[1]-t[1]*nn[0]])}return{T,N,B}}
+function tube(M,P,pts,rad,col,sd){sd=sd||8;const F=frames(pts),base=M.v.length/12;
+pts.forEach((p,i)=>{for(let s=0;s<=sd;s++){const a=s/sd*Math.PI*2,c=Math.cos(a),si=Math.sin(a),n=[F.N[i][0]*c+F.B[i][0]*si,F.N[i][1]*c+F.B[i][1]*si,F.N[i][2]*c+F.B[i][2]*si];
+M.v.push(p[0]+n[0]*rad,p[1]+n[1]*rad,p[2]+n[2]*rad,...n,...col,0,-1,-1)}});
+const W=sd+1;for(let i=0;i<pts.length-1;i++)for(let s=0;s<sd;s++){const i0=base+i*W+s,i1=i0+1,i2=i0+W,i3=i2+1;M.i.push(i0,i1,i2,i1,i3,i2)}}
+/* ---------- scene meshes ---------- */
+const hex=(h)=>hexc(h);
+const sc=mesh(),cur=mesh();
+// shadows (drawn first)
+const sh=mesh();quad(sh,.004,0,.15,1.25,1.0);quad(sh,.004,0,1.62,1.25,.75);quad(sh,.004,1.5,1.78,.5,.55);
+// computer
+box(sc,m4.id(),[0,.07,0],[.88,.07,.68],.06,C.cream2,0,5);
+box(sc,m4.id(),[0,.96,-.05],[.8,.82,.62],.17,C.cream,0,6);
+box(sc,m4.id(),[0,1.12,.52],[.62,.5,.09],.07,hex('#e0d89f'),0,5);
+box(sc,m4.id(),[0,1.12,.6],[.5,.4,.05],.05,C.java,2,5);
+box(sc,m4.id(),[0,.47,.56],[.32,.022,.025],.018,C.java,1,3);
+box(sc,m4.id(),[.64,.36,.56],[.024,.024,.014],.012,hex('#c2453a'),1,3);box(sc,m4.id(),[.46,.47,.565],[.045,.022,.016],.012,C.cream2,0,3);
+{const K=m4.mul(m4.T(.34,.355,.575),m4.RX(Math.PI/2));coin(sc,K,[0,0,0],.032,.016,C.cream2,0);const K2=m4.mul(m4.T(.47,.355,.575),m4.RX(Math.PI/2));coin(sc,K2,[0,0,0],.032,.016,C.cream2,0);box(sc,m4.id(),[.34,.355,.592],[.004,.022,.004],.002,C.java,0,2);box(sc,m4.id(),[.47,.355,.592],[.004,.022,.004],.002,C.java,0,2)}
+box(sc,m4.id(),[0,.47,.585],[.3,.004,.004],.002,hex('#3a2a25'),0,2);
+box(sc,m4.id(),[-.55,.36,.56],[.09,.04,.016],.02,C.wine,1,3);
+// vents on top
+for(let i=-3;i<=3;i++)box(sc,m4.id(),[i*.16,1.77,-.05],[.045,.012,.34],.01,hex('#d8cf93'),0,2);
+// keyboard (estilo teclado clasico, mas compacto y alto)
+const KP=m4.mul(m4.T(0,.15,1.62),m4.RX(.13));
+box(sc,KP,[0,0,0],[.98,.085,.46],.07,C.cream,0,5);
+box(sc,KP,[0,.07,.02],[.9,.02,.42],.03,hex('#d9d1a0'),0,3);
+[[12,0],[11,.03],[11,.06],[10,.09]].forEach(([n,off],r)=>{for(let c=0;c<n;c++){const x=(c-(n-1)/2)*.145+off,acc=(r==2&&c==n-1)?C.wine:(r==1&&c==4)?C.blue:C.cream3;
+box(sc,KP,[x,.1,-.29+r*.145],[.064,.04,.064],.028,acc,0,3)}});
+box(sc,KP,[0,.1,.285],[.42,.036,.062],.028,C.cream3,0,3);[-.7,-.55,.55,.7].forEach((x,i)=>box(sc,KP,[x,.1,.285],[.062,.036,.062],.028,i==3?C.blue:C.cream3,0,3));
+// mouse
+box(sc,m4.id(),[1.5,.1,1.75],[.17,.075,.27],.075,C.cream,0,4);
+box(sc,m4.id(),[1.5,.17,1.6],[.15,.006,.004],.003,C.java,0,2);
+box(sc,m4.id(),[1.5,.172,1.56],[.005,.006,.09],.003,C.java,0,2);
+// cable del mouse hacia la computadora
+{const bz=(t,p)=>{const u=1-t;return[0,1,2].map(k=>u*u*u*p[0][k]+3*u*u*t*p[1][k]+3*u*t*t*p[2][k]+t*t*t*p[3][k])};
+const cp=[[1.5,.1,1.48],[1.5,.035,1.1],[1.25,.035,.8],[.9,.15,.42]],pts=[];for(let i=0;i<=80;i++)pts.push(bz(i/80,cp));tube(sc,m4.id(),pts,.02,hex('#d9d1a0'),8);
+box(sc,m4.id(),[1.5,.1,1.49],[.03,.03,.03],.012,hex('#d9d1a0'),0,2);box(sc,m4.id(),[.91,.15,.42],[.035,.04,.05],.015,C.java,0,2)}
+// coiled cable keyboard -> computer
+{const b=(t,p)=>{const u=1-t;return[0,1,2].map(k=>u*u*u*p[0][k]+3*u*u*t*p[1][k]+3*u*t*t*p[2][k]+t*t*t*p[3][k])};
+const cp=[[.5,.12,1.15],[1.0,.1,1.05],[1.05,.1,.85],[.55,.2,.62]];const base=[];for(let i=0;i<=120;i++)base.push(b(i/120,cp));
+const F=frames(base),helix=[];const R=.055,turns=10;for(let i=0;i<=900;i++){const t=i/900,k=t*120,i0=Math.min(119,Math.floor(k)),f=k-i0;const p=[0,1,2].map(a=>base[i0][a]*(1-f)+base[i0+1][a]*f),
+Nn=[0,1,2].map(a=>F.N[i0][a]*(1-f)+F.N[i0+1][a]*f),Bb=[0,1,2].map(a=>F.B[i0][a]*(1-f)+F.B[i0+1][a]*f),ang=t*turns*Math.PI*2;
+helix.push([p[0]+(Nn[0]*Math.cos(ang)+Bb[0]*Math.sin(ang))*R,p[1]+(Nn[1]*Math.cos(ang)+Bb[1]*Math.sin(ang))*R,p[2]+(Nn[2]*Math.cos(ang)+Bb[2]*Math.sin(ang))*R])}
+tube(sc,m4.id(),helix,.017,hex('#d9d1a0'),6)}
+// cursor arrow
+{const A=[[0,0],[0,1.6],[.42,1.25],[.75,1.95],[1.0,1.82],[.68,1.15],[1.15,1.12]].map(p=>[p[0]*.34-.12,-p[1]*.34+.3]);
+const tr=[[0,1,2],[0,2,5],[0,5,6],[2,3,4],[2,4,5]].map(t=>t.map(i=>A[i]));
+const Bg=A.map(p=>[(p[0]+.12)*1.28-.12-.01,(p[1]-.3)*1.28+.3+.01]);const tr2=[[0,1,2],[0,2,5],[0,5,6],[2,3,4],[2,4,5]].map(t=>t.map(i=>Bg[i]));
+extr(cur,m4.T(0,0,-.015),tr2,.06,C.wine,1);extr(cur,m4.id(),tr,.08,C.white,1)}
+// floating objects (local coords)
+const calc=mesh();{const I=m4.id();box(calc,I,[0,0,0],[.44,.6,.09],.08,C.blue,0,5);box(calc,I,[0,.36,.07],[.34,.1,.03],.025,C.java,1,3);
+for(let r=0;r<4;r++)for(let c=0;c<3;c++)box(calc,I,[-.25+c*.25,.12-r*.2,.1],[.075,.065,.03],.03,(r==0&&c==2)?C.wine:(c==2?C.cream2:C.cream),0,3)}
+const fol=mesh();{const I=m4.id();box(fol,I,[0,0,-.03],[.62,.46,.08],.05,hex('#e4dc9c'),0,4);box(fol,I,[-.34,.5,-.03],[.26,.06,.08],.04,hex('#e4dc9c'),0,3);
+box(fol,I,[0,.04,.0],[.56,.38,.01],.005,C.white,0,2);box(fol,I,[0,-.08,.07],[.62,.36,.06],.05,C.cream,0,4);box(fol,I,[0,-.08,.135],[.2,.07,.01],.02,C.wine,0,3)}
+const bks=mesh();{const I=m4.id();[[0,-.24,C.wine,0],[.06,0,C.blue,-.03],[-.04,.24,C.cream,.05]].forEach(([dx,y,c,dz],i)=>{box(bks,I,[dx,y,dz],[.64,.1,.46],.05,c,0,4);box(bks,I,[dx,y,dz+.025],[.62,.075,.46],.02,C.white,0,2)})}
+const cam=mesh();{const I=m4.id();box(cam,I,[0,0,0],[.62,.4,.22],.1,C.wine,0,5);box(cam,I,[-.2,.46,0],[.2,.08,.12],.05,C.wine,0,3);box(cam,I,[.4,.3,.22],[.07,.05,.02],.02,C.cream,0,2);
+box(cam,I,[0,.0,.3],[.26,.26,.14],.13,C.java,1,5);box(cam,I,[0,0,.42],[.16,.16,.05],.08,C.blue,1,4);box(cam,I,[.5,-.16,.2],[.05,.05,.02],.02,C.cream2,0,2)}
+const pkg=mesh();{const I=m4.id();box(pkg,I,[0,0,0],[.66,.28,.28],.03,C.blue,0,4);for(let k=-9;k<=9;k++){box(pkg,I,[k*.066,0,.285],[.012,.24,.012],.008,hex('#7f9bbd'),0,2);box(pkg,I,[k*.066,0,-.285],[.012,.24,.012],.008,hex('#7f9bbd'),0,2)}
+box(pkg,I,[.665,0,0],[.012,.25,.25],.008,C.soil,0,2);[-.08,.08].forEach(x=>box(pkg,I,[.68,0,x*1.5],[.01,.23,.01],.006,C.cream2,0,2));box(pkg,I,[.68,0,0],[.01,.01,.23],.006,C.cream2,0,2);
+[-1,1].forEach(sx=>[-1,1].forEach(sy=>[-1,1].forEach(sz=>box(pkg,I,[sx*.64,sy*.26,sz*.26],[.04,.04,.04],.015,C.java,0,2))))}
+const chp=mesh();{const I=m4.id(),M=hex('#c9cdd2');box(chp,I,[0,0,0],[.5,.5,.03],.035,C.blue,0,5);
+box(chp,I,[.37,.37,0],[.14,.14,.032],.02,C.blue,0,2);
+box(chp,I,[.08,.3,.0],[.27,.19,.034],.025,M,1,4);box(chp,I,[.17,.3,.03],[.05,.12,.012],.015,C.java,0,3);
+box(chp,I,[0,-.19,.0],[.37,.22,.034],.02,C.white,0,3);box(chp,I,[0,-.1,.04],[.31,.012,.004],.004,C.wine,0,2);box(chp,I,[0,-.2,.04],[.31,.012,.004],.004,C.blue,0,2);box(chp,I,[0,-.3,.04],[.2,.012,.004],.004,C.wine,0,2);
+box(chp,I,[-.38,-.43,0],[.05,.02,.034],.01,C.java,0,2)}
+
+function lathe(M,P,prof,col,sg,bend){const base=M.v.length/12,n=prof.length;
+ for(let i=0;i<n;i++){const a=prof[Math.max(0,i-1)],b=prof[Math.min(n-1,i+1)],dr=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dr,dy)||1,nr=dy/l,ny=-dr/l;
+  for(let k=0;k<=sg;k++){const an=k/sg*Math.PI*2,ca=Math.cos(an),sa=Math.sin(an),y=prof[i][1],ox=(bend||0)*y*y;
+   M.v.push(...xp(P,[prof[i][0]*ca+ox,y,prof[i][0]*sa]),...xn(P,[nr*ca,ny,nr*sa]),...col,0,-1,-1)}}
+ const W=sg+1;for(let i=0;i<n-1;i++)for(let k=0;k<sg;k++){const i0=base+i*W+k,i1=i0+1,i2=i0+W,i3=i2+1;M.i.push(i0,i1,i2,i1,i3,i2)}}
+const gls=mesh();{const I=m4.id(),FC=hex('#231815');
+ const rr=(cx,cy,hw,hh,r,n)=>{const pts=[],cs=[[cx+hw-r,cy+hh-r,0],[cx-hw+r,cy+hh-r,Math.PI/2],[cx-hw+r,cy-hh+r,Math.PI],[cx+hw-r,cy-hh+r,Math.PI*1.5]];cs.forEach(([x,y,a0])=>{for(let k=0;k<=n;k++){const a=a0+k/n*Math.PI/2;pts.push([x+Math.cos(a)*r,y+Math.sin(a)*r,.69])}});pts.push(pts[0]);return pts};
+ tube(gls,I,rr(-.265,1.13,.215,.165,.085,8),.012,FC,8);tube(gls,I,rr(.265,1.13,.215,.165,.085,8),.012,FC,8);
+ tube(gls,I,[[-.05,1.19,.69],[-.02,1.215,.7],[.02,1.215,.7],[.05,1.19,.69]],.011,FC,8);
+ [-1,1].forEach(sx=>tube(gls,I,[[.48*sx,1.2,.69],[.66*sx,1.2,.66],[.8*sx,1.2,.5],[.84*sx,1.19,.2],[.845*sx,1.17,-.2],[.84*sx,1.12,-.55]],.011,FC,8))}
+const hat=mesh();{const R=hex('#b3262d'),WH=hex('#fbf8ee'),P=m4.mul(m4.T(.15,1.8,-.05),m4.mul(m4.RZ(.12),m4.S(1.1,1.1,1.1)));
+ lathe(hat,P,[[.37,.02],[.35,.12],[.3,.27],[.23,.43],[.15,.58],[.07,.69],[0,.74]],R,32,-.45);
+ coin(hat,P,[0,.03,0],.4,.07,WH,0);box(hat,P,[-.45*.74*.74,.76,0],[.09,.09,.09],.09,WH,0,6)}
+/* ---------- GL ---------- */
+const cv=$('#gl');const gl=cv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true});
+if(!gl){document.title='sin WebGL';return}
+const VS=`attribute vec3 aP,aN,aC;attribute float aM;attribute vec2 aU;uniform mat4 uVP,uM;varying vec3 vP,vN,vC;varying float vM;varying vec2 vU;
+void main(){vec4 w=uM*vec4(aP,1.);vP=w.xyz;vN=mat3(uM)*aN;vC=aC;vM=aM;vU=aU;gl_Position=uVP*w;}`;
+const FS=`precision highp float;varying vec3 vP,vN,vC;varying float vM;varying vec2 vU;uniform vec3 uEye;uniform sampler2D uTex;uniform float uA;uniform vec3 uSh;
+vec3 env(vec3 r){float y=r.y;vec3 sky=mix(vec3(.62,.66,.76),vec3(1.1,1.1,1.14),smoothstep(-.1,.9,y));vec3 g=vec3(.50,.44,.38);vec3 c=mix(g,sky,smoothstep(-.35,.15,y));
+c+=vec3(1.5)*smoothstep(.90,.985,dot(r,normalize(vec3(-.5,.7,.55))));c+=vec3(.7,.82,1.)*smoothstep(.86,.97,dot(r,normalize(vec3(.85,.3,.45))));return c;}
+void main(){
+ if(vM>2.5){vec2 q=abs(vU*2.-1.);float d=pow(pow(q.x,4.)+pow(q.y,4.),.25);float a=1.-smoothstep(.12,1.,d);a*=a*.42*uA;gl_FragColor=vec4(uSh*a,a);return;}
+ vec3 N=normalize(vN),V=normalize(uEye-vP),alb=pow(vC,vec3(2.2));vec3 L=normalize(vec3(-.45,.8,.55));
+ float nl=dot(N,L);float dif=smoothstep(-.3,1.,nl);dif=dif*dif*(3.-2.*dif)*.5+dif*.5;
+ vec3 amb=mix(vec3(.34,.29,.25),vec3(.62,.66,.74),N.y*.5+.5);
+ float fr=pow(1.-max(dot(N,V),0.),4.);vec3 R=reflect(-V,N);vec3 e=env(R);
+ float ao=mix(.62,1.,smoothstep(0.,.4,vP.y));
+ float glo=vM>.5&&vM<1.5?.95:.5;
+ vec3 H=normalize(L+V);float sp=pow(max(dot(N,H),0.),vM>.5&&vM<1.5?160.:70.)*(vM>.5&&vM<1.5?1.1:.45);
+ vec3 col;
+ if(vM>1.5){ // screen
+  if(vU.x>=0.){vec3 t=pow(texture2D(uTex,vec2(vU.x,1.-vU.y)).rgb,vec3(2.2));col=t*1.2+e*(.015+.22*fr)*.4+vec3(sp)*.12;}
+  else col=alb*.6+e*.2*fr;
+ }else{
+  col=alb*(amb*.95+dif*vec3(1.,.97,.92)*.95)*ao+e*(.04+.55*fr)*glo+vec3(sp);
+ }
+ col=1.-exp(-col*1.35);
+ gl_FragColor=vec4(pow(col,vec3(1./2.2)),1.);}`;
+const sh_=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
+const pr=gl.createProgram();gl.attachShader(pr,sh_(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh_(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+const loc=n=>gl.getAttribLocation(pr,n),U={};['uVP','uM','uEye','uTex','uA','uSh'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+const mk=M=>{const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(M.v),gl.STATIC_DRAW);
+const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);const big=M.v.length/12>65000;if(big)console.error('mesh too big');gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(M.i),gl.STATIC_DRAW);return{vb,ib,n:M.i.length}};
+const G={sc:mk(sc),cur:mk(cur),calc:mk(calc),fol:mk(fol),bks:mk(bks),cam:mk(cam),gls:mk(gls),hat:mk(hat),pkg:mk(pkg),chp:mk(chp),sh:mk(sh)};
+const bind=g=>{gl.bindBuffer(gl.ARRAY_BUFFER,g.vb);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,g.ib);
+[['aP',3,0],['aN',3,12],['aC',3,24],['aM',1,36],['aU',2,40]].forEach(([n,s,o])=>{const l=loc(n);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,s,gl.FLOAT,false,48,o)})};
+const draw=(g,M,a,shc)=>{bind(g);gl.uniformMatrix4fv(U.uM,false,new Float32Array(M));gl.uniform1f(U.uA,a==null?1:a);gl.uniform3fv(U.uSh,shc||[.14,.09,.08]);gl.drawElements(gl.TRIANGLES,g.n,gl.UNSIGNED_SHORT,0)};
+/* screen textures */
+const WORDS=[['Contabilidad','01','CUANTUM Advisory'],['Legal','02','CUANTUM Legal'],['Marketing','03','CUANTUM Studio'],['Comercio Exterior','04','CUANTUM Trade'],['Academia','05','CUANTUM Academy'],['Tecnología','06','Contabilidad + Finanzas'],['CUANTUM','GROUP','Conectamos datos con decisiones.']];
+const TEX=[];const tx=gl.createTexture;
+function paint(i){const c=document.createElement('canvas');c.width=2048;c.height=2048;const x=c.getContext('2d');x.scale(1.6,2);
+const F='"Pixelify Sans","VT323","Courier New",monospace',W=WORDS[i],INK='#231815',WN='#4D0E12';
+x.fillStyle='#A5BCD6';x.fillRect(0,0,1280,1024);
+// escritorio punteado fino
+x.fillStyle='rgba(255,255,255,.35)';for(let yy=0;yy<1024;yy+=16)for(let xx=(yy/16%2)*8;xx<1280;xx+=16)x.fillRect(xx,yy,4,4);
+// barra de menu
+x.fillStyle='#fbf8ee';x.fillRect(0,0,1280,96);x.fillStyle=INK;x.fillRect(0,96,1280,7);
+x.textBaseline='middle';x.textAlign='left';x.fillStyle=WN;x.fillRect(36,28,40,40);x.fillStyle='#fbf8ee';x.fillRect(46,38,20,20);
+x.fillStyle=INK;x.font='700 54px '+F;x.fillText('Archivo   Ver   Ayuda',110,50);x.textAlign='right';x.fillText('12:00',1244,50);
+// ventana
+x.fillStyle=INK;x.fillRect(150,190,1020,760);x.fillStyle='#fbf8ee';x.fillRect(130,170,1020,760);
+x.strokeStyle=INK;x.lineWidth=8;x.strokeRect(134,174,1012,752);
+// barra de titulo con rayas
+x.fillStyle='#fbf8ee';x.fillRect(138,178,1004,86);x.fillStyle=INK;for(let k=0;k<7;k++)x.fillRect(138,188+k*11,1004,5);
+x.fillStyle='#fbf8ee';x.fillRect(172,186,70,70);x.strokeRect(176,190,62,62);
+x.fillRect(330,184,620,74);x.textAlign='center';x.fillStyle=INK;x.font='700 56px '+F;x.fillText(i==6?'Cuantum Group':'Cuantum · '+(i+1<=6?'0'+(i+1):''),640,222);
+x.fillStyle=INK;x.fillRect(138,264,1004,6);
+// barra de desplazamiento
+x.fillStyle='#fbf8ee';x.fillRect(1070,270,72,652);x.fillStyle=INK;x.fillRect(1066,270,6,652);x.fillRect(1066,350,76,5);x.fillRect(1066,842,76,5);
+x.fillRect(1086,300,40,30);x.fillRect(1086,380,40,170);x.beginPath();x.moveTo(1106,862);x.lineTo(1086,900);x.lineTo(1126,900);x.fill();
+// contenido
+x.textAlign='center';x.fillStyle=WN;
+if(i<6){x.font='700 66px '+F;x.fillText('N.º '+W[1],600,330)}
+let sz=i==6?190:150;x.font='700 '+sz+'px '+F;while(x.measureText(W[0]).width>880&&sz>50){sz-=6;x.font='700 '+sz+'px '+F}
+x.fillText(W[0],600,i==6?420:480);
+x.fillStyle=INK;let sz2=74;x.font='500 '+sz2+'px '+F;while(x.measureText(W[2]).width>880&&sz2>40){sz2-=4;x.font='500 '+sz2+'px '+F}
+if(i==6){x.font='500 70px '+F;x.fillText('Conectamos datos',600,555);x.fillText('con decisiones.',600,635)}else x.fillText(W[2],600,620);
+// boton clasico (predeterminado con doble borde)
+const bt=i==6?'Agenda una cita':i==5?'Próximamente':'Agenda una cita';x.fillStyle='#fbf8ee';x.fillRect(300,730,600,130);x.strokeStyle=INK;x.lineWidth=7;x.strokeRect(298,728,604,134);x.lineWidth=7;x.strokeRect(316,746,568,98);
+x.fillStyle=INK;x.font='700 62px '+F;x.fillText(bt,600,797);
+// manija de redimension
+x.fillStyle=INK;for(let k=0;k<3;k++){x.fillRect(1060+k*0,0,0,0)}
+x.lineWidth=5;[[1130,880],[1130,900],[1130,920]].forEach(([px,py],k)=>{x.beginPath();x.moveTo(px-30-k*20+20,py+0);x.lineTo(px,py-30+k*20+10);x.stroke()});
+return c}
+function upTex(){for(let i=0;i<7;i++){if(TEX[i])gl.deleteTexture(TEX[i]);const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,paint(i));
+gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);{const ex=gl.getExtension('EXT_texture_filter_anisotropic');if(ex)gl.texParameterf(gl.TEXTURE_2D,ex.TEXTURE_MAX_ANISOTROPY_EXT,8)}gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);TEX[i]=t}}
+upTex();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{document.fonts.load('700 60px "Pixelify Sans"').then(()=>setTimeout(upTex,60),()=>{})});
+gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);
+/* ---------- state ---------- */
+const ss=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
+let W=1,H=1,mx=0,my=0,sx=0,sy=0,P=0,sP=0,cap=-9;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,hint=$('#h3hint'),hintT=$('#h3hintT'),stage=$('#h3st');
+const chapY=i=>{const sc=$('#h3sc'),top=sc.getBoundingClientRect().top+scrollY,d=sc.offsetHeight-innerHeight,p=i<0?0:.1+.9*(Math.min(5,i)+.5)/6;return top+d*p};
+const goChap=i=>scrollTo({top:chapY(i),behavior:RM?'auto':'smooth'});
+const curCh=()=>P<.1?-1:Math.min(5,Math.floor((P-.1)/.9*6)),goNext=()=>{const cap=curCh();if(cap>=5){const t=document.getElementById('divisiones');if(t)t.scrollIntoView({behavior:RM?'auto':'smooth'});return}goChap(cap+1)};
+hint.addEventListener('click',e=>{e.stopPropagation();goNext()});
+document.querySelectorAll('.h3prog i').forEach((d,k)=>d.addEventListener('click',e=>{e.stopPropagation();goChap(k)}));
+stage.addEventListener('click',e=>{if(e.target.closest('a,button,input,.h3cap'))return;goNext()});
+
+const FL=[{g:'calc',p:[-2.5,2.15,-.4],s:.78},{g:'fol',p:[2.5,2.3,-.5],s:.72},{g:'cam',p:[2.9,1.4,.5],s:.66},{g:'pkg',p:[1.4,2.35,-1.6],s:.6,tl:-.15},{g:'bks',p:[-3.2,1.6,.2],s:.62,tl:-.5},{g:'chp',p:[-1.4,2.35,-1.6],s:.62,tl:.1}];
+function size(){const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*d);cv.height=Math.round(H*d)}
+addEventListener('resize',size);size();
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1});
+function scr(){const s=$('#h3sc'),r=s.getBoundingClientRect(),d=r.height-innerHeight;P=d>0?Math.max(0,Math.min(1,-r.top/d)):0}
+addEventListener('scroll',scr,{passive:true});scr();
+const caps=[...document.querySelectorAll('#h3cap>div')],dots=[...document.querySelectorAll('.h3prog i')];
+function setCap(i){if(i===cap)return;cap=i;hint.classList.toggle('off',i>=5);hintT.textContent=i<0?'Baja para explorar':'Siguiente';caps.forEach(c=>c.classList.toggle('off',+c.dataset.i!==i));dots.forEach((d,k)=>d.classList.toggle('on',k===i))}
+
+
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let t0=performance.now();
+function frame(now){
+ if(document.hidden||document.body.classList.contains('inpanel')||document.body.classList.contains('inaula')){requestAnimationFrame(frame);return}
+ if(cv.clientWidth!==W||cv.clientHeight!==H)size();if(!W||!H){requestAnimationFrame(frame);return}
+ const t=reduce?0:(now-t0)/1000;sP+=(P-sP)*.09;sx+=(mx-sx)*.05;sy+=(my-sy)*.05;
+ const asp=W/H;gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ const dist=Math.max(10,9.4/Math.min(1,asp)*(asp<.8?.62:1)*(asp<.8?1:1));
+ const dd=asp<.8?Math.max(9,7.4/asp):8.6;
+ const eye=[0,2.7*dd/10,dd],tgt=[asp<.8?0:-.25,asp<.8?1.1:1.2,.5];
+ const V=m4.look(eye,tgt,[0,1,0]),Pj=m4.persp(28*Math.PI/180,asp,1,60),VP=m4.mul(Pj,V);
+ gl.uniformMatrix4fv(U.uVP,false,new Float32Array(VP));gl.uniform3fv(U.uEye,eye);gl.uniform1i(U.uTex,0);
+ const yaw=sx*.30+(sP-.5)*.55,pit=sy*.04;const MS=m4.mul(m4.RX(pit),m4.RY(yaw));
+ const t4=Math.max(0,(sP-.1)/.9)*6;const ci=sP<.1?-1:Math.min(5,Math.floor(t4));setCap(ci);
+ gl.depthMask(false);draw(G.sh,MS,1);
+ FL.forEach((o,i)=>{const act=sP<.1?0:1-ss(.15,.5,Math.abs(t4-(i+.5)));o.act=act;const bob=Math.sin(t*1.1+i*1.9)*.14;
+  const sp=asp<.8?[1.1,2.4,1.4]:[2.1,2.1,1.5],pos=[o.p[0]+(sp[0]-o.p[0])*act,o.p[1]+(sp[1]-o.p[1])*act+bob,o.p[2]+(sp[2]-o.p[2])*act];
+  o.pos=pos;const s=Math.max(.1,pos[1]);const a=.9/(1+pos[1]*.45);
+  draw(G.sh,m4.mul(MS,m4.mul(m4.T(pos[0],0,pos[2]),m4.S(.28*o.s*(1+act*.6),1,.28*o.s*(1+act*.6)))),a*(1-0)) ;
+  o.a=a});
+ gl.depthMask(true);
+ gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,TEX[ci<0?6:ci]);
+ draw(G.sc,MS,1);
+ // cursor
+ {const cp=[1.35+Math.sin(t*.9)*.06,1.25+Math.cos(t*1.2)*.05,2.5];draw(G.cur,m4.mul(MS,m4.mul(m4.T(cp[0],cp[1],cp[2]),m4.mul(m4.RY(-.35+sx*.2),m4.mul(m4.RZ(.12),m4.S(.85,.85,.85))))),1)}
+ FL.forEach((o,i)=>{const p=o.pos,sc_=o.s*(1+o.act*.5);
+  const M=m4.mul(MS,m4.mul(m4.T(p[0],p[1],p[2]),m4.mul(m4.RY(Math.sin(t*.6+i*1.3)*.45+o.act*(t*.9+i)*.0+o.act*Math.sin(t*.7)*.5),m4.mul(m4.RX(-.12+(o.tl||0)+Math.sin(t*.8+i)*.07),m4.S(sc_,sc_,sc_)))));
+  draw(G[o.g],M,1)});
+ if(window.CTRL_XMAS)draw(G.hat,MS,1);
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+window.__h3={get P(){return P}};
+})();
+</script>
+<script>
+/* ===== modo navidad (diciembre): gorro en la computadora y nieve en toda la página ===== */
+(()=>{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const q=new URLSearchParams(location.search).get('navidad');
+  const on=q==='1'||(q!=='0'&&new Date().getMonth()===11);
+  if(!on)return;
+  document.documentElement.classList.add('navidad');window.CTRL_XMAS=true;
+  if(reduce)return;
+  const cv=document.createElement('canvas');cv.className='xsnowF';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);
+  const g=cv.getContext('2d');let W=0,H=0,fl=[],raf=0,last=0;
+  const mk=y=>({x:Math.random()*W,y:y??Math.random()*H,r:1+Math.random()*2.4,v:14+Math.random()*30,s:Math.random()*6.28,a:.55+Math.random()*.4});
+  const size=()=>{const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);fl=Array.from({length:Math.round(Math.min(90,Math.max(34,W/16)))},()=>mk())};
+  size();addEventListener('resize',size);
+  const tick=t=>{raf=0;if(document.hidden)return;const dt=Math.min(.05,(t-last)/1000||.016);last=t;g.clearRect(0,0,W,H);
+    for(const f of fl){f.y+=f.v*dt;f.s+=dt*.6;f.x+=Math.sin(f.s)*12*dt;if(f.y>H+6)Object.assign(f,mk(-6));
+      g.beginPath();g.arc(f.x,f.y,f.r,0,6.283);g.fillStyle=`rgba(255,255,255,${f.a})`;g.fill();g.lineWidth=.7;g.strokeStyle=`rgba(96,120,156,${f.a*.45})`;g.stroke()}
+    raf=requestAnimationFrame(tick)};
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!raf){last=performance.now();raf=requestAnimationFrame(tick)}});
+  raf=requestAnimationFrame(tick);
+})();
+</script>
+
+</body>
+</html>
