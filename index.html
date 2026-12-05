@@ -1102,7 +1102,7 @@ dr.addEventListener('submit',async e=>{e.preventDefault();const b=bookings.find(
     toast('Asesoría actualizada.');closeDr()}catch(x){toast('No se pudo guardar el cambio.')}});
 
 /* ---------- curso: capacitación de 10 horas (aula, evaluaciones, certificado) ---------- */
-const DEF_CURSO={titulo:'Curso de actualización',resolucion:{nombre:'',numero:'',entidad:''},descripcion:'Diez horas para entender la norma, aplicarla en tu empresa y evitar errores, con casos prácticos y evaluación por módulo.',notaMin:70,tiempoPct:90,pdfId:'',
+const DEF_CURSO={titulo:'Curso de actualización',resolucion:{nombre:'',numero:'',entidad:''},descripcion:'Diez horas para entender la norma, aplicarla en tu empresa y evitar errores, con casos prácticos y evaluación por módulo.',notaMin:70,tiempoPct:100,pdfId:'',
   modulos:[
     {id:'m1',titulo:'Contexto y alcance',horas:2,lecciones:[{id:'m1-l1',titulo:'Por qué existe la norma',min:40},{id:'m1-l2',titulo:'Quiénes están obligados',min:40},{id:'m1-l3',titulo:'Vigencia y definiciones clave',min:40}]},
     {id:'m2',titulo:'Obligaciones principales',horas:2,lecciones:[{id:'m2-l1',titulo:'Qué se debe cumplir',min:40},{id:'m2-l2',titulo:'Registros y documentos de soporte',min:40},{id:'m2-l3',titulo:'Errores frecuentes',min:40}]},
@@ -1167,8 +1167,8 @@ function startTrack(lid,onTick){stopTrack();if(editor||!me)return;
   t.act=()=>{t.last=Date.now()};
   t.flush=()=>{if(t.pend<1)return;const add=t.pend;t.pend=0;t.since=0;saveProg(n=>{n.seg=n.seg||{};n.seg[lid]=(+n.seg[lid]||0)+add;if(!n.inicio)n.inicio=Date.now()})};
   t.fl=()=>{if(document.visibilityState==='hidden'||!document.hidden)t.flush()};
-  t.iv=setInterval(()=>{const vd=document.querySelector('#lbody video'),playing=vd&&!vd.paused&&!vd.ended;
-    if(document.visibilityState==='visible'&&(Date.now()-t.last<90000||playing)){t.pend++;t.since++;if(t.since>=30)t.flush()}
+  t.prev=Date.now();
+  t.iv=setInterval(()=>{const n=Date.now(),d=Math.min(60,Math.max(0,(n-t.prev)/1000));t.prev=n;t.frac=(t.frac||0)+d;const w=Math.floor(t.frac);if(w>0){t.frac-=w;t.pend+=w;t.since+=w;if(t.since>=30)t.flush()}
     onTick((+(miProg.seg||{})[lid]||0)+t.pend)},1000);
   ['mousemove','keydown','scroll','touchstart','click'].forEach(e=>addEventListener(e,t.act,true));
   addEventListener('pagehide',t.fl);document.addEventListener('visibilitychange',t.fl);tk=t;t.now=()=>(+(miProg.seg||{})[lid]||0)+t.pend}
@@ -1237,7 +1237,7 @@ async function vLeccion(lid){const ls=allLec(),i=ls.findIndex(l=>l.id===lid);if(
     (v.adjuntos.length?`<div class="ladj"><h3>Material</h3>${v.adjuntos.map(a=>`<a href="https://iikegrvmiihsbqywlwvt.supabase.co/storage/v1/object/public/blobs/${encodeURIComponent(a.id)}" target="_blank" rel="noopener">${esc(a.n)}</a>`).join('')}</div>`:'')+
     `<div class="lnav">${i>0?`<a class="btn ghost" href="#aula-${ls[i-1].id}">Anterior</a>`:'<span></span>'}<button class="btn" id="lok" type="button">${done?'Siguiente':'Marcar como vista y seguir'}</button></div>${!done&&!editor&&reqSeg(l)?`<p class="anote" id="ltime"></p>`:''}`;
   const need=done||editor?0:reqSeg(l),lok=$('#lok'),ltime=$('#ltime');
-  const paint=s=>{if(!lok||!need)return;const ok=s>=need;lok.disabled=!ok;lok.style.opacity=ok?'':'.55';lok.style.cursor=ok?'':'not-allowed';if(ltime)ltime.textContent=ok?'Ya cumpliste el tiempo de esta lección.':'Tiempo de estudio: '+fHM(s)+' de '+fHM(need)+'. El botón se activa al completarlo. El tiempo corre mientras esta pestaña está abierta y estás activo.'};
+  const paint=s=>{if(!lok||!need)return;const ok=s>=need;lok.disabled=!ok;lok.style.opacity=ok?'':'.55';lok.style.cursor=ok?'':'not-allowed';if(ltime)ltime.textContent=ok?'Ya cumpliste el tiempo de esta lección.':'Tiempo de estudio: '+fHM(s)+' de '+fHM(need)+'. El botón se activa al completarlo. El tiempo corre mientras esta lección esté abierta.'};
   if(!done&&!editor){startTrack(lid,paint);paint((+(miProg.seg||{})[lid]||0))}
   lok.addEventListener('click',async()=>{if(lok.disabled)return;if(tk)tk.flush();if(!done)await saveProg(n=>{n.lec=n.lec||{};n.lec[lid]=Date.now()});location.hash=nx})}
 async function vQuiz(mid){const m=curso.modulos.find(x=>x.id===mid);if(!m)return vAulaHome();const mi=curso.modulos.indexOf(m);
@@ -1339,7 +1339,7 @@ pmain.addEventListener('click',async e=>{if(sect!=='curso')return;const t=e.targ
   if(t.closest('[data-edl]')){curso=cleanCurso(n);openLec(t.closest('li').dataset.l);return}
   if(t.closest('[data-edq]')){curso=cleanCurso(n);openQuiz(m.id)}});
 pmain.addEventListener('submit',async e=>{if(sect!=='curso'||e.target.id!=='cMeta')return;e.preventDefault();const fd=new FormData(e.target),n=collectMods();
-  n.titulo=String(fd.get('titulo')||'').trim()||'Curso';n.resolucion={nombre:String(fd.get('rnombre')||'').trim(),numero:String(fd.get('rnumero')||'').trim(),entidad:String(fd.get('rentidad')||'').trim()};n.notaMin=+fd.get('notaMin')||70;{const tp=parseInt(fd.get('tiempoPct'),10);n.tiempoPct=Number.isFinite(tp)?Math.min(100,Math.max(0,tp)):90};n.descripcion=String(fd.get('descripcion')||'').trim();
+  n.titulo=String(fd.get('titulo')||'').trim()||'Curso';n.resolucion={nombre:String(fd.get('rnombre')||'').trim(),numero:String(fd.get('rnumero')||'').trim(),entidad:String(fd.get('rentidad')||'').trim()};n.notaMin=+fd.get('notaMin')||70;{const tp=parseInt(fd.get('tiempoPct'),10);n.tiempoPct=Number.isFinite(tp)?Math.min(100,Math.max(0,tp)):100};n.descripcion=String(fd.get('descripcion')||'').trim();
   if(await saveCurso(n))toast('Datos del curso guardados.')});
 pmain.addEventListener('change',async e=>{if(sect!=='curso'||e.target.id!=='cPdf')return;const f=e.target.files[0];if(!f||!assets)return;if(f.size>20*1024*1024){toast('El PDF pesa más de 20 MB.');return}
   toast('Subiendo PDF…');try{const r=await assets.upload(f);if(!r||!idOk(r.id))throw 0;const n=collectMods();n.pdfId=r.id;if(await saveCurso(n))toast('PDF de la resolución publicado.')}catch(x){toast('No se pudo subir el PDF.')}});
