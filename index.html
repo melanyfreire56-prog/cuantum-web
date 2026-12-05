@@ -874,7 +874,7 @@ const modsAll=()=>MODS.map(m=>({...m,...((cfg.modulos||{})[m.k]||{})})),modsVis=
 const agendaMods=()=>modsAll().filter(m=>m.agenda&&m.st==='visible').map(m=>m.t);
 const allSvcNames=()=>{const st=new Set(modsAll().filter(m=>m.agenda).map(m=>m.t));bookings.forEach(b=>b.servicio&&st.add(b.servicio));return[...st]};
 const joinEs=a=>{if(a.length<2)return a.join('');const last=a[a.length-1];return a.slice(0,-1).join(', ')+(/^(i|hi)(?!e)/i.test(last)?' e ':' y ')+last};
-const DEF={modulos:{},fotos:{},horario:{inicio:'09:00',fin:'17:00',dur:60,dias:[1,2,3,4,5]},contacto:{telefono:'',email:'',direccion:'',whatsapp:'',atencion:''}};
+const DEF={modulos:{},fotos:{},horario:{inicio:'09:00',fin:'17:00',dur:60,dias:[1,2,3,4,5]},contacto:{telefono:'',telefono2:'',email:'',direccion:'',whatsapp:'',atencion:''}};
 const ESTADOS=[['nueva','Nueva'],['confirmada','Confirmada'],['atendida','Atendida'],['cancelada','Cancelada']];
 const estLabel=e=>(ESTADOS.find(x=>x[0]===e)||ESTADOS[0])[1];
 let cfg=JSON.parse(JSON.stringify(DEF)),db=null,user=null,assets=null,me=null,editor=false,canWrite=null,capsReady=false;
@@ -945,6 +945,7 @@ function applyCfg(){
   $$('[data-hint]').forEach(h=>h.classList.toggle('show',!idOk(cfg.fotos&&cfg.fotos[h.dataset.hint])));
   const c=cfg.contacto||{},wa=telNum(c.whatsapp),it=[];
   if(c.telefono)it.push(['Teléfono',c.telefono,'tel:+'+telNum(c.telefono)]);
+  if(c.telefono2)it.push(['Teléfono',c.telefono2,'tel:+'+telNum(c.telefono2)]);
   if(c.email)it.push(['Correo',c.email,'mailto:'+c.email]);
   if(c.direccion)it.push(['Oficina',c.direccion]);
   if(c.atencion)it.push(['Horario',c.atencion]);
@@ -1058,7 +1059,7 @@ function pAjustes(){
   const DN=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
   pmain.innerHTML=head('Ajustes','Horarios de la agenda y datos de contacto del sitio.')+
   `<form class="pg" id="ajF"><div class="box pform"><h3>Agenda</h3><div class="two"><label>Desde<select name="inicio">${opts('07:00','12:00',30,h.inicio)}</select></label><label>Hasta<select name="fin">${opts('12:00','20:00',30,h.fin)}</select></label></div><label>Duración de cada asesoría<select name="dur">${[30,45,60,90].map(n=>`<option value="${n}" ${+h.dur===n?'selected':''}>${n} minutos</option>`).join('')}</select></label><fieldset style="border:0;padding:0;margin:0"><legend style="font-size:13px;font-weight:600;margin-bottom:8px">Días de atención</legend><div class="seg">${[1,2,3,4,5,6,0].map(d=>`<label class="chip" style="display:inline-flex;align-items:center;gap:6px"><input type="checkbox" name="dia" value="${d}" ${h.dias.includes(d)?'checked':''}>${DN[d]}</label>`).join('')}</div></fieldset></div>
-  <div class="box pform"><h3>Contacto</h3><label>Teléfono<input name="telefono" value="${esc(c.telefono)}" inputmode="tel"></label><label>Correo<input name="email" type="email" value="${esc(c.email)}"></label><label>Dirección<input name="direccion" value="${esc(c.direccion)}"></label><label>Horario de atención<input name="atencion" value="${esc(c.atencion)}" placeholder="Lunes a viernes, 09:00 a 17:00"></label><label>WhatsApp (con código de país)<input name="whatsapp" value="${esc(c.whatsapp)}" inputmode="tel" placeholder="593..."></label></div>
+  <div class="box pform"><h3>Contacto</h3><label>Teléfono<input name="telefono" value="${esc(c.telefono)}" inputmode="tel"></label><label>Segundo teléfono (opcional)<input name="telefono2" value="${esc(c.telefono2)}" inputmode="tel" placeholder="593..."></label><label>Correo<input name="email" type="email" value="${esc(c.email)}"></label><label>Dirección<input name="direccion" value="${esc(c.direccion)}"></label><label>Horario de atención<input name="atencion" value="${esc(c.atencion)}" placeholder="Lunes a viernes, 09:00 a 17:00"></label><label>WhatsApp (con código de país)<input name="whatsapp" value="${esc(c.whatsapp)}" inputmode="tel" placeholder="593..."></label></div>
   <div style="grid-column:1/-1;display:flex;gap:10px"><button class="btn green" type="submit">Guardar cambios</button></div></form>`}
 async function saveCfg(next){if(!db)return false;try{await db.doc('config/sitio').set(next);cfg=next;applyCfg();return true}catch(e){toast(e&&e.code==='invalid_argument'?'No tienes permiso para cambiar los ajustes.':'No se pudo guardar. Intenta de nuevo.');return false}}
 pmain.addEventListener('click',async e=>{
@@ -1082,7 +1083,7 @@ pmain.addEventListener('submit',async e=>{if(e.target.id!=='modF')return;e.preve
 pmain.addEventListener('submit',async e=>{if(e.target.id!=='ajF')return;e.preventDefault();const fd=new FormData(e.target),n=JSON.parse(JSON.stringify(cfg));
   const dias=fd.getAll('dia').map(Number);if(!dias.length){toast('Elige al menos un día de atención.');return}
   if(toMin(fd.get('fin'))-toMin(fd.get('inicio'))<+fd.get('dur')){toast('El horario es más corto que una asesoría.');return}
-  n.horario={inicio:fd.get('inicio'),fin:fd.get('fin'),dur:+fd.get('dur'),dias};n.contacto={};['telefono','email','direccion','atencion','whatsapp'].forEach(k=>n.contacto[k]=String(fd.get(k)||'').trim().slice(0,200));
+  n.horario={inicio:fd.get('inicio'),fin:fd.get('fin'),dur:+fd.get('dur'),dias};n.contacto={};['telefono','telefono2','email','direccion','atencion','whatsapp'].forEach(k=>n.contacto[k]=String(fd.get(k)||'').trim().slice(0,200));
   if(await saveCfg(n))toast('Ajustes guardados. El sitio ya los muestra.')});
 /* detalle de una asesoría */
 const dr=$('#dr'),drp=$('#drp');let drId=null,lastFocus=null;
