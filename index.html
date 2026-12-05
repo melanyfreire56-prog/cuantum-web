@@ -1472,19 +1472,19 @@ const tr=[[0,1,2],[0,2,5],[0,5,6],[2,3,4],[2,4,5]].map(t=>t.map(i=>A[i]));
 const Bg=A.map(p=>[(p[0]+.12)*1.28-.12-.01,(p[1]-.3)*1.28+.3+.01]);const tr2=[[0,1,2],[0,2,5],[0,5,6],[2,3,4],[2,4,5]].map(t=>t.map(i=>Bg[i]));
 extr(cur,m4.T(0,0,-.015),tr2,.06,C.wine,1);extr(cur,m4.id(),tr,.08,C.white,1)}
 // floating objects (local coords)
-const calc=mesh();{const I=m4.id(),TAN=hex('#e3d9ae'),TAN2=hex('#b7ab7d'),DK=hex('#26231f'),LCD=hex('#a8ad90');
-box(calc,I,[0,-.04,0],[.45,.64,.1],.075,hex('#ece4bd'),1,6);
-box(calc,I,[0,.4,.1],[.37,.15,.03],.035,DK,1,5);
-box(calc,I,[0,.4,.135],[.325,.105,.012],.012,LCD,1,5);
-// digitos de siete segmentos
+const calc=mesh();{const I=m4.id(),DK=hex('#3d4038');
+box(calc,I,[0,-.04,0],[.47,.65,.1],.13,hex('#f3e39a'),1,6);
+box(calc,I,[0,.4,.1],[.38,.15,.03],.05,DK,1,5);
+box(calc,I,[0,.4,.135],[.335,.108,.012],.03,hex('#b9bda6'),1,5);
 const SEG={0:'abcdef',1:'bc',2:'abdeg',3:'abcdg',4:'bcfg',5:'acdfg',6:'acdefg',7:'abc',8:'abcdefg',9:'abcdfg'};
 const seg=(cx,cy,d)=>{const w=.04,h=.07,t=.012,z=.148;const S={a:[0,h,w,t],d:[0,-h,w,t],g:[0,0,w,t],b:[w,h/2,t,h/2],c:[w,-h/2,t,h/2],f:[-w,h/2,t,h/2],e:[-w,-h/2,t,h/2]};
  SEG[d].split('').forEach(k=>{const s=S[k];box(calc,I,[cx+s[0],cy+s[1],z],[s[2],s[3],.003],.002,hex('#2d3326'),0,2)})};
 [[-.195,2],[-.065,0],[.065,2],[.195,6]].forEach(([cx,d])=>seg(cx,.4,d));
-// teclas con base oscura y tapa clara
-for(let r=0;r<5;r++)for(let c=0;c<4;c++){const x=-.28+c*.185,y=.12-r*.15,op=c==3,wide=false;
- box(calc,I,[x,y,.105],[.075,.062,.022],.018,TAN2,0,3);
- box(calc,I,[x,y,.125],[.068,.055,.016],.022,(c==3&&r<2)?hex('#c9a057'):(r==0&&c<2)?hex('#c97b72'):TAN,0,4)}
+// teclas redondas y gordas
+for(let r=0;r<5;r++)for(let c=0;c<4;c++){const x=-.27+c*.18,y=.1-r*.16;
+ const cap=(c==3)?hex('#efcf5c'):(r==0&&c<2)?hex('#7f9fcc'):(r==0&&c==2)?hex('#9b2f37'):hex('#f7ec b0'.replace(' ',''));
+ const Kb=m4.mul(m4.T(x,y,.105),m4.RX(Math.PI/2));coin(calc,Kb,[0,0,0],.07,.02,hex('#d8c161'),1);
+ const Kc=m4.mul(m4.T(x,y,.128),m4.RX(Math.PI/2));coin(calc,Kc,[0,0,0],.06,.022,cap,1)}
 }
 const fol=mesh();{const I=m4.id();box(fol,I,[0,0,-.03],[.62,.46,.08],.05,hex('#e4dc9c'),0,4);box(fol,I,[-.34,.5,-.03],[.26,.06,.08],.04,hex('#e4dc9c'),0,3);
 box(fol,I,[0,.04,.0],[.56,.38,.01],.005,C.white,0,2);box(fol,I,[0,-.08,.07],[.62,.36,.06],.05,C.cream,0,4);box(fol,I,[0,-.08,.135],[.2,.07,.01],.02,C.wine,0,3)}
