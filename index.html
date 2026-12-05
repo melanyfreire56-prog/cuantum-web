@@ -1480,11 +1480,27 @@ const SEG={0:'abcdef',1:'bc',2:'abdeg',3:'abcdg',4:'bcfg',5:'acdfg',6:'acdefg',7
 const seg=(cx,cy,d)=>{const w=.04,h=.07,t=.012,z=.148;const S={a:[0,h,w,t],d:[0,-h,w,t],g:[0,0,w,t],b:[w,h/2,t,h/2],c:[w,-h/2,t,h/2],f:[-w,h/2,t,h/2],e:[-w,-h/2,t,h/2]};
  SEG[d].split('').forEach(k=>{const s=S[k];box(calc,I,[cx+s[0],cy+s[1],z],[s[2],s[3],.003],.002,hex('#2d3326'),0,2)})};
 [[-.195,2],[-.065,0],[.065,2],[.195,6]].forEach(([cx,d])=>seg(cx,.4,d));
+
+const LB=[['C','±','%','÷'],['7','8','9','×'],['4','5','6','−'],['1','2','3','+'],['0','00','.','=']];
+const glyph=(cx,cy,ch,col)=>{const z=.153,Z=(a,b,w,h,P)=>box(calc,P||I,[a,b,z],[w,h,.003],.002,col,0,2);
+ const dg=(ox,sc,d)=>{const w=.02*sc,h=.034*sc,t=.0055,S={a:[0,h,w,t],d:[0,-h,w,t],g:[0,0,w,t],b:[w,h/2,t,h/2],c:[w,-h/2,t,h/2],f:[-w,h/2,t,h/2],e:[-w,-h/2,t,h/2]};
+  const M={0:'abcdef',1:'bc',2:'abdeg',3:'abcdg',4:'bcfg',5:'acdfg',6:'acdefg',7:'abc',8:'abcdefg',9:'abcdfg',C:'adef'};M[d].split('').forEach(k=>{const s=S[k];Z(cx+ox+s[0],cy+s[1],s[2],s[3])})};
+ const rot=(a)=>m4.mul(m4.T(cx,cy,0),m4.RZ(a));
+ if(/^\d$|^C$/.test(ch))dg(0,1,ch);
+ else if(ch=='00'){dg(-.022,.62,'0');dg(.022,.62,'0')}
+ else if(ch=='+'){Z(cx,cy,.022,.005);Z(cx,cy,.005,.022)}
+ else if(ch=='−')Z(cx,cy,.022,.005);
+ else if(ch=='='){Z(cx,cy+.011,.022,.005);Z(cx,cy-.011,.022,.005)}
+ else if(ch=='.')Z(cx,cy-.012,.007,.007);
+ else if(ch=='÷'){Z(cx,cy,.022,.005);Z(cx,cy+.02,.006,.006);Z(cx,cy-.02,.006,.006)}
+ else if(ch=='×'){const P1=m4.mul(m4.T(cx,cy,0),m4.RZ(Math.PI/4)),P2=m4.mul(m4.T(cx,cy,0),m4.RZ(-Math.PI/4));box(calc,P1,[0,0,z],[.026,.005,.003],.002,col,0,2);box(calc,P2,[0,0,z],[.026,.005,.003],.002,col,0,2)}
+ else if(ch=='±'){Z(cx,cy+.014,.016,.0045);Z(cx,cy+.014,.0045,.016);Z(cx,cy-.02,.016,.0045)}
+ else if(ch=='%'){Z(cx-.015,cy+.015,.007,.007);Z(cx+.015,cy-.015,.007,.007);const P=m4.mul(m4.T(cx,cy,0),m4.RZ(Math.PI/4));box(calc,P,[0,0,z],[.026,.004,.003],.002,col,0,2)}};
 // teclas redondas y gordas
 for(let r=0;r<5;r++)for(let c=0;c<4;c++){const x=-.27+c*.18,y=.1-r*.16;
  const cap=(c==3)?hex('#efcf5c'):(r==0&&c<2)?hex('#7f9fcc'):(r==0&&c==2)?hex('#9b2f37'):hex('#f7ec b0'.replace(' ',''));
  const Kb=m4.mul(m4.T(x,y,.105),m4.RX(Math.PI/2));coin(calc,Kb,[0,0,0],.07,.02,hex('#d8c161'),1);
- const Kc=m4.mul(m4.T(x,y,.128),m4.RX(Math.PI/2));coin(calc,Kc,[0,0,0],.06,.022,cap,1)}
+ const Kc=m4.mul(m4.T(x,y,.128),m4.RX(Math.PI/2));coin(calc,Kc,[0,0,0],.06,.022,cap,1);glyph(x,y,LB[r][c],(r==0&&c<3)?hex('#ffffff'):hex('#5a4a1c'))}
 }
 const fol=mesh();{const I=m4.id();box(fol,I,[0,0,-.03],[.62,.46,.08],.05,hex('#e4dc9c'),0,4);box(fol,I,[-.34,.5,-.03],[.26,.06,.08],.04,hex('#e4dc9c'),0,3);
 box(fol,I,[0,.04,.0],[.56,.38,.01],.005,C.white,0,2);box(fol,I,[0,-.08,.07],[.62,.36,.06],.05,C.cream,0,4);box(fol,I,[0,-.08,.135],[.2,.07,.01],.02,C.wine,0,3)}
