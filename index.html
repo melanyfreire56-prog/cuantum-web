@@ -1454,10 +1454,10 @@ const sc=mesh(),cur=mesh();
 const sh=mesh();quad(sh,.004,0,.5,1.0,.7);quad(sh,.004,0,1.62,1.25,.75);quad(sh,.004,1.5,1.78,.5,.55);
 // computer (todo en uno moderno, sin marca)
 const AL=hex('#dcdde1'),AL2=hex('#c3c6cd'),KEY=hex('#f3f4f6');
-box(sc,m4.id(),[0,1.07,.52],[.7,.51,.07],.05,AL,0,6);
-box(sc,m4.id(),[0,1.12,.6],[.67,.435,.04],.03,hex('#15171a'),0,5);
-box(sc,m4.id(),[0,1.12,.6],[.64,.4,.05],.025,C.java,2,5);
-box(sc,m4.id(),[0,.36,.44],[.13,.3,.035],.02,AL2,0,4);
+box(sc,m4.id(),[0,.85,.52],[.7,.51,.07],.05,AL,0,6);
+box(sc,m4.id(),[0,.9,.6],[.67,.435,.04],.03,hex('#15171a'),0,5);
+box(sc,m4.id(),[0,.9,.6],[.64,.4,.05],.025,C.java,2,5);
+box(sc,m4.id(),[0,.19,.44],[.13,.15,.035],.02,AL2,0,4);
 box(sc,m4.id(),[0,.04,.5],[.32,.03,.26],.03,AL,0,5);
 // teclado delgado
 const KP=m4.mul(m4.T(0,.07,1.62),m4.RX(.05));
@@ -1498,7 +1498,7 @@ const gls=mesh();{const I=m4.id(),FC=hex('#231815');
  tube(gls,I,rr(-.265,1.13,.215,.165,.085,8),.012,FC,8);tube(gls,I,rr(.265,1.13,.215,.165,.085,8),.012,FC,8);
  tube(gls,I,[[-.05,1.19,.69],[-.02,1.215,.7],[.02,1.215,.7],[.05,1.19,.69]],.011,FC,8);
  [-1,1].forEach(sx=>tube(gls,I,[[.48*sx,1.2,.69],[.66*sx,1.2,.66],[.8*sx,1.2,.5],[.84*sx,1.19,.2],[.845*sx,1.17,-.2],[.84*sx,1.12,-.55]],.011,FC,8))}
-const hat=mesh();{const R=hex('#b3262d'),WH=hex('#fbf8ee'),P=m4.mul(m4.T(.1,1.55,.5),m4.mul(m4.RZ(.12),m4.S(1,1,1)));
+const hat=mesh();{const R=hex('#b3262d'),WH=hex('#fbf8ee'),P=m4.mul(m4.T(.1,1.33,.5),m4.mul(m4.RZ(.12),m4.S(1,1,1)));
  lathe(hat,P,[[.37,.02],[.35,.12],[.3,.27],[.23,.43],[.15,.58],[.07,.69],[0,.74]],R,32,-.45);
  coin(hat,P,[0,.03,0],.4,.07,WH,0);box(hat,P,[-.45*.74*.74,.76,0],[.09,.09,.09],.09,WH,0,6)}
 /* ---------- GL ---------- */
@@ -1623,7 +1623,7 @@ function frame(now){
   o.a=a});
  gl.depthMask(true);
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,TEX[ci<0?6:ci]);
- const SCM=m4.mul(MS,m4.mul(m4.T(0,1.12,.6),m4.mul(m4.S(1.1,1.1,1.1),m4.T(0,-1.12,-.6))));
+ const SCM=m4.mul(MS,m4.mul(m4.T(0,.9,.6),m4.mul(m4.S(1.1,1.1,1.1),m4.T(0,-.9,-.6))));
  draw(G.sc,SCM,1);
  // cursor
  {const cp=[1.35+Math.sin(t*.9)*.06,1.25+Math.cos(t*1.2)*.05,2.5];draw(G.cur,m4.mul(MS,m4.mul(m4.T(cp[0],cp[1],cp[2]),m4.mul(m4.RY(-.35+sx*.2),m4.mul(m4.RZ(.12),m4.S(.85,.85,.85))))),1)}
