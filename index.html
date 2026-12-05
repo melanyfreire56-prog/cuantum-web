@@ -518,7 +518,7 @@ html.navidad .xm{display:block}
 /* ===== portada 3D: computadora retro ===== */
 .h3{position:relative;--hi:#DDC4A7;--pill:#DDC4A7;--pillt:#07102E;color:var(--hi)}
 .h3sc{height:760vh;position:relative}
-.h3st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(110% 85% at 50% 40%,#0B2559 0%,#061A41 45%,#030B22 100%)}
+.h3st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(110% 85% at 50% 40%,#061C4C 0%,#04133A 45%,#020A22 100%)}
 .h3giant{position:absolute;left:0;right:0;top:14vh;text-align:center;font-weight:600;font-size:17.6vw;line-height:.9;letter-spacing:-.045em;color:#A38B7A;user-select:none;white-space:nowrap;margin:0}
 .h3giant small{color:#DDC4A7;position:absolute;right:5vw;top:100%;margin-top:-.2em;font-size:.12em;font-weight:300;letter-spacing:.7em;opacity:.8}
 .h3st canvas#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -578,7 +578,7 @@ body.inpanel canvas.xsnowF,body.inaula canvas.xsnowF,body.inpanel .h3ag,body.ina
 .dv-card .wl input::placeholder{color:inherit;opacity:.55}.dv-card .wlm{color:inherit}
 .dv-card:nth-child(2){background:#07102E;color:#DDC4A7}.dv-card:nth-child(3){background:#DDC4A7}.dv-card:nth-child(4){background:#231A17;color:#DDC4A7}.dv-card:nth-child(5){background:#DDC4A7}.dv-card:nth-child(6){background:#A38B7A;color:#231A17}
 .dv-card:nth-child(2) .btn,.dv-card:nth-child(4) .btn{background:#DDC4A7;color:#07102E}.dv-card:nth-child(6) .btn{background:#231A17;color:#DDC4A7}
-.dv-card:nth-child(2){background:#5A0F1E;color:#DDC4A7}.dv-card:nth-child(2) .btn{background:#DDC4A7;color:#5A0F1E}
+.dv-card:nth-child(2){background:#6B4630;color:#DDC4A7}.dv-card:nth-child(2) .btn{background:#DDC4A7;color:#3B271D}
 .dv-slogan{margin-top:clamp(60px,10vw,140px);font-size:clamp(28px,5vw,76px);letter-spacing:-.035em;font-weight:500;line-height:1}
 .dv-slogan em{font-family:'Instrument Serif',serif;font-weight:400}
 </style>
@@ -1405,7 +1405,7 @@ applyCfg();route();
 (()=>{
 const $=s=>document.querySelector(s);
 const hexc=h=>[parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255];
-const C={cream:hexc('#DDC4A7'),cream2:hexc('#DDC4A7'),cream3:hexc('#DDC4A7'),wine:hexc('#5A0F1E'),blue:hexc('#DDC4A7'),soil:hexc('#A38B7A'),java:hexc('#231A17'),white:hexc('#DDC4A7')};
+const C={cream:hexc('#DDC4A7'),cream2:hexc('#DDC4A7'),cream3:hexc('#DDC4A7'),wine:hexc('#6B4630'),blue:hexc('#DDC4A7'),soil:hexc('#A38B7A'),java:hexc('#231A17'),white:hexc('#DDC4A7')};
 /* ---------- mat4 ---------- */
 const m4={id:()=>[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1],
 mul(a,b){const o=new Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s}return o},
@@ -1535,7 +1535,7 @@ const gls=mesh();{const I=m4.id(),FC=hex('#231A17');
  tube(gls,I,rr(-.265,1.13,.215,.165,.085,8),.012,FC,8);tube(gls,I,rr(.265,1.13,.215,.165,.085,8),.012,FC,8);
  tube(gls,I,[[-.05,1.19,.69],[-.02,1.215,.7],[.02,1.215,.7],[.05,1.19,.69]],.011,FC,8);
  [-1,1].forEach(sx=>tube(gls,I,[[.48*sx,1.2,.69],[.66*sx,1.2,.66],[.8*sx,1.2,.5],[.84*sx,1.19,.2],[.845*sx,1.17,-.2],[.84*sx,1.12,-.55]],.011,FC,8))}
-const hat=mesh();{const R=hex('#7A1428'),WH=hex('#DDC4A7'),P=m4.mul(m4.T(.1,1.33,.5),m4.mul(m4.RZ(.12),m4.S(1,1,1)));
+const hat=mesh();{const R=hex('#8A5A3C'),WH=hex('#DDC4A7'),P=m4.mul(m4.T(.1,1.33,.5),m4.mul(m4.RZ(.12),m4.S(1,1,1)));
  lathe(hat,P,[[.37,.02],[.35,.12],[.3,.27],[.23,.43],[.15,.58],[.07,.69],[0,.74]],R,32,-.45);
  coin(hat,P,[0,.03,0],.4,.07,WH,0);box(hat,P,[-.45*.74*.74,.76,0],[.09,.09,.09],.09,WH,0,6)}
 /* ---------- GL ---------- */
