@@ -1502,7 +1502,7 @@ for(let r=0;r<5;r++)for(let c=0;c<4;c++){const x=-.27+c*.18,y=.1-r*.16;
  const Kb=m4.mul(m4.T(x,y,.105),m4.RX(Math.PI/2));coin(calc,Kb,[0,0,0],.07,.02,hex('#F5EFC6'),1);
  const Kc=m4.mul(m4.T(x,y,.128),m4.RX(Math.PI/2));coin(calc,Kc,[0,0,0],.06,.022,cap,1);glyph(x,y,LB[r][c],(r==0&&c<3)?hex('#F5EFC6'):hex('#4A2E27'))}
 }
-const fol=mesh();{const I=m4.id(),W=hex('#A5BCD6'),PN=C.cream3;
+const fol=mesh();{const I=m4.id(),W=C.cream,PN=C.soil;
  coin(fol,I,[0,-.62,0],.32,.05,W,0);box(fol,I,[0,-.15,0],[.035,.46,.035],.02,W,0,2);coin(fol,I,[0,.36,0],.07,.05,W,0);
  box(fol,I,[0,.3,0],[.66,.03,.03],.015,W,0,2);
  [-1,1].forEach(sx=>{const x=sx*.58;coin(fol,I,[x,.3,0],.035,.05,W,0);
