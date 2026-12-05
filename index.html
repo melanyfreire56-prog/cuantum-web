@@ -1510,10 +1510,11 @@ box(cam,I,[0,.0,.3],[.26,.26,.14],.13,C.java,1,5);box(cam,I,[0,0,.42],[.16,.16,.
 const pkg=mesh();{const I=m4.id();box(pkg,I,[0,0,0],[.66,.28,.28],.03,C.blue,0,4);for(let k=-9;k<=9;k++){box(pkg,I,[k*.066,0,.285],[.012,.24,.012],.008,hex('#7f9bbd'),0,2);box(pkg,I,[k*.066,0,-.285],[.012,.24,.012],.008,hex('#7f9bbd'),0,2)}
 box(pkg,I,[.665,0,0],[.012,.25,.25],.008,C.soil,0,2);[-.08,.08].forEach(x=>box(pkg,I,[.68,0,x*1.5],[.01,.23,.01],.006,C.cream2,0,2));box(pkg,I,[.68,0,0],[.01,.01,.23],.006,C.cream2,0,2);
 [-1,1].forEach(sx=>[-1,1].forEach(sy=>[-1,1].forEach(sz=>box(pkg,I,[sx*.64,sy*.26,sz*.26],[.04,.04,.04],.015,C.java,0,2))))}
-const chp=mesh();{const I=m4.id(),D=hex('#1d1e22'),SC=hex('#1f3558');box(chp,I,[0,0,0],[.26,.46,.04],.07,D,1,5);box(chp,I,[0,0,.04],[.235,.435,.008],.055,SC,1,5);
-box(chp,I,[0,.3,.052],[.17,.07,.004],.025,hex('#f5efc6'),0,3);box(chp,I,[-.1,.1,.052],[.06,.06,.004],.025,C.wine,0,3);box(chp,I,[.05,.1,.052],[.06,.06,.004],.025,hex('#b8893a'),0,3);box(chp,I,[.17,.1,.052],[.04,.06,.004],.02,hex('#7b9fd0'),0,3);
-box(chp,I,[0,-.02,.052],[.19,.05,.004],.02,hex('#f5efc6'),0,3);box(chp,I,[0,-.14,.052],[.19,.05,.004],.02,hex('#f5efc6'),0,3);box(chp,I,[0,-.3,.052],[.19,.06,.004],.025,C.wine,0,3);
-box(chp,I,[0,.41,.05],[.05,.014,.006],.012,hex('#0b0c0e'),0,2)}
+const chp=mesh();{const I=m4.id(),FR=hex('#8f949c');
+box(chp,I,[0,0,-.005],[.265,.47,.034],.062,FR,1,6);
+box(chp,I,[0,0,.012],[.25,.455,.026],.052,hex('#0a0b0d'),1,6);
+box(chp,I,[0,0,.036],[.235,.44,.006],.045,hex('#ffffff'),2,6);
+box(chp,I,[.275,.16,-.005],[.008,.07,.012],.006,FR,1,3);box(chp,I,[-.275,.2,-.005],[.008,.04,.012],.006,FR,1,3);box(chp,I,[-.275,.1,-.005],[.008,.04,.012],.006,FR,1,3)}
 
 function lathe(M,P,prof,col,sg,bend){const base=M.v.length/12,n=prof.length;
  for(let i=0;i<n;i++){const a=prof[Math.max(0,i-1)],b=prof[Math.min(n-1,i+1)],dr=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dr,dy)||1,nr=dy/l,ny=-dr/l;
@@ -1611,11 +1612,30 @@ dk.forEach(([c1,c2],k)=>{const px=388+k*86;x.save();x.shadowColor='rgba(40,14,24
  const im=ICIMG[ICK[k]];if(im)x.drawImage(im,px+14,714,40,40);
  if(i<6&&k==i){x.fillStyle=WN;x.beginPath();x.arc(px+34,778,4,0,7);x.fill()}});
 return c}
+let PT=null;
+function mkPT(){const W=1024,H=2048,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.scale(W/540,H/1000);
+const F='"Outfit","Inter","Segoe UI",system-ui,sans-serif',WN='#4D0E12',INK='#2a1a1c';
+const rr=(a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
+let g=x.createLinearGradient(0,0,540,1000);g.addColorStop(0,'#d5e1f6');g.addColorStop(.5,'#a9bde6');g.addColorStop(1,'#e6d0e2');x.fillStyle=g;x.fillRect(0,0,540,1000);
+[[60,880,380,'rgba(77,14,18,.32)'],[500,120,330,'rgba(232,184,96,.40)'],[300,980,300,'rgba(110,140,215,.45)']].forEach(([cx,cy,r,col])=>{const rg=x.createRadialGradient(cx,cy,0,cx,cy,r);rg.addColorStop(0,col);rg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=rg;x.fillRect(0,0,540,1000)});
+x.fillStyle='#0a0b0d';rr(200,22,140,40,20);x.fill();
+x.textBaseline='middle';x.textAlign='center';x.fillStyle=WN;x.font='600 170px '+F;x.fillText('9:41',270,190);
+x.fillStyle='rgba(42,26,28,.75)';x.font='500 30px '+F;x.fillText('Viernes, 4 de diciembre',270,290);
+x.save();x.shadowColor='rgba(40,14,24,.30)';x.shadowBlur=40;x.shadowOffsetY=16;x.fillStyle='rgba(255,255,255,.82)';rr(34,350,472,210,40);x.fill();x.restore();
+x.textAlign='left';x.fillStyle='rgba(42,26,28,.6)';x.font='600 24px '+F;try{x.letterSpacing='4px'}catch(e){}x.fillText('CUANTUM TECH',70,402);try{x.letterSpacing='0px'}catch(e){}
+x.fillStyle=WN;x.font='600 40px '+F;x.fillText('Tecnología Contable',70,462);x.fillText('y Finanzas',70,508);
+x.fillStyle='rgba(77,14,18,.10)';rr(344,372,134,42,21);x.fill();x.fillStyle=WN;x.font='600 20px '+F;x.textAlign='center';x.fillText('Próximamente',411,394);
+const dk=[['#7a1f26','#4D0E12'],['#a23a42','#6a1a20'],['#d6a54a','#a77822'],['#5b8bc9','#34609a'],['#46393b','#1d1214'],['#7d9fd2','#4a73ad']];
+dk.forEach(([c1,c2],k)=>{const px=62+(k%3)*148,py=612+Math.floor(k/3)*148;x.save();x.shadowColor='rgba(40,14,24,.35)';x.shadowBlur=22;x.shadowOffsetY=9;const tg=x.createLinearGradient(0,py,0,py+112);tg.addColorStop(0,c1);tg.addColorStop(1,c2);x.fillStyle=tg;rr(px,py,112,112,32);x.fill();x.restore();
+ x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=2;rr(px+1,py+1,110,110,31);x.stroke();const im=ICIMG[ICK[k]];if(im)x.drawImage(im,px+24,py+24,64,64)});
+x.fillStyle='rgba(42,26,28,.55)';rr(180,960,180,10,5);x.fill();
+const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);{const ex=gl.getExtension('EXT_texture_filter_anisotropic');if(ex)gl.texParameterf(gl.TEXTURE_2D,ex.TEXTURE_MAX_ANISOTROPY_EXT,16)}gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t}
 const TQ=[];
 function mkTex(i){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,paint(i));
 gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);{const ex=gl.getExtension('EXT_texture_filter_anisotropic');if(ex)gl.texParameterf(gl.TEXTURE_2D,ex.TEXTURE_MAX_ANISOTROPY_EXT,16)}gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
 TEX[i]=t;TQ.push(i);while(TQ.length>3){const o=TQ.shift();if(o!==i&&TEX[o]){gl.deleteTexture(TEX[o]);TEX[o]=null}}return t}
-function upTex(){for(let i=0;i<7;i++){if(TEX[i]){gl.deleteTexture(TEX[i]);TEX[i]=null}}TQ.length=0;mkTex(6)}
+function upTex(){if(PT){gl.deleteTexture(PT);PT=null}for(let i=0;i<7;i++){if(TEX[i]){gl.deleteTexture(TEX[i]);TEX[i]=null}}TQ.length=0;mkTex(6)}
 upTex();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{document.fonts.load('600 60px Outfit').then(()=>setTimeout(upTex,60),()=>{})});
 gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);
 /* ---------- state ---------- */
@@ -1666,7 +1686,7 @@ function frame(now){
  {const cp=[1.35+Math.sin(t*.9)*.06,1.25+Math.cos(t*1.2)*.05,2.5];draw(G.cur,m4.mul(MS,m4.mul(m4.T(cp[0],cp[1],cp[2]),m4.mul(m4.RY(-.35+sx*.2),m4.mul(m4.RZ(.12),m4.S(.85,.85,.85))))),1)}
  FL.forEach((o,i)=>{const p=o.pos,sc_=o.s*(1+o.act*.5);
   const M=m4.mul(MS,m4.mul(m4.T(p[0],p[1],p[2]),m4.mul(m4.RY(Math.sin(t*.6+i*1.3)*.45+o.act*(t*.9+i)*.0+o.act*Math.sin(t*.7)*.5),m4.mul(m4.RX(-.12+(o.tl||0)+Math.sin(t*.8+i)*.07),m4.S(sc_,sc_,sc_)))));
-  draw(G[o.g],M,1)});
+  if(o.g==='chp')gl.bindTexture(gl.TEXTURE_2D,PT||(PT=mkPT()));draw(G[o.g],M,1);if(o.g==='chp')gl.bindTexture(gl.TEXTURE_2D,TEX[ci<0?6:ci]||mkTex(ci<0?6:ci))});
  if(window.CTRL_XMAS)draw(G.hat,SCM,1);
  requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
