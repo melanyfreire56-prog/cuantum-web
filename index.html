@@ -1618,13 +1618,14 @@ function frame(now){
   o.a=a});
  gl.depthMask(true);
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,TEX[ci<0?6:ci]);
- draw(G.sc,MS,1);
+ const SCM=m4.mul(MS,m4.mul(m4.T(0,1.12,.6),m4.mul(m4.S(1.22,1.22,1.22),m4.T(0,-1.12,-.6))));
+ draw(G.sc,SCM,1);
  // cursor
  {const cp=[1.35+Math.sin(t*.9)*.06,1.25+Math.cos(t*1.2)*.05,2.5];draw(G.cur,m4.mul(MS,m4.mul(m4.T(cp[0],cp[1],cp[2]),m4.mul(m4.RY(-.35+sx*.2),m4.mul(m4.RZ(.12),m4.S(.85,.85,.85))))),1)}
  FL.forEach((o,i)=>{const p=o.pos,sc_=o.s*(1+o.act*.5);
   const M=m4.mul(MS,m4.mul(m4.T(p[0],p[1],p[2]),m4.mul(m4.RY(Math.sin(t*.6+i*1.3)*.45+o.act*(t*.9+i)*.0+o.act*Math.sin(t*.7)*.5),m4.mul(m4.RX(-.12+(o.tl||0)+Math.sin(t*.8+i)*.07),m4.S(sc_,sc_,sc_)))));
   draw(G[o.g],M,1)});
- if(window.CTRL_XMAS)draw(G.hat,MS,1);
+ if(window.CTRL_XMAS)draw(G.hat,SCM,1);
  requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 window.__h3={get P(){return P}};
