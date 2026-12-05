@@ -1476,10 +1476,10 @@ const calc=mesh();{const I=m4.id(),DK=hex('#3d4038');
 box(calc,I,[0,-.04,0],[.47,.65,.1],.13,hex('#f3e39a'),1,6);
 box(calc,I,[0,.4,.1],[.38,.15,.03],.05,DK,1,5);
 box(calc,I,[0,.4,.135],[.335,.108,.012],.03,hex('#b9bda6'),1,5);
-const SEG={0:'abcdef',1:'bc',2:'abdeg',3:'abcdg',4:'bcfg',5:'acdfg',6:'acdefg',7:'abc',8:'abcdefg',9:'abcdfg'};
-const seg=(cx,cy,d)=>{const w=.04,h=.07,t=.012,z=.148;const S={a:[0,h,w,t],d:[0,-h,w,t],g:[0,0,w,t],b:[w,h/2,t,h/2],c:[w,-h/2,t,h/2],f:[-w,h/2,t,h/2],e:[-w,-h/2,t,h/2]};
+const SEG={0:'abcdef',1:'bc',2:'abdeg',3:'abcdg',4:'bcfg',5:'acdfg',6:'acdefg',7:'abc',8:'abcdefg',9:'abcdfg',C:'adef',U:'bcdef',A:'abcefg',N:'abcef',T:'defg',M:'abcef'};
+const seg=(cx,cy,d)=>{const w=.03,h=.055,t=.0095,z=.148;if(d==='M')box(calc,I,[cx,cy+h/2,z],[t,h/2,.003],.002,hex('#2d3326'),0,2);const S={a:[0,h,w,t],d:[0,-h,w,t],g:[0,0,w,t],b:[w,h/2,t,h/2],c:[w,-h/2,t,h/2],f:[-w,h/2,t,h/2],e:[-w,-h/2,t,h/2]};
  SEG[d].split('').forEach(k=>{const s=S[k];box(calc,I,[cx+s[0],cy+s[1],z],[s[2],s[3],.003],.002,hex('#2d3326'),0,2)})};
-[[-.195,2],[-.065,0],[.065,2],[.195,6]].forEach(([cx,d])=>seg(cx,.4,d));
+'CUANTUM'.split('').forEach((d,i)=>seg(-.276+i*.092,.4,d));
 
 const LB=[['C','±','%','÷'],['7','8','9','×'],['4','5','6','−'],['1','2','3','+'],['0','00','.','=']];
 const glyph=(cx,cy,ch,col)=>{const z=.153,Z=(a,b,w,h,P)=>box(calc,P||I,[a,b,z],[w,h,.003],.002,col,0,2);
@@ -1502,7 +1502,7 @@ for(let r=0;r<5;r++)for(let c=0;c<4;c++){const x=-.27+c*.18,y=.1-r*.16;
  const Kb=m4.mul(m4.T(x,y,.105),m4.RX(Math.PI/2));coin(calc,Kb,[0,0,0],.07,.02,hex('#d8c161'),1);
  const Kc=m4.mul(m4.T(x,y,.128),m4.RX(Math.PI/2));coin(calc,Kc,[0,0,0],.06,.022,cap,1);glyph(x,y,LB[r][c],(r==0&&c<3)?hex('#ffffff'):hex('#5a4a1c'))}
 }
-const fol=mesh();{const I=m4.id(),W=C.wine,PN=C.cream3;
+const fol=mesh();{const I=m4.id(),W=hex('#c8962f'),PN=C.cream3;
  coin(fol,I,[0,-.62,0],.32,.05,W,0);box(fol,I,[0,-.15,0],[.035,.46,.035],.02,W,0,2);coin(fol,I,[0,.36,0],.07,.05,W,0);
  box(fol,I,[0,.3,0],[.66,.03,.03],.015,W,0,2);
  [-1,1].forEach(sx=>{const x=sx*.58;coin(fol,I,[x,.3,0],.035,.05,W,0);
