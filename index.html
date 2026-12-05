@@ -1102,7 +1102,7 @@ dr.addEventListener('submit',async e=>{e.preventDefault();const b=bookings.find(
     toast('Asesoría actualizada.');closeDr()}catch(x){toast('No se pudo guardar el cambio.')}});
 
 /* ---------- curso: capacitación de 10 horas (aula, evaluaciones, certificado) ---------- */
-const DEF_CURSO={titulo:'Curso de actualización',resolucion:{nombre:'',numero:'',entidad:''},descripcion:'Diez horas para entender la norma, aplicarla en tu empresa y evitar errores, con casos prácticos y evaluación por módulo.',notaMin:70,pdfId:'',
+const DEF_CURSO={titulo:'Curso de actualización',resolucion:{nombre:'',numero:'',entidad:''},descripcion:'Diez horas para entender la norma, aplicarla en tu empresa y evitar errores, con casos prácticos y evaluación por módulo.',notaMin:70,tiempoPct:90,pdfId:'',
   modulos:[
     {id:'m1',titulo:'Contexto y alcance',horas:2,lecciones:[{id:'m1-l1',titulo:'Por qué existe la norma',min:40},{id:'m1-l2',titulo:'Quiénes están obligados',min:40},{id:'m1-l3',titulo:'Vigencia y definiciones clave',min:40}]},
     {id:'m2',titulo:'Obligaciones principales',horas:2,lecciones:[{id:'m2-l1',titulo:'Qué se debe cumplir',min:40},{id:'m2-l2',titulo:'Registros y documentos de soporte',min:40},{id:'m2-l3',titulo:'Errores frecuentes',min:40}]},
@@ -1117,6 +1117,7 @@ const cleanCurso=v=>{const c=JSON.parse(JSON.stringify(DEF_CURSO));if(!v||typeof
   ['titulo','descripcion','pdfId'].forEach(k=>{if(typeof v[k]==='string')c[k]=v[k].slice(0,k==='descripcion'?900:200)});
   if(v.resolucion&&typeof v.resolucion==='object')['nombre','numero','entidad'].forEach(k=>{c.resolucion[k]=typeof v.resolucion[k]==='string'?v.resolucion[k].slice(0,240):''});
   if(Number.isFinite(+v.notaMin))c.notaMin=Math.min(100,Math.max(1,Math.round(+v.notaMin)));
+  if(Number.isFinite(+v.tiempoPct))c.tiempoPct=Math.min(100,Math.max(0,Math.round(+v.tiempoPct)));
   if(Array.isArray(v.modulos)){c.modulos=v.modulos.filter(m=>m&&MID.test(m.id)).slice(0,20).map(m=>({id:m.id,titulo:String(m.titulo||'Módulo').slice(0,160),horas:Number.isFinite(+m.horas)?+m.horas:2,objetivo:typeof m.objetivo==='string'?m.objetivo.slice(0,400):'',
     lecciones:Array.isArray(m.lecciones)?m.lecciones.filter(l=>l&&LID.test(l.id)).slice(0,20).map(l=>({id:l.id,titulo:String(l.titulo||'Lección').slice(0,160),min:Number.isFinite(+l.min)?Math.round(+l.min):30})):[]}))}
   return c};
@@ -1149,17 +1150,32 @@ function startCurso(){if(cLive||!db)return;cLive=true;
   const sub=(p,f)=>db.doc(p).onSnapshot(s=>{const b=JSON.stringify([miIns,miAcc,miCert]);f(s.exists?s.data():null);if(document.body.classList.contains('inaula')&&JSON.stringify([miIns,miAcc,miCert])!==b)renderAula()},()=>{});
   sub('inscripciones/'+me,v=>miIns=v&&typeof v==='object'?v:null);
   sub('accesos/'+me,v=>miAcc=v&&typeof v==='object'?v:null);
-  db.doc('progreso/'+me).onSnapshot(s=>{const v=s.exists?s.data():null;miProg={lec:v&&typeof v.lec==='object'&&v.lec?v.lec:{},quiz:v&&typeof v.quiz==='object'&&v.quiz?v.quiz:{},ultimo:v&&typeof v.ultimo==='string'?v.ultimo:''};if(document.body.classList.contains('inaula')&&!aRoute.startsWith('aula-'))renderAula()},()=>{});
+  db.doc('progreso/'+me).onSnapshot(s=>{const v=s.exists?s.data():null;miProg={lec:v&&typeof v.lec==='object'&&v.lec?v.lec:{},quiz:v&&typeof v.quiz==='object'&&v.quiz?v.quiz:{},ultimo:v&&typeof v.ultimo==='string'?v.ultimo:'',seg:v&&typeof v.seg==='object'&&v.seg?v.seg:{},inicio:v&&+v.inicio?+v.inicio:0};if(document.body.classList.contains('inaula')&&!aRoute.startsWith('aula-'))renderAula()},()=>{});
   sub('certificados/'+me,v=>miCert=v&&typeof v==='object'&&typeof v.codigo==='string'?v:null)}
 let progBusy=Promise.resolve();
 const saveProg=fn=>progBusy=progBusy.then(async()=>{if(!db||!me)return;const n=JSON.parse(JSON.stringify(miProg));fn(n);n.upd=Date.now();miProg=n;try{await db.doc('progreso/'+me).set(n)}catch(e){toast('No se pudo guardar tu avance.')}});
 
 /* --- vistas del aula --- */
 const aview=$('#aview');
+const segTot=p=>Object.values(p&&p.seg||{}).reduce((a,b)=>a+(+b||0),0);
+const fHM=s=>{const m=Math.max(0,Math.round(s/60));return Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')+' min'};
+const reqSeg=l=>Math.round((+l.min||0)*60*(curso.tiempoPct||0)/100);
+let tk=null;
+function stopTrack(){if(!tk)return;clearInterval(tk.iv);['mousemove','keydown','scroll','touchstart','click'].forEach(e=>removeEventListener(e,tk.act,true));removeEventListener('pagehide',tk.fl);document.removeEventListener('visibilitychange',tk.fl);tk.flush();tk=null}
+function startTrack(lid,onTick){stopTrack();if(editor||!me)return;
+  const t={last:Date.now(),pend:0,since:0};
+  t.act=()=>{t.last=Date.now()};
+  t.flush=()=>{if(t.pend<1)return;const add=t.pend;t.pend=0;t.since=0;saveProg(n=>{n.seg=n.seg||{};n.seg[lid]=(+n.seg[lid]||0)+add;if(!n.inicio)n.inicio=Date.now()})};
+  t.fl=()=>{if(document.visibilityState==='hidden'||!document.hidden)t.flush()};
+  t.iv=setInterval(()=>{const vd=document.querySelector('#lbody video'),playing=vd&&!vd.paused&&!vd.ended;
+    if(document.visibilityState==='visible'&&(Date.now()-t.last<90000||playing)){t.pend++;t.since++;if(t.since>=30)t.flush()}
+    onTick((+(miProg.seg||{})[lid]||0)+t.pend)},1000);
+  ['mousemove','keydown','scroll','touchstart','click'].forEach(e=>addEventListener(e,t.act,true));
+  addEventListener('pagehide',t.fl);document.addEventListener('visibilitychange',t.fl);tk=t;t.now=()=>(+(miProg.seg||{})[lid]||0)+t.pend}
 const aHead=()=>`<a class="ab" href="#inicio" aria-label="Cuantum Group"><b>CUANTUM</b><small class="grp" aria-hidden="true"><i>G</i><i>R</i><i>O</i><i>U</i><i>P</i></small></a><nav class="anav"><a href="#curso"${aRoute==='curso'?' aria-current="page"':''}>El curso</a><a href="#aula"${aRoute.startsWith('aula')?' aria-current="page"':''}>Aula</a><a href="#verificar"${aRoute==='verificar'?' aria-current="page"':''}>Verificar certificado</a></nav>`;
 let aRoute='curso';
 function renderAula(h){if(h!==undefined)aRoute=h||'curso';$('#atop').innerHTML=aHead();
-  const r=aRoute;
+  const r=aRoute;stopTrack();
   if(r==='curso')return vCurso();
   if(r==='verificar')return vVerificar();
   if(r==='certificado')return vCertificado();
@@ -1184,7 +1200,7 @@ function vCurso(bloqueado){const st=estadoAlumno(),r=curso.resolucion,hrs=curso.
   </div><div class="ccard">
     ${bloqueado&&st!=='aprobado'?'<p class="anote">El aula se abre cuando el equipo aprueba tu inscripción.</p>':''}
     ${cta||''}${st==='nuevo'?insForm():''}
-    <ol class="chow"><li><b>Inscríbete.</b> El equipo de Cuantum revisa y aprueba tu acceso.</li><li><b>Avanza a tu ritmo.</b> Lecciones en video y lectura, con material para descargar.</li><li><b>Evalúate.</b> Un cuestionario al final de cada módulo.</li><li><b>Certifícate.</b> Al aprobar, recibes tu certificado de ${hrs} horas con código de verificación.</li></ol>
+    <ol class="chow"><li><b>Inscríbete.</b> El equipo de Cuantum revisa y aprueba tu acceso.</li><li><b>Avanza a tu ritmo.</b> Lecciones con lectura y material para descargar. El sistema registra tu tiempo de estudio.</li><li><b>Evalúate.</b> Un cuestionario al final de cada módulo.</li><li><b>Certifícate.</b> Al aprobar, recibes tu certificado de ${hrs} horas con código de verificación.</li></ol>
   </div></div></section>
   <section class="cplan"><div class="cwrap1"><p class="kick">Temario</p><h2>${curso.modulos.length} módulos, ${hrs} horas.</h2>
     <ol class="tplan">${curso.modulos.map((m,i)=>`<li><div class="tn">${String(i+1).padStart(2,'0')}</div><div><h3>${esc(m.titulo)}</h3>${m.objetivo?`<p>${esc(m.objetivo)}</p>`:''}<ul>${m.lecciones.map(l=>`<li>${esc(l.titulo)}<span>${l.min} min</span></li>`).join('')}<li class="tq">Evaluación del módulo</li></ul></div><div class="th">${m.horas} h</div></li>`).join('')}</ol>
@@ -1192,12 +1208,13 @@ function vCurso(bloqueado){const st=estadoAlumno(),r=curso.resolucion,hrs=curso.
   const f=$('#insF');if(f)f.addEventListener('submit',insSubmit)}
 const insForm=()=>`<form class="insf" id="insF" novalidate><h3>Inscripción</h3>
   <label>Nombres y apellidos (así saldrán en tu certificado)<input name="nombre" autocomplete="name" required maxlength="120"></label>
-  <div class="two"><label>Cédula<input name="cedula" inputmode="numeric" maxlength="13"></label><label>Teléfono<input name="telefono" type="tel" autocomplete="tel" required maxlength="20"></label></div>
+  <div class="two"><label>Cédula<input name="cedula" inputmode="numeric" required maxlength="10" placeholder="10 dígitos"></label><label>Teléfono<input name="telefono" type="tel" autocomplete="tel" required maxlength="20"></label></div>
   <label>Correo<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
   <div class="two"><label>Empresa<input name="empresa" autocomplete="organization" maxlength="120"></label><label>Cargo<input name="cargo" maxlength="80"></label></div>
   <p class="err" id="insErr" role="alert"></p><button class="btn" type="submit">Inscribirme</button></form>`;
 async function insSubmit(e){e.preventDefault();const fd=new FormData(e.target),v={};['nombre','cedula','telefono','email','empresa','cargo'].forEach(k=>v[k]=String(fd.get(k)||'').trim().slice(0,120));const err=$('#insErr');
   if(v.nombre.split(/\s+/).length<2){err.textContent='Escribe tus nombres y apellidos.';return}
+  v.cedula=v.cedula.replace(/\D/g,'');if(!/^\d{10}$/.test(v.cedula)){err.textContent='Escribe tu cédula de 10 dígitos.';return}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)){err.textContent='Escribe un correo válido.';return}
   if(v.telefono.replace(/\D/g,'').length<7){err.textContent='Escribe un teléfono válido.';return}
   if(!db||!me)return;try{v.creado=Date.now();await db.doc('inscripciones/'+me).set(v);miIns=v;toast('¡Listo! Recibimos tu inscripción.');renderAula()}catch(x){err.textContent=x&&x.code==='invalid_argument'?'Entra con tu cuenta para inscribirte.':'No se pudo enviar. Intenta de nuevo.'}}
@@ -1218,9 +1235,11 @@ async function vLeccion(lid){const ls=allLec(),i=ls.findIndex(l=>l.id===lid);if(
   $('#lbody').innerHTML=(v.videoId?`<div class="lvid"><video controls preload="metadata" playsinline src="https://iikegrvmiihsbqywlwvt.supabase.co/storage/v1/object/public/blobs/${encodeURIComponent(v.videoId)}"></video></div>`:editor?'<div class="lvid empty"><p>Sin video todavía. Súbelo en Panel → Curso → Contenido.</p></div>':'')+
     `<article class="ltext">${v.texto?md(v.texto):`<p class="anote">${editor?'Esta lección aún no tiene texto. Agrégalo en Panel → Curso → Contenido.':'El contenido de esta lección estará disponible pronto.'}</p>`}</article>`+
     (v.adjuntos.length?`<div class="ladj"><h3>Material</h3>${v.adjuntos.map(a=>`<a href="https://iikegrvmiihsbqywlwvt.supabase.co/storage/v1/object/public/blobs/${encodeURIComponent(a.id)}" target="_blank" rel="noopener">${esc(a.n)}</a>`).join('')}</div>`:'')+
-    `<div class="lnav">${i>0?`<a class="btn ghost" href="#aula-${ls[i-1].id}">Anterior</a>`:'<span></span>'}<button class="btn" id="lok" type="button">${done?'Siguiente':'Marcar como vista y seguir'}</button></div>`;
-  $('#lok').addEventListener('click',async()=>{if(!done)await saveProg(n=>{n.lec=n.lec||{};n.lec[lid]=Date.now()});location.hash=nx});
-  const vd=$('#lbody video');if(vd)vd.addEventListener('ended',()=>{if(!miProg.lec[lid])saveProg(n=>{n.lec=n.lec||{};n.lec[lid]=Date.now()})})}
+    `<div class="lnav">${i>0?`<a class="btn ghost" href="#aula-${ls[i-1].id}">Anterior</a>`:'<span></span>'}<button class="btn" id="lok" type="button">${done?'Siguiente':'Marcar como vista y seguir'}</button></div>${!done&&!editor&&reqSeg(l)?`<p class="anote" id="ltime"></p>`:''}`;
+  const need=done||editor?0:reqSeg(l),lok=$('#lok'),ltime=$('#ltime');
+  const paint=s=>{if(!lok||!need)return;const ok=s>=need;lok.disabled=!ok;lok.style.opacity=ok?'':'.55';lok.style.cursor=ok?'':'not-allowed';if(ltime)ltime.textContent=ok?'Ya cumpliste el tiempo de esta lección.':'Tiempo de estudio: '+fHM(s)+' de '+fHM(need)+'. El botón se activa al completarlo. El tiempo corre mientras esta pestaña está abierta y estás activo.'};
+  if(!done&&!editor){startTrack(lid,paint);paint((+(miProg.seg||{})[lid]||0))}
+  lok.addEventListener('click',async()=>{if(lok.disabled)return;if(tk)tk.flush();if(!done)await saveProg(n=>{n.lec=n.lec||{};n.lec[lid]=Date.now()});location.hash=nx})}
 async function vQuiz(mid){const m=curso.modulos.find(x=>x.id===mid);if(!m)return vAulaHome();const mi=curso.modulos.indexOf(m);
   aview.innerHTML=`<div class="alay">${sideNav(mid+'-quiz')}<div class="amain"><p class="crumb">Módulo ${mi+1} · ${esc(m.titulo)}</p><h1>Evaluación</h1><div id="qbody"><p class="anote">Cargando…</p></div></div></div>`;
   const q=await loadQuiz(mid);if(aRoute!=='aula-'+mid+'-quiz')return;const prev=miProg.quiz&&miProg.quiz[mid],faltan=m.lecciones.filter(l=>!miProg.lec[l.id]);
@@ -1239,12 +1258,12 @@ async function vQuiz(mid){const m=curso.modulos.find(x=>x.id===mid);if(!m)return
     const ag=$('#qAgain');if(ag)ag.addEventListener('click',()=>vQuiz(mid))})}
 const certCode=()=>{const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';const r=crypto.getRandomValues(new Uint32Array(8));for(let i=0;i<8;i++)s+=a[r[i]%a.length];return'CQ-'+new Date().getFullYear()+'-'+s.slice(0,4)+'-'+s.slice(4)};
 async function emitir(){if(!db||!me)return;if(!miIns&&!editor){toast('Primero completa tu inscripción.');return}
-  const c={codigo:certCode(),nombre:(miIns&&miIns.nombre)||'Equipo Cuantum (prueba)',curso:curso.titulo,resolucion:resLabel(),horas:curso.modulos.reduce((a,m)=>a+(+m.horas||0),0)||10,nota:notaProm(miProg)||0,fecha:Date.now()};
+  const c={codigo:certCode(),nombre:(miIns&&miIns.nombre)||'Equipo Cuantum (prueba)',curso:curso.titulo,resolucion:resLabel(),horas:curso.modulos.reduce((a,m)=>a+(+m.horas||0),0)||10,nota:notaProm(miProg)||0,fecha:Date.now(),inicio:miProg.inicio||0,seg:Math.round(segTot(miProg))};
   try{await db.doc('certificados/'+me).set(c);miCert=c;location.hash='certificado'}catch(e){toast('No se pudo emitir el certificado.')}}
 const fFecha=new Intl.DateTimeFormat('es',{day:'numeric',month:'long',year:'numeric'});
 const certHTML=c=>`<div class="cert"><div class="cin"><div class="clogo"><b>CUANTUM</b><small class="grp"><i>G</i><i>R</i><i>O</i><i>U</i><i>P</i></small></div>
   <p class="ck1">Certificado de aprobación</p><p class="ck2">Se certifica que</p><p class="cname">${esc(c.nombre)}</p>
-  <p class="ck3">aprobó el curso <b>${esc(c.curso)}</b>${c.resolucion?` sobre ${esc(c.resolucion)}`:''}, con una duración de <b>${+c.horas||10} horas</b> y una calificación de <b>${+c.nota||0}/100</b>.</p>
+  <p class="ck3">aprobó el curso <b>${esc(c.curso)}</b>${c.resolucion?` sobre ${esc(c.resolucion)}`:''}, con una duración de <b>${+c.horas||10} horas</b> y una calificación de <b>${+c.nota||0}/100</b>.</p>${+c.seg>0?`<p class="ck3" style="font-size:.85em;opacity:.8">Tiempo de estudio registrado: <b>${fHM(+c.seg)}</b>${+c.inicio?`, del ${esc(fFecha.format(new Date(+c.inicio)))} al ${esc(fFecha.format(new Date(+c.fecha||Date.now())))}`:''}.</p>`:''}
   <div class="cfoot"><div><span>Fecha</span><b>${esc(fFecha.format(new Date(+c.fecha||Date.now())))}</b></div><div class="csig"><i></i><span>Cuantum Group</span></div><div><span>Código</span><b>${esc(c.codigo)}</b></div></div></div></div>`;
 function vCertificado(){if(!miCert){aview.innerHTML=`<div class="cwrap1 pad"><p class="kick">Certificado</p><h1>Aún no tienes certificado.</h1><p class="lead2">Completa los módulos y aprueba las evaluaciones para emitirlo.</p><a class="btn" href="#aula">Ir al aula</a></div>`;return}
   aview.innerHTML=`<div class="cwrap1 pad">${certHTML(miCert)}<div class="cact2"><button class="btn" id="cpy" type="button">Copiar código de verificación</button><a class="btn ghost" href="#verificar">Cómo se verifica</a></div><p class="anote">Cualquier persona puede comprobar este certificado en la sección "Verificar certificado" con el código ${esc(miCert.codigo)}.</p></div>`;
@@ -1262,31 +1281,38 @@ function vVerificar(){aview.innerHTML=`<div class="cwrap1 pad"><p class="kick">V
 function startCursoAdmin(){if(cAdminLive||!db||!editor)return;cAdminLive=true;const re=()=>{if(document.body.classList.contains('inpanel')&&sect==='curso'&&!$('#cdlg').open)renderPanel()};
   db.collection('inscripciones').onSnapshot(s=>{cIns=s.docs.map(d=>({uid:d.id,...(d.data()||{})}));re()},()=>{});
   db.collection('accesos').onSnapshot(s=>{cAcc=Object.fromEntries(s.docs.map(d=>[d.id,d.data()||{}]));re()},()=>{});
-  db.collection('progreso').onSnapshot(s=>{cProg=Object.fromEntries(s.docs.map(d=>{const v=d.data()||{};return[d.id,{lec:v.lec||{},quiz:v.quiz||{}}]}));re()},()=>{});
+  db.collection('progreso').onSnapshot(s=>{cProg=Object.fromEntries(s.docs.map(d=>{const v=d.data()||{};return[d.id,{lec:v.lec||{},quiz:v.quiz||{},seg:v.seg||{},inicio:+v.inicio||0,upd:+v.upd||0}]}));re()},()=>{});
   db.collection('certificados').onSnapshot(s=>{cCerts=s.docs.map(d=>({uid:d.id,...(d.data()||{})}));re()},()=>{})}
 function pCurso(){startCursoAdmin();preloadQuizzes();const est=u=>(cAcc[u]&&cAcc[u].estado)||'pendiente',pend=cIns.filter(x=>est(x.uid)==='pendiente').length;
   const tabs=[['alumnos','Alumnos'],['contenido','Contenido'],['certificados','Certificados']];
   let body='';
   if(ctab==='alumnos'){const rows=cIns.slice().sort((a,b)=>(b.creado||0)-(a.creado||0));
-    body=rows.length?`<table class="tbl stack"><thead><tr><th>Alumno</th><th>Contacto</th><th>Estado</th><th class="num">Avance</th><th class="num">Nota</th><th></th></tr></thead><tbody>${rows.map(x=>{const e=est(x.uid),p=cProg[x.uid]||{lec:{},quiz:{}},c=cCerts.find(z=>z.uid===x.uid),np=notaProm(p);
+    body=rows.length?`<table class="tbl stack"><thead><tr><th>Alumno</th><th>Contacto</th><th>Estado</th><th class="num">Avance</th><th class="num">Horas</th><th class="num">Nota</th><th></th></tr></thead><tbody>${rows.map(x=>{const e=est(x.uid),p=cProg[x.uid]||{lec:{},quiz:{}},c=cCerts.find(z=>z.uid===x.uid),np=notaProm(p);
       return`<tr data-u="${esc(x.uid)}"><td><b>${esc(x.nombre)}</b><small>${esc([x.cargo,x.empresa].filter(Boolean).join(' · '))}</small></td><td>${esc(x.email)}<small>${esc(x.telefono)}${x.cedula?' · C.I. '+esc(x.cedula):''}</small></td>
       <td><span class="st ${e==='aprobado'?'confirmada':e==='rechazado'?'cancelada':'nueva'}">${e==='aprobado'?'Aprobado':e==='rechazado'?'Rechazado':'Por aprobar'}</span>${c?`<small>Certificado ${esc(c.codigo)}</small>`:''}</td>
-      <td class="num">${avance(p)}%</td><td class="num">${np==null?'—':np}</td>
+      <td class="num">${avance(p)}%</td><td class="num">${segTot(p)?fHM(segTot(p)):'—'}${p.inicio?`<small>Desde ${esc(fFecha.format(new Date(p.inicio)))}</small>`:''}</td><td class="num">${np==null?'—':np}</td>
       <td class="acts">${e!=='aprobado'?`<button class="btn sm" data-acc="aprobado">Aprobar</button>`:''}${e!=='rechazado'?`<button class="btn sm ghost" data-acc="rechazado">${e==='aprobado'?'Quitar acceso':'Rechazar'}</button>`:''}</td></tr>`}).join('')}</tbody></table>`
       :`<div class="box"><p style="margin:0">Todavía no hay inscritos. Comparte la página del curso: <a href="#curso">ver página del curso</a>.</p></div>`}
   else if(ctab==='certificados'){body=cCerts.length?`<table class="tbl stack"><thead><tr><th>Código</th><th>Alumno</th><th>Fecha</th><th class="num">Nota</th><th></th></tr></thead><tbody>${cCerts.slice().sort((a,b)=>(b.fecha||0)-(a.fecha||0)).map(c=>`<tr data-u="${esc(c.uid)}"><td><b>${esc(c.codigo)}</b></td><td>${esc(c.nombre)}</td><td>${esc(fFecha.format(new Date(+c.fecha||0)))}</td><td class="num">${+c.nota||0}</td><td class="acts"><button class="btn sm ghost" data-rev>Anular</button></td></tr>`).join('')}</tbody></table>`:`<div class="box"><p style="margin:0">Aún no se han emitido certificados.</p></div>`}
   else body=pContenido();
   const nAp=cIns.filter(x=>est(x.uid)==='aprobado').length;
-  pmain.innerHTML=head('Curso',`${esc(curso.titulo)}${resLabel()?' · '+esc(resLabel()):''}`,`<a class="btn sm ghost" href="#curso">Ver página del curso</a> <a class="btn sm" href="#aula">Ver el aula</a>`)+
+  pmain.innerHTML=head('Curso',`${esc(curso.titulo)}${resLabel()?' · '+esc(resLabel()):''}`,`<button class="btn sm ghost" type="button" id="cRep">Descargar reporte (Excel)</button> <a class="btn sm ghost" href="#curso">Ver página del curso</a> <a class="btn sm" href="#aula">Ver el aula</a>`)+
     `<div class="kpis"><div class="kpi"><small>Inscritos</small><b>${cIns.length}</b><span>En total</span></div><div class="kpi"><small>Por aprobar</small><b>${pend}</b><span>Esperan acceso</span></div><div class="kpi"><small>Con acceso</small><b>${nAp}</b><span>Alumnos activos</span></div><div class="kpi"><small>Certificados</small><b>${cCerts.length}</b><span>Emitidos</span></div></div>
     <div class="ctabs" role="tablist">${tabs.map(([k,t])=>`<button type="button" role="tab" aria-selected="${ctab===k}" data-ct="${k}">${t}${k==='alumnos'&&pend?` <span class="badge">${pend}</span>`:''}</button>`).join('')}</div>${body}`;
   $('#cbadge').hidden=!pend;$('#cbadge').textContent=pend}
+document.addEventListener('click',e=>{if(!e.target.closest('#cRep'))return;
+  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',f=t=>t?new Date(t).toLocaleString('es-EC',{timeZone:'America/Guayaquil'}):'',ls=allLec();
+  const rows=[['Nombre','Cédula','Correo','Teléfono','Empresa','Cargo','Estado','Fecha de inscripción','Inicio del estudio','Último avance','Fin (certificado)','Tiempo de estudio (h)','Lecciones completas','Avance %','Nota promedio','Certificado']];
+  cIns.slice().sort((a,b)=>String(a.nombre).localeCompare(String(b.nombre))).forEach(x=>{const p=cProg[x.uid]||{lec:{},quiz:{},seg:{}},c=cCerts.find(z=>z.uid===x.uid),np=notaProm(p),est=(cAcc[x.uid]&&cAcc[x.uid].estado)||'pendiente';
+    rows.push([x.nombre,x.cedula,x.email,x.telefono,x.empresa,x.cargo,est,f(x.creado),f(p.inicio),f(p.upd),c?f(c.fecha):'',(segTot(p)/3600).toFixed(2).replace('.',','),ls.filter(l=>p.lec&&p.lec[l.id]).length+' de '+ls.length,avance(p),np==null?'':np,c?c.codigo:''])});
+  const csv='﻿sep=;\n'+rows.map(r=>r.map(q).join(';')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='reporte-curso-cuantum-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)});
 function pContenido(){const r=curso.resolucion;
   return`${cursoReal?'':'<div class="box warn">Este es el temario base. Cuando guardes, quedará como contenido del curso.</div>'}
   <form class="box pform" id="cMeta"><h3>Datos del curso</h3>
     <label>Nombre del curso<input name="titulo" value="${esc(curso.titulo)}" maxlength="200"></label>
     <div class="two"><label>Resolución (nombre)<input name="rnombre" value="${esc(r.nombre)}" maxlength="240" placeholder="Ej.: Resolución sobre…"></label><label>Número<input name="rnumero" value="${esc(r.numero)}" maxlength="80"></label></div>
     <div class="two"><label>Entidad<input name="rentidad" value="${esc(r.entidad)}" maxlength="120" placeholder="Ej.: SRI"></label><label>Nota mínima para aprobar<input name="notaMin" type="number" min="1" max="100" value="${curso.notaMin}"></label></div>
+    <label>Tiempo mínimo por lección (% de los minutos indicados; 0 = solo registrar, sin bloquear)<input name="tiempoPct" type="number" min="0" max="100" value="${curso.tiempoPct}"></label>
     <label>Descripción<textarea name="descripcion" maxlength="900">${esc(curso.descripcion)}</textarea></label>
     <div class="frow"><span>PDF de la resolución: ${curso.pdfId?`<a href="https://iikegrvmiihsbqywlwvt.supabase.co/storage/v1/object/public/blobs/${encodeURIComponent(curso.pdfId)}" target="_blank" rel="noopener">ver PDF</a>`:'sin subir'}</span><label class="btn sm ghost">Subir PDF<input type="file" accept="application/pdf" id="cPdf" hidden></label></div>
     <div><button class="btn" type="submit">Guardar datos</button></div></form>
@@ -1313,7 +1339,7 @@ pmain.addEventListener('click',async e=>{if(sect!=='curso')return;const t=e.targ
   if(t.closest('[data-edl]')){curso=cleanCurso(n);openLec(t.closest('li').dataset.l);return}
   if(t.closest('[data-edq]')){curso=cleanCurso(n);openQuiz(m.id)}});
 pmain.addEventListener('submit',async e=>{if(sect!=='curso'||e.target.id!=='cMeta')return;e.preventDefault();const fd=new FormData(e.target),n=collectMods();
-  n.titulo=String(fd.get('titulo')||'').trim()||'Curso';n.resolucion={nombre:String(fd.get('rnombre')||'').trim(),numero:String(fd.get('rnumero')||'').trim(),entidad:String(fd.get('rentidad')||'').trim()};n.notaMin=+fd.get('notaMin')||70;n.descripcion=String(fd.get('descripcion')||'').trim();
+  n.titulo=String(fd.get('titulo')||'').trim()||'Curso';n.resolucion={nombre:String(fd.get('rnombre')||'').trim(),numero:String(fd.get('rnumero')||'').trim(),entidad:String(fd.get('rentidad')||'').trim()};n.notaMin=+fd.get('notaMin')||70;{const tp=parseInt(fd.get('tiempoPct'),10);n.tiempoPct=Number.isFinite(tp)?Math.min(100,Math.max(0,tp)):90};n.descripcion=String(fd.get('descripcion')||'').trim();
   if(await saveCurso(n))toast('Datos del curso guardados.')});
 pmain.addEventListener('change',async e=>{if(sect!=='curso'||e.target.id!=='cPdf')return;const f=e.target.files[0];if(!f||!assets)return;if(f.size>20*1024*1024){toast('El PDF pesa más de 20 MB.');return}
   toast('Subiendo PDF…');try{const r=await assets.upload(f);if(!r||!idOk(r.id))throw 0;const n=collectMods();n.pdfId=r.id;if(await saveCurso(n))toast('PDF de la resolución publicado.')}catch(x){toast('No se pudo subir el PDF.')}});
