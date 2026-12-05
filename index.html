@@ -1451,13 +1451,14 @@ const W=sd+1;for(let i=0;i<pts.length-1;i++)for(let s=0;s<sd;s++){const i0=base+
 const hex=(h)=>hexc(h);
 const sc=mesh(),cur=mesh();
 // shadows (drawn first)
-const sh=mesh();quad(sh,.004,0,.5,.9,.7);quad(sh,.004,0,1.62,1.25,.75);quad(sh,.004,1.5,1.78,.5,.55);
+const sh=mesh();quad(sh,.004,0,.5,1.0,.7);quad(sh,.004,0,1.62,1.25,.75);quad(sh,.004,1.5,1.78,.5,.55);
 // computer (todo en uno moderno, sin marca)
 const AL=hex('#dcdde1'),AL2=hex('#c3c6cd'),KEY=hex('#f3f4f6');
-box(sc,m4.id(),[0,1.07,.56],[.56,.51,.08],.06,AL,0,6);
-box(sc,m4.id(),[0,1.12,.6],[.5,.4,.05],.04,C.java,2,5);
-box(sc,m4.id(),[0,.36,.46],[.11,.3,.05],.02,AL2,0,4);
-box(sc,m4.id(),[0,.05,.5],[.34,.04,.3],.035,AL,0,5);
+box(sc,m4.id(),[0,1.07,.52],[.7,.51,.07],.05,AL,0,6);
+box(sc,m4.id(),[0,1.12,.6],[.67,.435,.04],.03,hex('#15171a'),0,5);
+box(sc,m4.id(),[0,1.12,.6],[.64,.4,.05],.025,C.java,2,5);
+box(sc,m4.id(),[0,.36,.44],[.13,.3,.035],.02,AL2,0,4);
+box(sc,m4.id(),[0,.04,.5],[.32,.03,.26],.03,AL,0,5);
 // teclado delgado
 const KP=m4.mul(m4.T(0,.07,1.62),m4.RX(.05));
 box(sc,KP,[0,0,0],[.92,.03,.36],.03,AL,0,5);
@@ -1497,7 +1498,7 @@ const gls=mesh();{const I=m4.id(),FC=hex('#231815');
  tube(gls,I,rr(-.265,1.13,.215,.165,.085,8),.012,FC,8);tube(gls,I,rr(.265,1.13,.215,.165,.085,8),.012,FC,8);
  tube(gls,I,[[-.05,1.19,.69],[-.02,1.215,.7],[.02,1.215,.7],[.05,1.19,.69]],.011,FC,8);
  [-1,1].forEach(sx=>tube(gls,I,[[.48*sx,1.2,.69],[.66*sx,1.2,.66],[.8*sx,1.2,.5],[.84*sx,1.19,.2],[.845*sx,1.17,-.2],[.84*sx,1.12,-.55]],.011,FC,8))}
-const hat=mesh();{const R=hex('#b3262d'),WH=hex('#fbf8ee'),P=m4.mul(m4.T(.12,1.52,.5),m4.mul(m4.RZ(.12),m4.S(1,1,1)));
+const hat=mesh();{const R=hex('#b3262d'),WH=hex('#fbf8ee'),P=m4.mul(m4.T(.1,1.55,.5),m4.mul(m4.RZ(.12),m4.S(1,1,1)));
  lathe(hat,P,[[.37,.02],[.35,.12],[.3,.27],[.23,.43],[.15,.58],[.07,.69],[0,.74]],R,32,-.45);
  coin(hat,P,[0,.03,0],.4,.07,WH,0);box(hat,P,[-.45*.74*.74,.76,0],[.09,.09,.09],.09,WH,0,6)}
 /* ---------- GL ---------- */
@@ -1538,43 +1539,47 @@ const draw=(g,M,a,shc)=>{bind(g);gl.uniformMatrix4fv(U.uM,false,new Float32Array
 /* screen textures */
 const WORDS=[['Contabilidad','01','CUANTUM Advisory'],['Legal','02','CUANTUM Legal'],['Marketing','03','CUANTUM Studio'],['Comercio Exterior','04','CUANTUM Trade'],['Academia','05','CUANTUM Academy'],['Tecnología','06','Contabilidad + Finanzas'],['CUANTUM','GROUP','Conectamos datos con decisiones.']];
 const TEX=[];const tx=gl.createTexture;
-function paint(i){const c=document.createElement('canvas');c.width=2048;c.height=2048;const x=c.getContext('2d');x.scale(1.6,2);
-const F='"Pixelify Sans","VT323","Courier New",monospace',W=WORDS[i],INK='#231815',WN='#4D0E12';
-x.fillStyle='#A5BCD6';x.fillRect(0,0,1280,1024);
-// escritorio punteado fino
-x.fillStyle='rgba(255,255,255,.35)';for(let yy=0;yy<1024;yy+=16)for(let xx=(yy/16%2)*8;xx<1280;xx+=16)x.fillRect(xx,yy,4,4);
-// barra de menu
-x.fillStyle='#fbf8ee';x.fillRect(0,0,1280,96);x.fillStyle=INK;x.fillRect(0,96,1280,7);
-x.textBaseline='middle';x.textAlign='left';x.fillStyle=WN;x.fillRect(36,28,40,40);x.fillStyle='#fbf8ee';x.fillRect(46,38,20,20);
-x.fillStyle=INK;x.font='700 54px '+F;x.fillText('Archivo   Ver   Ayuda',110,50);x.textAlign='right';x.fillText('12:00',1244,50);
+function paint(i){const c=document.createElement('canvas');c.width=2048;c.height=2048;const x=c.getContext('2d');x.scale(1.6,2.56);
+const F='"Outfit","Inter","Segoe UI",system-ui,sans-serif',W=WORDS[i],INK='#2a1a1c',WN='#4D0E12';
+const rr=(a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
+// fondo de escritorio
+let g=x.createLinearGradient(0,0,1280,800);g.addColorStop(0,'#e6edf9');g.addColorStop(.55,'#cfdcf2');g.addColorStop(1,'#e9dcec');x.fillStyle=g;x.fillRect(0,0,1280,800);
+[[200,640,520,'rgba(77,14,18,.16)'],[1100,120,480,'rgba(184,137,58,.20)'],[780,760,420,'rgba(120,150,210,.30)']].forEach(([cx,cy,r,col])=>{const rg=x.createRadialGradient(cx,cy,0,cx,cy,r);rg.addColorStop(0,col);rg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=rg;x.fillRect(0,0,1280,800)});
+// barra superior
+x.fillStyle='rgba(255,255,255,.62)';x.fillRect(0,0,1280,52);x.fillStyle='rgba(42,26,28,.10)';x.fillRect(0,52,1280,1.5);
+x.strokeStyle=WN;x.lineWidth=5;x.lineJoin='round';rr(26,15,26,20,6);x.stroke();x.fillStyle=WN;x.fillRect(35,38,8,3);
+x.textBaseline='middle';x.textAlign='left';x.fillStyle=INK;x.font='600 25px '+F;x.fillText('Cuantum Group',70,27);
+x.font='500 23px '+F;x.fillStyle='rgba(42,26,28,.75)';x.fillText('Archivo',270,27);x.fillText('Vista',360,27);x.fillText('Ayuda',436,27);
+x.textAlign='right';x.fillText('12:00',1248,27);
 // ventana
-x.fillStyle=INK;x.fillRect(150,190,1020,760);x.fillStyle='#fbf8ee';x.fillRect(130,170,1020,760);
-x.strokeStyle=INK;x.lineWidth=8;x.strokeRect(134,174,1012,752);
-// barra de titulo con rayas
-x.fillStyle='#fbf8ee';x.fillRect(138,178,1004,86);x.fillStyle=INK;for(let k=0;k<7;k++)x.fillRect(138,188+k*11,1004,5);
-x.fillStyle='#fbf8ee';x.fillRect(172,186,70,70);x.strokeRect(176,190,62,62);
-x.fillRect(330,184,620,74);x.textAlign='center';x.fillStyle=INK;x.font='700 56px '+F;x.fillText(i==6?'Cuantum Group':'Cuantum · '+(i+1<=6?'0'+(i+1):''),640,222);
-x.fillStyle=INK;x.fillRect(138,264,1004,6);
-// barra de desplazamiento
-x.fillStyle='#fbf8ee';x.fillRect(1070,270,72,652);x.fillStyle=INK;x.fillRect(1066,270,6,652);x.fillRect(1066,350,76,5);x.fillRect(1066,842,76,5);
-x.fillRect(1086,300,40,30);x.fillRect(1086,380,40,170);x.beginPath();x.moveTo(1106,862);x.lineTo(1086,900);x.lineTo(1126,900);x.fill();
+x.save();x.shadowColor='rgba(60,20,30,.28)';x.shadowBlur=70;x.shadowOffsetY=26;x.fillStyle='#ffffff';rr(190,100,900,560,30);x.fill();x.restore();
+x.fillStyle='#ffffff';rr(190,100,900,560,30);x.fill();
+x.fillStyle='#f4f1f2';x.save();rr(190,100,900,64,30);x.clip();x.fillRect(190,100,900,64);x.restore();x.fillStyle='rgba(42,26,28,.08)';x.fillRect(190,163,900,1.5);
+[['#e3a9ad',226],['#e6d28e',256],['#a9cdb4',286]].forEach(([col,cx])=>{x.fillStyle=col;x.beginPath();x.arc(cx,132,9,0,7);x.fill()});
+x.textAlign='center';x.fillStyle='rgba(42,26,28,.6)';x.font='500 23px '+F;x.fillText(i==6?'Cuantum Group':'Cuantum · 0'+(i+1),640,132);
 // contenido
-x.textAlign='center';x.fillStyle=WN;
-if(i<6){x.font='700 66px '+F;x.fillText('N.º '+W[1],600,330)}
-let sz=i==6?190:150;x.font='700 '+sz+'px '+F;while(x.measureText(W[0]).width>880&&sz>50){sz-=6;x.font='700 '+sz+'px '+F}
-x.fillText(W[0],600,i==6?420:480);
-x.fillStyle=INK;let sz2=74;x.font='500 '+sz2+'px '+F;while(x.measureText(W[2]).width>880&&sz2>40){sz2-=4;x.font='500 '+sz2+'px '+F}
-if(i==6){x.font='500 70px '+F;x.fillText('Conectamos datos',600,555);x.fillText('con decisiones.',600,635)}else x.fillText(W[2],600,620);
-// boton clasico (predeterminado con doble borde)
-const bt=i==6?'Agenda una cita':i==5?'Próximamente':'Agenda una cita';x.fillStyle='#fbf8ee';x.fillRect(300,730,600,130);x.strokeStyle=INK;x.lineWidth=7;x.strokeRect(298,728,604,134);x.lineWidth=7;x.strokeRect(316,746,568,98);
-x.fillStyle=INK;x.font='700 62px '+F;x.fillText(bt,600,797);
-// manija de redimension
-x.fillStyle=INK;for(let k=0;k<3;k++){x.fillRect(1060+k*0,0,0,0)}
-x.lineWidth=5;[[1130,880],[1130,900],[1130,920]].forEach(([px,py],k)=>{x.beginPath();x.moveTo(px-30-k*20+20,py+0);x.lineTo(px,py-30+k*20+10);x.stroke()});
+x.textAlign='center';
+if(i<6){x.fillStyle='rgba(77,14,18,.08)';rr(570,200,140,44,22);x.fill();x.fillStyle=WN;x.font='600 23px '+F;x.fillText('N.º '+W[1],640,223)}
+x.fillStyle=WN;let sz=i==6?126:112;x.font='600 '+sz+'px '+F;while(x.measureText(W[0]).width>800&&sz>44){sz-=4;x.font='600 '+sz+'px '+F}
+x.fillText(W[0],640,i==6?320:340);
+if(i==6){x.font='500 28px '+F;try{x.letterSpacing='14px'}catch(e){}x.fillStyle='rgba(77,14,18,.7)';x.fillText('GROUP',647,386);try{x.letterSpacing='0px'}catch(e){}}
+x.fillStyle='rgba(42,26,28,.78)';x.font='400 38px '+F;
+if(i==6){x.fillText('Conectamos datos con decisiones.',640,456)}else x.fillText(W[2],640,430);
+const bt=i==5?'Próximamente':'Agenda una cita';x.fillStyle=WN;rr(470,508,340,80,40);x.fill();x.fillStyle='#fbf8ee';x.font='600 32px '+F;x.fillText(bt,640,549);
+// dock
+x.fillStyle='rgba(255,255,255,.6)';rr(380,694,520,80,26);x.fill();
+const dk=['#4D0E12','#B8893A','#7b9fd0','#2a1a1c','#c9a7a9','#e7e1b8'];
+dk.forEach((col,k)=>{const px=410+k*82;x.fillStyle=col;rr(px,706,60,56,16);x.fill();x.fillStyle='rgba(255,255,255,.9)';
+ if(k==0){x.beginPath();x.arc(px+30,734,13,.7,5.6);x.lineWidth=6;x.strokeStyle='#fff';x.stroke()}
+ else if(k==1){[0,1,2].forEach(m=>x.fillRect(px+16+m*11,744-(m+1)*7,7,(m+1)*7+4))}
+ else if(k==2){x.fillRect(px+16,722,28,6);x.fillRect(px+16,734,28,6);x.fillRect(px+16,746,18,6)}
+ else if(k==3){x.beginPath();x.arc(px+30,734,12,0,7);x.fill()}
+ else if(k==4){rr(px+16,722,28,24,6);x.fill()}
+ else{x.fillStyle='#4D0E12';x.fillRect(px+16,740,28,5);x.fillRect(px+16,728,18,5)}});
 return c}
 function upTex(){for(let i=0;i<7;i++){if(TEX[i])gl.deleteTexture(TEX[i]);const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,paint(i));
 gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);{const ex=gl.getExtension('EXT_texture_filter_anisotropic');if(ex)gl.texParameterf(gl.TEXTURE_2D,ex.TEXTURE_MAX_ANISOTROPY_EXT,8)}gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);TEX[i]=t}}
-upTex();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{document.fonts.load('700 60px "Pixelify Sans"').then(()=>setTimeout(upTex,60),()=>{})});
+upTex();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{document.fonts.load('600 60px Outfit').then(()=>setTimeout(upTex,60),()=>{})});
 gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);
 /* ---------- state ---------- */
 const ss=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
@@ -1618,7 +1623,7 @@ function frame(now){
   o.a=a});
  gl.depthMask(true);
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,TEX[ci<0?6:ci]);
- const SCM=m4.mul(MS,m4.mul(m4.T(0,1.12,.6),m4.mul(m4.S(1.22,1.22,1.22),m4.T(0,-1.12,-.6))));
+ const SCM=m4.mul(MS,m4.mul(m4.T(0,1.12,.6),m4.mul(m4.S(1.1,1.1,1.1),m4.T(0,-1.12,-.6))));
  draw(G.sc,SCM,1);
  // cursor
  {const cp=[1.35+Math.sin(t*.9)*.06,1.25+Math.cos(t*1.2)*.05,2.5];draw(G.cur,m4.mul(MS,m4.mul(m4.T(cp[0],cp[1],cp[2]),m4.mul(m4.RY(-.35+sx*.2),m4.mul(m4.RZ(.12),m4.S(.85,.85,.85))))),1)}
