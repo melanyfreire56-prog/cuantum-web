@@ -1478,9 +1478,9 @@ box(calc,I,[0,.4,.1],[.37,.15,.03],.035,DK,1,5);
 box(calc,I,[0,.4,.135],[.325,.105,.012],.012,LCD,1,5);
 // digitos de siete segmentos
 const SEG={0:'abcdef',1:'bc',2:'abdeg',3:'abcdg',4:'bcfg',5:'acdfg',6:'acdefg',7:'abc',8:'abcdefg',9:'abcdfg'};
-const seg=(cx,cy,d)=>{const w=.048,h=.085,t=.011,z=.148;const S={a:[0,h,w,t],d:[0,-h,w,t],g:[0,0,w,t],b:[w,h/2,t,h/2],c:[w,-h/2,t,h/2],f:[-w,h/2,t,h/2],e:[-w,-h/2,t,h/2]};
+const seg=(cx,cy,d)=>{const w=.04,h=.07,t=.012,z=.148;const S={a:[0,h,w,t],d:[0,-h,w,t],g:[0,0,w,t],b:[w,h/2,t,h/2],c:[w,-h/2,t,h/2],f:[-w,h/2,t,h/2],e:[-w,-h/2,t,h/2]};
  SEG[d].split('').forEach(k=>{const s=S[k];box(calc,I,[cx+s[0],cy+s[1],z],[s[2],s[3],.003],.002,hex('#2d3326'),0,2)})};
-[[-.2,3],[-.09,1],[.02,4],[.13,1],[.24,5]].forEach(([cx,d])=>seg(cx,.4,d));
+[[-.195,2],[-.065,0],[.065,2],[.195,6]].forEach(([cx,d])=>seg(cx,.4,d));
 // teclas con base oscura y tapa clara
 for(let r=0;r<5;r++)for(let c=0;c<4;c++){const x=-.28+c*.185,y=.12-r*.15,op=c==3,wide=false;
  box(calc,I,[x,y,.105],[.075,.062,.022],.018,TAN2,0,3);
